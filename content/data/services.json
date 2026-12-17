@@ -1,0 +1,823 @@
+{
+  "services": [
+    {
+      "slug": "industrial-and-technical-consultancy",
+      "title": "Industrial and Technical Consultancy",
+      "shortTitle": "Technical Consultancy",
+      "icon": "consult",
+      "summary": "Practical engineering advice and technical support that helps you plan projects, choose the right equipment and run operations more efficiently.",
+      "bullets": [
+        "Industrial Technical Assessments & Advisory",
+        "Engineering Project Planning & Support",
+        "Equipment Selection & Operational Improvement"
+      ],
+      "image": {
+        "src": "/images/services/industrial-technical-consultancy.webp",
+        "alt": "Three engineers in Nevada Engineering uniforms discussing drawings beside bearings and a laptop"
+      },
+      "metaTitle": "Industrial & Technical Consultancy Uganda | Nevada",
+      "metaDescription": "Independent engineering advice in Uganda: technical assessments, project planning and equipment selection to cut downtime. Book a consultation with Nevada.",
+      "intro": "Before you commit budget to new equipment, an expansion or a recurring repair, an experienced second opinion can save time and money. Our consultancy service gives you clear, practical engineering advice grounded in how plants and facilities actually run day to day.",
+      "scope": [
+        "Feasibility studies and front-end engineering",
+        "Site and plant technical assessments with written findings",
+        "Root-cause review of recurring breakdowns and inefficiencies",
+        "Engineering project planning, scoping and budgeting support",
+        "Equipment selection and supplier specification",
+        "Operational improvement recommendations for energy, uptime and safety",
+        "Regulatory and safety compliance advice",
+        "Technical support for NGO and development-partner projects"
+      ],
+      "industries": [
+        "Manufacturing & agro-processing",
+        "NGOs & development partners",
+        "Commercial facilities",
+        "Construction & real estate",
+        "Institutions (schools, hospitals)"
+      ],
+      "offerings": [
+        {
+          "title": "Feasibility & Front-End Engineering",
+          "text": "Early technical studies, options and scoping before you commit budget.",
+          "image": {
+            "src": "/images/about/engineers-reviewing-technical-drawings.webp",
+            "alt": "Engineers reviewing technical drawings together"
+          }
+        },
+        {
+          "title": "Operational Asset Optimisation",
+          "text": "Assessments that improve uptime, energy use and equipment performance.",
+          "icon": "gear"
+        },
+        {
+          "title": "Regulatory & Safety Compliance",
+          "text": "Practical guidance to help your site meet applicable safety and regulatory requirements.",
+          "icon": "shield"
+        }
+      ],
+      "process": [
+        {
+          "title": "Initial Assessment",
+          "text": "We visit your site and understand the problem.",
+          "icon": "consult"
+        },
+        {
+          "title": "Technical Analysis",
+          "text": "We study the equipment, process and data.",
+          "icon": "design"
+        },
+        {
+          "title": "Strategic Planning",
+          "text": "You receive clear, costed recommendations.",
+          "icon": "layers"
+        },
+        {
+          "title": "Implementation Support",
+          "text": "We help you put the plan into action.",
+          "icon": "headset"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What does a technical assessment involve?",
+          "a": "We visit your site, inspect the equipment or process in question, talk to your operators and then share our findings and recommended next steps."
+        },
+        {
+          "q": "Can you help us choose between equipment suppliers?",
+          "a": "Yes. We compare options against your operating conditions, budget and maintenance capacity and recommend what best fits your needs."
+        },
+        {
+          "q": "Do you also carry out the work you recommend?",
+          "a": "We can. Because we also offer installation, fabrication, maintenance and supplies, one team can take your project from advice to completion."
+        },
+        {
+          "q": "Do you support donor-funded or NGO projects?",
+          "a": "Yes — supporting NGOs and development partners is one of our focus areas. Contact us to discuss your project's technical requirements."
+        }
+      ]
+    },
+    {
+      "slug": "general-civil-works-and-material-supply",
+      "title": "General Civil Works and Material Supply",
+      "shortTitle": "Civil Works & Materials",
+      "icon": "civil",
+      "summary": "Building and general civil construction works, plus reliable supply and delivery of construction materials to your site.",
+      "bullets": [
+        "Building & General Civil Construction Works",
+        "Concrete, Masonry & Structural Works",
+        "Construction Materials Supply & Delivery"
+      ],
+      "image": {
+        "src": "/images/services/general-civil-works.webp",
+        "alt": "Construction workers in yellow hard hats and hi-vis vests working with steel reinforcement on a building site"
+      },
+      "metaTitle": "Civil Works & Construction Materials Uganda | Nevada",
+      "metaDescription": "Building and civil construction works, concrete and masonry, plus construction material supply and delivery in Wakiso, Kampala and across Uganda. Get a quote.",
+      "intro": "From foundations and slabs to equipment bases and boundary walls, we handle general civil works that support your building or industrial project — and we can supply the construction materials needed to keep work moving.",
+      "scope": [
+        "Site preparation: clearing, grading and excavation",
+        "Building and general civil construction works",
+        "Concrete works: foundations, slabs and machine bases",
+        "Masonry, plastering and finishing works",
+        "Structural works and steel-reinforced concrete elements",
+        "Infrastructure: roads, drainage and utility installations",
+        "Supply and delivery of construction materials"
+      ],
+      "industries": [
+        "Commercial & residential construction",
+        "Industrial plants & warehouses",
+        "NGOs & development projects",
+        "Institutions & public facilities"
+      ],
+      "offerings": [
+        {
+          "title": "Site Preparation",
+          "text": "Professional clearing, grading and excavation.",
+          "image": {
+            "src": "/images/excellence/civil-construction-site.webp",
+            "alt": "Civil construction site with workers and building works under way"
+          }
+        },
+        {
+          "title": "Structural Construction",
+          "text": "Foundation works and reinforced concrete.",
+          "image": {
+            "src": "/images/services/general-civil-works.webp",
+            "alt": "Construction workers fixing steel reinforcement on a building site"
+          }
+        },
+        {
+          "title": "Infrastructure Development",
+          "text": "Roads, drainage systems and utility installations.",
+          "icon": "civil"
+        },
+        {
+          "title": "Material Supply & Delivery",
+          "text": "Construction materials supplied and delivered to your site.",
+          "image": {
+            "src": "/images/products/construction-materials.webp",
+            "alt": "Site engineer and supervisor reviewing plans on a construction site"
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you supply materials only, or only with construction work?",
+          "a": "Both. You can engage us for civil works, for material supply and delivery on its own, or for both together."
+        },
+        {
+          "q": "Can you build bases and plinths for machines or tanks?",
+          "a": "Yes. We regularly coordinate civil works with our installation and fabrication teams, so equipment bases are built to suit the equipment going on them."
+        },
+        {
+          "q": "How do I get a quotation for civil works?",
+          "a": "Send us your drawings, bill of quantities or a description of the work through the quote form or WhatsApp. We may arrange a site visit to confirm the scope."
+        }
+      ],
+      "relatedProductCategory": "construction-materials"
+    },
+    {
+      "slug": "general-ppe-and-safety-supplies",
+      "title": "General PPE and Safety Supplies",
+      "shortTitle": "PPE & Safety Supplies",
+      "icon": "shield",
+      "summary": "Reliable sourcing and supply of personal protective equipment (PPE) and workplace safety products for individuals, sites and industries.",
+      "bullets": [
+        "Head, Eye, Hearing & Respiratory Protection",
+        "Safety Boots, Gloves, Coveralls & Hi-Vis Vests",
+        "Fall Protection Harnesses & Site Safety Supplies"
+      ],
+      "image": {
+        "src": "/images/services/ppe-safety-supplies.webp",
+        "alt": "Range of PPE and safety supplies: hi-vis jacket, safety helmet, boots, respirator, gloves, harness, cones and fire extinguisher"
+      },
+      "metaTitle": "PPE & Safety Equipment Suppliers in Uganda | Nevada",
+      "metaDescription": "PPE suppliers in Uganda: safety helmets, boots, gloves, goggles, harnesses, respirators, hi-vis vests and coveralls. Bulk orders welcome. Request a quote.",
+      "intro": "Keeping workers safe starts with the right protective equipment. We supply PPE and safety products for construction sites, factories, workshops and facilities — for single orders or for equipping a whole workforce.",
+      "scope": [
+        "Safety helmets and hard hats",
+        "Safety goggles, face shields and hearing protection",
+        "Respirators and respiratory protection",
+        "Safety boots, protective gloves and coveralls",
+        "High-visibility reflective vests",
+        "Fall protection harnesses and site safety supplies"
+      ],
+      "industries": [
+        "Construction sites",
+        "Manufacturing & factories",
+        "Workshops & garages",
+        "NGOs & field operations",
+        "Warehousing & logistics"
+      ],
+      "offerings": [
+        {
+          "title": "Head Protection",
+          "text": "Hard hats and safety helmets for construction and industrial sites.",
+          "image": {
+            "src": "/images/products/ppe/safety-helmet.webp",
+            "alt": "Yellow hard-shell safety helmet"
+          }
+        },
+        {
+          "title": "Hand Protection",
+          "text": "Durable, cut-resistant and chemical-resistant gloves for every task.",
+          "image": {
+            "src": "/images/products/ppe/safety-gloves.webp",
+            "alt": "Pair of black coated work gloves"
+          }
+        },
+        {
+          "title": "Eye & Face Protection",
+          "text": "Impact-resistant safety goggles and face shields.",
+          "image": {
+            "src": "/images/products/ppe/safety-goggles.webp",
+            "alt": "Clear wrap-around safety goggles"
+          }
+        },
+        {
+          "title": "Respiratory Protection",
+          "text": "Masks and respirators for dusty and hazardous environments.",
+          "image": {
+            "src": "/images/products/ppe/respirator.webp",
+            "alt": "Grey half-face respirator with twin filter cartridges"
+          }
+        }
+      ],
+      "process": [
+        {
+          "title": "Tell Us Your Needs",
+          "text": "Share the PPE items, quantities and sizes you need.",
+          "icon": "consult"
+        },
+        {
+          "title": "Quotation",
+          "text": "You receive a clear, itemised quotation.",
+          "icon": "design"
+        },
+        {
+          "title": "Sourcing & Supply",
+          "text": "We supply from stock or source the right items for you.",
+          "icon": "box"
+        },
+        {
+          "title": "Delivery & Re-orders",
+          "text": "Delivered to you, with easy repeat orders.",
+          "icon": "handshake"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you supply bulk PPE orders?",
+          "a": "Yes. We handle both individual and bulk orders. Share your quantities and sizes and we will prepare a quotation."
+        },
+        {
+          "q": "Can you help us choose the right PPE for a job?",
+          "a": "Yes. Tell us the work environment and hazards involved and we will recommend suitable protective equipment."
+        },
+        {
+          "q": "Can I order PPE through WhatsApp?",
+          "a": "Yes. Use the “Ask on WhatsApp” button on any product to send us the item name and we will respond during working hours."
+        }
+      ],
+      "relatedProductCategory": "ppe"
+    },
+    {
+      "slug": "customized-structural-and-component-designs",
+      "title": "Customized Structural and Component Designs",
+      "shortTitle": "Structural & Component Design",
+      "icon": "design",
+      "summary": "Custom design of steel structures, machine components and plant layouts — engineered to your load, space and production requirements.",
+      "bullets": [
+        "Steel Structure & Support Frame Design",
+        "Machine Component & Part Design",
+        "Plant & Production Line Layout Drawings"
+      ],
+      "image": {
+        "src": "/images/services/structural-component-designs.webp",
+        "alt": "3D design model of a plant with storage silos, conveyors and steel support structures"
+      },
+      "metaTitle": "Structural & Component Design Services Uganda | Nevada",
+      "metaDescription": "Custom steel structure, machine component and production line layout design in Uganda. 3D models and fabrication-ready drawings from Nevada Engineering.",
+      "intro": "When an off-the-shelf part or structure will not fit your space or process, we design one that does. Our designs are prepared with fabrication and installation in mind, so the transition from drawing to finished product is smooth.",
+      "scope": [
+        "Structural analysis and design for buildings and infrastructure",
+        "Steel structures: sheds, platforms, frames and tank stands",
+        "Machine components, brackets, guards and replacement parts",
+        "Production line and plant layout design",
+        "3D models and fabrication-ready drawings",
+        "Design modifications for existing equipment and structures"
+      ],
+      "industries": [
+        "Manufacturing & agro-processing",
+        "Construction",
+        "Water & storage projects",
+        "Workshops & fabricators"
+      ],
+      "offerings": [
+        {
+          "title": "Structural Design",
+          "text": "Structural analysis and design for buildings and infrastructure.",
+          "image": {
+            "src": "/images/about/engineers-reviewing-technical-drawings.webp",
+            "alt": "Engineers reviewing technical drawings together"
+          }
+        },
+        {
+          "title": "Component Design",
+          "text": "Detailed design of mechanical and industrial components using 3D modelling.",
+          "icon": "design"
+        },
+        {
+          "title": "Design Consultancy",
+          "text": "Technical advice and project management for engineering projects.",
+          "icon": "consult"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you fabricate what you design?",
+          "a": "Yes. Our welding and fabrication team can build the structures and components we design, which keeps the design and build under one roof."
+        },
+        {
+          "q": "What information do you need to start a design?",
+          "a": "Dimensions, photos of the site or equipment, loads or capacities involved and any existing drawings. Upload them with your quote request."
+        },
+        {
+          "q": "Can you redesign a part that keeps failing?",
+          "a": "Yes. We review how and why the part fails and propose a modified design to address the problem."
+        }
+      ]
+    },
+    {
+      "slug": "welding-and-fabrication-works",
+      "title": "Welding and Fabrication Works",
+      "shortTitle": "Welding & Fabrication",
+      "icon": "weld",
+      "summary": "Industrial and structural steel fabrication, welding and custom metalwork — from gates and tank stands to frames and machine repairs.",
+      "bullets": [
+        "Industrial & Structural Steel Fabrication",
+        "Metal Welding, Cutting & Assembly",
+        "Custom Metalwork, Repairs & Modifications"
+      ],
+      "image": {
+        "src": "/images/services/welding-fabrication.webp",
+        "alt": "Welder in protective gloves welding a steel pipe with bright sparks"
+      },
+      "metaTitle": "Welding & Fabrication Services Kampala | Nevada",
+      "metaDescription": "Welding and steel fabrication in Kampala and Wakiso: structural steel, tank stands, gates, frames, custom metalwork and repairs. Request a fabrication quote.",
+      "intro": "Our fabrication team turns raw steel into strong, well-finished structures and components. Whether it is a new water-tank stand, a steel-frame shed, a security gate or a repair to worn machinery, we build to your specifications.",
+      "scope": [
+        "Structural steel fabrication and erection",
+        "Water-tank stands, towers and support frames",
+        "Steel gates, louvres, railings and enclosures",
+        "Metal cutting, welding and assembly",
+        "Machine repairs, modifications and custom parts",
+        "Fabrication from customer or Nevada-prepared drawings"
+      ],
+      "industries": [
+        "Construction & real estate",
+        "Manufacturing plants",
+        "Homes & residential estates",
+        "Water & sanitation projects",
+        "NGOs & institutions"
+      ],
+      "offerings": [
+        {
+          "title": "Structural Steel Fabrication",
+          "text": "Beams, heavy-duty frames and structural supports built to drawing.",
+          "image": {
+            "src": "/images/projects/steel-lattice-tower-fabrication.webp",
+            "alt": "Fabricated steel lattice tower"
+          }
+        },
+        {
+          "title": "Custom Metal Works",
+          "text": "Gates, safety railings, security grilles and metal furniture made to fit.",
+          "image": {
+            "src": "/images/projects/louvred-steel-gate-fabrication.webp",
+            "alt": "Fabricated louvred steel gate"
+          }
+        },
+        {
+          "title": "On-site Welding & Repairs",
+          "text": "On-site structural welding and equipment repairs.",
+          "image": {
+            "src": "/images/excellence/metal-cutting-fabrication.webp",
+            "alt": "Metal being cut with sparks in a fabrication workshop"
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you fabricate on site or in a workshop?",
+          "a": "It depends on the job. Some items are fabricated off-site and installed; others, such as repairs and large structures, are completed on site. We advise during quoting."
+        },
+        {
+          "q": "Can you work from my drawings?",
+          "a": "Yes. Upload your drawings with your quote request. If you don't have drawings, our design team can prepare them."
+        },
+        {
+          "q": "Do you repair existing steel structures and machinery?",
+          "a": "Yes. We carry out welding repairs, reinforcement and modifications on existing structures and equipment."
+        }
+      ],
+      "relatedProductCategory": "welding-materials"
+    },
+    {
+      "slug": "electrical-and-solar-supplies-and-installations",
+      "title": "Electrical and Solar Supplies and Installations",
+      "shortTitle": "Electrical & Solar",
+      "icon": "solar",
+      "summary": "Supply and installation of electrical equipment and solar power systems, plus wiring, repairs and maintenance for homes and industry.",
+      "bullets": [
+        "Electrical Equipment & Materials Supply",
+        "Solar Power Systems & Installation",
+        "Electrical Wiring, Repairs & Maintenance"
+      ],
+      "image": {
+        "src": "/images/services/electrical-solar-installation.webp",
+        "alt": "Two technicians in hard hats holding a solar panel and testing equipment on a rooftop solar installation"
+      },
+      "metaTitle": "Solar Installation & Electrical Works Wakiso | Nevada",
+      "metaDescription": "Solar installation in Wakiso and Kampala, plus electrical supplies, wiring, panel work and repairs for homes, businesses and industry in Uganda. Get a quote.",
+      "intro": "Reliable power keeps everything else running. We supply electrical materials and solar equipment and install, wire and maintain systems for residential, commercial and industrial clients.",
+      "scope": [
+        "Solar power system supply and installation",
+        "Electrical wiring for new and existing buildings",
+        "Distribution boards, control panels and switchgear",
+        "Electrical fault-finding, repairs and maintenance",
+        "Supply of cables, fittings and electrical components",
+        "Power line maintenance, inspections and line-break repairs"
+      ],
+      "industries": [
+        "Homes & residential estates",
+        "Commercial buildings",
+        "Factories & workshops",
+        "Schools, clinics & NGOs",
+        "Off-grid sites"
+      ],
+      "offerings": [
+        {
+          "title": "Solar System Design & Installation",
+          "text": "Solar setups designed and installed for homes, farms and businesses.",
+          "image": {
+            "src": "/images/products/solar-equipment.webp",
+            "alt": "Technicians holding a solar panel on a rooftop"
+          }
+        },
+        {
+          "title": "Electrical Supplies",
+          "text": "Wiring, industrial components and heavy-duty switchgear.",
+          "image": {
+            "src": "/images/products/electrical-components.webp",
+            "alt": "Electric motors, contactors and a multimeter on a workbench"
+          }
+        },
+        {
+          "title": "Power Line Maintenance",
+          "text": "Distribution line support, line-break repairs and preventive inspections.",
+          "icon": "solar"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How do you size a solar system?",
+          "a": "We start with the appliances or loads you need to power and how long you need them, then recommend panels, batteries and an inverter to match."
+        },
+        {
+          "q": "Do you supply electrical materials without installation?",
+          "a": "Yes. You can order electrical and solar equipment from us for your own team to install."
+        },
+        {
+          "q": "Can you troubleshoot an existing installation?",
+          "a": "Yes. We carry out fault-finding, repairs and maintenance on existing electrical and solar systems."
+        }
+      ],
+      "relatedProductCategory": "solar-equipment"
+    },
+    {
+      "slug": "heating-ventilation-and-air-conditioning-systems-hvac",
+      "title": "Heating, Ventilation and Air Conditioning (HVAC)",
+      "shortTitle": "HVAC Systems",
+      "icon": "hvac",
+      "summary": "Professional HVAC solutions for comfortable, healthy and efficient indoor environments in homes, offices and industrial facilities.",
+      "bullets": [
+        "Air Conditioning Installation & Servicing",
+        "Ventilation System Installation & Maintenance",
+        "HVAC Repairs & Preventive Maintenance"
+      ],
+      "image": {
+        "src": "/images/services/hvac-installation.webp",
+        "alt": "Two technicians in blue overalls servicing rooftop air-conditioning units with a city view behind"
+      },
+      "metaTitle": "HVAC & Air Conditioning Services Uganda | Nevada",
+      "metaDescription": "Air conditioning installation and servicing, ventilation systems and HVAC repairs for offices, homes and industrial sites in Kampala, Wakiso and across Uganda.",
+      "intro": "Good airflow and temperature control protect people, products and equipment. We install, service and repair air-conditioning and ventilation systems, keeping them efficient and dependable.",
+      "scope": [
+        "Split and cassette air-conditioning installation",
+        "Routine AC servicing and cleaning",
+        "Ventilation and extraction system installation",
+        "HVAC fault diagnosis and repairs",
+        "Preventive maintenance schedules for multiple units"
+      ],
+      "industries": [
+        "Offices & commercial buildings",
+        "Hotels & hospitality",
+        "Hospitals & clinics",
+        "Server rooms",
+        "Factories & warehouses"
+      ],
+      "offerings": [
+        {
+          "title": "AC Installation",
+          "text": "Precision set-up of air-conditioning units for efficient cooling.",
+          "image": {
+            "src": "/images/services/hvac-installation.webp",
+            "alt": "Technicians installing rooftop air-conditioning units"
+          }
+        },
+        {
+          "title": "Ventilation Systems",
+          "text": "Fresh-air and extraction systems for commercial spaces.",
+          "icon": "hvac"
+        },
+        {
+          "title": "Routine Maintenance",
+          "text": "Planned inspections, filter cleaning and diagnostics to extend unit life.",
+          "image": {
+            "src": "/images/projects/split-ac-outdoor-unit-servicing.webp",
+            "alt": "Technician servicing a split AC outdoor unit"
+          }
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How often should air conditioners be serviced?",
+          "a": "It depends on usage and how dusty the environment is. We recommend a schedule after inspecting your units."
+        },
+        {
+          "q": "Do you offer maintenance contracts for several units?",
+          "a": "Yes. HVAC maintenance can be included in a contractual maintenance agreement covering all your units."
+        },
+        {
+          "q": "Can you improve ventilation in a hot workshop or kitchen?",
+          "a": "Yes. We assess airflow and recommend and install suitable ventilation or extraction equipment."
+        }
+      ]
+    },
+    {
+      "slug": "machine-installations-and-commissioning",
+      "title": "Machine Installations and Commissioning",
+      "shortTitle": "Machine Installation",
+      "icon": "machine",
+      "summary": "Professional installation, setup and commissioning of industrial machinery and equipment — tested and verified before handover.",
+      "bullets": [
+        "Industrial Machinery Installation & Setup",
+        "Equipment Testing & Performance Verification",
+        "Commissioning, Calibration & Technical Support"
+      ],
+      "image": {
+        "src": "/images/services/machine-installation-commissioning.webp",
+        "alt": "Technician in a yellow hard hat working on an industrial milling machine"
+      },
+      "metaTitle": "Machine Installation & Commissioning Uganda | Nevada",
+      "metaDescription": "Industrial machine installation, alignment, testing and commissioning in Uganda. Get new equipment running correctly from day one with Nevada Engineering.",
+      "intro": "New equipment is only valuable once it is installed correctly and running to specification. We position, align, connect and test machinery, then commission it and support your team through start-up.",
+      "scope": [
+        "Machinery positioning, levelling and anchoring",
+        "Mechanical alignment of motors, pumps and drives",
+        "Electrical and utility connections",
+        "Testing and performance verification",
+        "Commissioning, calibration and operator hand-over",
+        "Relocation and re-installation of existing equipment"
+      ],
+      "industries": [
+        "Manufacturing & agro-processing",
+        "Water pumping & treatment",
+        "Workshops",
+        "Food & beverage plants"
+      ],
+      "offerings": [
+        {
+          "title": "Machinery Installation & Set-up",
+          "text": "Positioning, levelling, alignment and connection of new equipment.",
+          "image": {
+            "src": "/images/projects/pump-and-blower-installation.webp",
+            "alt": "Installed pump and blower units"
+          }
+        },
+        {
+          "title": "Testing & Performance Verification",
+          "text": "Checks that your equipment runs safely and to specification.",
+          "icon": "machine"
+        },
+        {
+          "title": "Commissioning & Calibration",
+          "text": "Start-up, calibration and technical support until hand-over.",
+          "image": {
+            "src": "/images/services/machine-installation-commissioning.webp",
+            "alt": "Technician working on an industrial milling machine"
+          }
+        }
+      ],
+      "process": [
+        {
+          "title": "Site Preparation",
+          "text": "We check foundations and infrastructure for compatibility.",
+          "icon": "civil"
+        },
+        {
+          "title": "Professional Installation",
+          "text": "Assembly, precision levelling and positioning.",
+          "icon": "wrench"
+        },
+        {
+          "title": "System Commissioning",
+          "text": "Performance testing, safety checks and calibration.",
+          "icon": "machine"
+        },
+        {
+          "title": "Training & Handover",
+          "text": "Your operators are trained before hand-over.",
+          "icon": "users"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you install equipment bought from another supplier?",
+          "a": "Yes. We install and commission machinery regardless of where it was purchased, following the manufacturer's requirements."
+        },
+        {
+          "q": "Do you prepare the foundation or base?",
+          "a": "We can. Our civil works team can build machine bases and plinths so the installation is completed by one contractor."
+        },
+        {
+          "q": "What happens after commissioning?",
+          "a": "We hand over to your operators and can continue to support the equipment through maintenance and spare-part supply."
+        }
+      ]
+    },
+    {
+      "slug": "supply-of-industrial-spares-and-consumables",
+      "title": "Supply of Industrial Spares and Consumables",
+      "shortTitle": "Industrial Spares",
+      "icon": "gear",
+      "summary": "Quality mechanical spares, transmission components, lubricants and maintenance consumables to keep your equipment running.",
+      "bullets": [
+        "Mechanical & Engineering Spare Parts",
+        "Bearings, Belts, Seals & Transmission Components",
+        "Industrial Lubricants & Maintenance Consumables"
+      ],
+      "image": {
+        "src": "/images/services/industrial-spares-consumables.webp",
+        "alt": "Warehouse shelves of labelled industrial spares: bearings, seals, belts, chains, pumps and electric motors"
+      },
+      "metaTitle": "Industrial Spares & Consumables Supplier Uganda | Nevada",
+      "metaDescription": "Industrial spares in Uganda: bearings, belts, seals, chains, filters, fasteners, lubricants and consumables, sourced to your specification. Get a quote.",
+      "intro": "Waiting for a spare part can stop a production line. We source and supply the mechanical spares and consumables your maintenance team needs — matched to your equipment's part numbers and specifications.",
+      "scope": [
+        "Ball and roller bearings",
+        "V-belts, timing belts, chains and sprockets",
+        "Oil seals, mechanical seals and gaskets",
+        "Couplings and power-transmission components",
+        "Filters, fasteners and fittings",
+        "Industrial lubricants, greases and maintenance consumables"
+      ],
+      "industries": [
+        "Manufacturing & agro-processing",
+        "Workshops & garages",
+        "Construction equipment operators",
+        "Facilities maintenance teams"
+      ],
+      "offerings": [
+        {
+          "title": "Mechanical & Engineering Spare Parts",
+          "text": "Bearings, seals, couplings and replacement parts for your machinery.",
+          "image": {
+            "src": "/images/products/bearings-and-spares.webp",
+            "alt": "Assorted bearings, oil seals, couplings and gears"
+          }
+        },
+        {
+          "title": "Belts & Transmission Components",
+          "text": "Drive belts, chains, sprockets and power-transmission parts.",
+          "image": {
+            "src": "/images/products/belts-filters-fasteners.webp",
+            "alt": "Timing belt, chain, sprockets, seals and couplings"
+          }
+        },
+        {
+          "title": "Lubricants & Maintenance Consumables",
+          "text": "Oils, greases, filters and shop consumables.",
+          "image": {
+            "src": "/images/products/lubricants-consumables.webp",
+            "alt": "Lubricant containers with oil and air filters"
+          }
+        }
+      ],
+      "process": [
+        {
+          "title": "Tell Us Your Needs",
+          "text": "Share the part numbers or samples, quantities and sizes you need.",
+          "icon": "consult"
+        },
+        {
+          "title": "Quotation",
+          "text": "You receive a clear, itemised quotation.",
+          "icon": "design"
+        },
+        {
+          "title": "Sourcing & Supply",
+          "text": "We supply from stock or source the right items for you.",
+          "icon": "box"
+        },
+        {
+          "title": "Delivery & Re-orders",
+          "text": "Delivered to you, with easy repeat orders.",
+          "icon": "handshake"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you find a part if I only have the old one?",
+          "a": "Often, yes. Send a photo with any visible part numbers or dimensions and we will work to identify and source a match."
+        },
+        {
+          "q": "Do you supply in bulk for maintenance stores?",
+          "a": "Yes. We can quote for regular or bulk supply of frequently used spares and consumables."
+        },
+        {
+          "q": "How do I request a quotation?",
+          "a": "Use the quote form with part numbers, quantities and photos, or send the details on WhatsApp."
+        }
+      ],
+      "relatedProductCategory": "bearings-spares"
+    },
+    {
+      "slug": "contractual-industrial-and-domestic-maintenance",
+      "title": "Contractual Industrial and Domestic Maintenance",
+      "shortTitle": "Contract Maintenance",
+      "icon": "maintenance",
+      "summary": "Reliable preventive and corrective maintenance designed to keep industrial facilities, machinery and domestic systems operating safely and efficiently.",
+      "bullets": [
+        "Preventive & Scheduled Maintenance",
+        "Industrial Machinery Repairs & Servicing",
+        "Rapid Emergency Breakdown Repairs"
+      ],
+      "image": {
+        "src": "/images/services/industrial-domestic-maintenance.webp",
+        "alt": "Technician in blue overalls and a white hard hat using a tablet beside a machine in a factory"
+      },
+      "metaTitle": "Industrial & Domestic Maintenance Contracts Uganda | Nevada",
+      "metaDescription": "Preventive and corrective maintenance contracts for factories, facilities and homes in Uganda: scheduled servicing, machinery repairs and breakdown response.",
+      "intro": "Planned maintenance costs less than unplanned downtime. We set up maintenance contracts that cover your machinery and building systems on a schedule, with responsive repairs when something does go wrong.",
+      "scope": [
+        "Preventive and scheduled maintenance programmes",
+        "Industrial machinery repairs and servicing",
+        "Emergency breakdown repairs",
+        "Domestic plumbing, electrical and mechanical maintenance",
+        "Maintenance records and recommendations after each visit"
+      ],
+      "industries": [
+        "Factories & processing plants",
+        "Commercial buildings & estates",
+        "Hotels & institutions",
+        "Homes & residential properties"
+      ],
+      "offerings": [
+        {
+          "title": "Industrial Maintenance",
+          "text": "Factory repairs, machinery upkeep and supply of engineering spares.",
+          "image": {
+            "src": "/images/services/industrial-domestic-maintenance.webp",
+            "alt": "Technician with a tablet beside a factory machine"
+          }
+        },
+        {
+          "title": "Domestic Maintenance",
+          "text": "Household plumbing, electrical installations and general repairs.",
+          "icon": "civil"
+        },
+        {
+          "title": "Preventive & Emergency Repairs",
+          "text": "Scheduled maintenance programmes and rapid breakdown response.",
+          "icon": "maintenance"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What does a maintenance contract cover?",
+          "a": "Each contract is tailored. We agree the equipment, visit frequency and scope of work with you before starting."
+        },
+        {
+          "q": "Do you handle domestic maintenance as well as industrial?",
+          "a": "Yes. We maintain household electrical and mechanical systems as well as industrial machinery."
+        },
+        {
+          "q": "What if we have a breakdown between scheduled visits?",
+          "a": "Call or WhatsApp us during working hours and we will arrange a breakdown repair as quickly as possible."
+        }
+      ]
+    }
+  ]
+}

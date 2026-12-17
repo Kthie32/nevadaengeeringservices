@@ -1,0 +1,86 @@
+{
+  "pages": [
+    {
+      "id": "txsir5nu",
+      "slug": "new-page-2",
+      "title": "Untitled page",
+      "status": "draft",
+      "updatedAt": "2026-12-17T11:54:32.511Z",
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "sections": [
+        {
+          "id": "4fqx576x",
+          "type": "pageHeader",
+          "data": {
+            "heading": "Untitled page",
+            "intro": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "nikn5wmd",
+      "slug": "new-page",
+      "title": "Untitled page",
+      "status": "draft",
+      "updatedAt": "2026-12-17T11:24:56.419Z",
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "sections": [
+        {
+          "id": "rj5acbvk",
+          "type": "pageHeader",
+          "data": {
+            "heading": "Untitled page",
+            "intro": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "example1",
+      "slug": "example-page",
+      "title": "Example page",
+      "status": "draft",
+      "updatedAt": "2026-12-17T12:00:00.000Z",
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "sections": [
+        {
+          "id": "a1",
+          "type": "pageHeader",
+          "data": {
+            "heading": "Example page",
+            "intro": "This is a draft page you can edit, rearrange and publish."
+          }
+        },
+        {
+          "id": "a2",
+          "type": "statement",
+          "data": {
+            "statement": "Your vision. Our design. Built in Uganda.",
+            "highlights": [
+              {
+                "icon": "award",
+                "title": "Quality workmanship",
+                "text": "Careful, well-finished work on every job."
+              },
+              {
+                "icon": "users",
+                "title": "Experienced team",
+                "text": "Engineers and technicians who know industry."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,19 @@ const config: Config = {
         ink: { DEFAULT: "#1A1F2B", muted: "#5B6474" },
         line: "#E2E6EC",
         whatsapp: { DEFAULT: "#25D366", hover: "#1EBE5A" },
+        // Dark admin dashboard theme (royal-blue flavoured). Used only under /admin.
+        ad: {
+          bg: "#0A0F1E", // app background (near-black navy)
+          sidebar: "#070B16", // sidebar / darkest
+          panel: "#111A2E", // cards, inputs
+          panel2: "#18233E", // hover / nested / icon tiles
+          border: "#26324C", // subtle borders
+          text: "#E8EDF7", // primary text
+          muted: "#8C98B2", // secondary text
+          accent: "#7DB4FF", // sky-blue accent (headings/links)
+          bright: "#2E6BF2", // primary button blue
+          quick: "#A9C7F5", // "Quick create" soft blue fill
+        },
       },
       fontFamily: {
         heading: ["var(--font-heading)", "Arial Narrow", "sans-serif"],
@@ -28,12 +41,12 @@ const config: Config = {
         display: ["var(--font-display)", "Georgia", "serif"],
       },
       fontSize: {
-        // [size, line-height]
-        "h1-mobile": ["36px", { lineHeight: "44px" }],
-        h1: ["56px", { lineHeight: "64px" }],
-        "h2-mobile": ["28px", { lineHeight: "36px" }],
-        h2: ["40px", { lineHeight: "48px" }],
-        h3: ["22px", { lineHeight: "30px" }],
+        // [size, line-height] — type scale matched to mindcrescentlabs.com
+        "h1-mobile": ["2.6rem", { lineHeight: "1.1" }],
+        h1: ["3.75rem", { lineHeight: "1.1" }],
+        "h2-mobile": ["2.25rem", { lineHeight: "1.15" }],
+        h2: ["3rem", { lineHeight: "1.1" }],
+        h3: ["1.5rem", { lineHeight: "2rem" }],
         eyebrow: ["13px", { lineHeight: "16px", letterSpacing: "0.12em" }],
       },
       borderRadius: {
@@ -59,6 +72,41 @@ const config: Config = {
         "pop-in": { from: { opacity: "0", transform: "scale(.6)" }, to: { opacity: "1", transform: "scale(1)" } },
         kenburns: { from: { transform: "scale(1)" }, to: { transform: "scale(1.12)" } },
         "slide-in-left": { from: { opacity: "0", transform: "translateX(-32px)" }, to: { opacity: "1", transform: "translateX(0)" } },
+        // Headings "splash" in: blurred and spread out, then snap together with a little bounce.
+        "splash-text": {
+          "0%": { opacity: "0", transform: "scale(.82) translateY(14px)", filter: "blur(10px)", letterSpacing: "0.22em" },
+          "55%": { opacity: "1", transform: "scale(1.04)", filter: "blur(0)" },
+          "100%": { opacity: "1", transform: "none", filter: "none" },
+        },
+        // Product discs burst out from the centre (--sx/--sy) to their place on the arc, overshooting.
+        "splash-out": {
+          "0%": { opacity: "0", transform: "translate(var(--sx,0), var(--sy,0)) scale(.15) rotate(-140deg)" },
+          "55%": { opacity: "1", transform: "translate(0,0) scale(1.32) rotate(10deg)" },
+          "72%": { transform: "scale(.88) rotate(-4deg)" },
+          "86%": { transform: "scale(1.08)" },
+          "100%": { opacity: "1", transform: "none" },
+        },
+        // Recurring "splash" every cycle: a sharp bounce at the start, then still.
+        "splash-bounce": {
+          "0%, 100%": { transform: "scale(1)" },
+          "4%": { transform: "scale(1.28)" },
+          "8%": { transform: "scale(.9)" },
+          "12%": { transform: "scale(1.06)" },
+          "16%": { transform: "scale(1)" },
+        },
+        // Ripple ring bursting out of a disc, synced with splash-bounce.
+        ripple: {
+          "0%": { opacity: ".85", transform: "scale(.9)" },
+          "18%": { opacity: "0", transform: "scale(2.3)" },
+          "100%": { opacity: "0", transform: "scale(2.3)" },
+        },
+        // Spark dots flying out of a disc, synced with splash-bounce.
+        spark: {
+          "0%": { opacity: "0", transform: "rotate(var(--a)) translateX(0) scale(.4)" },
+          "3%": { opacity: "1" },
+          "16%": { opacity: "0", transform: "rotate(var(--a)) translateX(64px) scale(1)" },
+          "100%": { opacity: "0", transform: "rotate(var(--a)) translateX(64px) scale(1)" },
+        },
       },
       animation: {
         float: "float 5s ease-in-out infinite",
@@ -72,6 +120,11 @@ const config: Config = {
         "pop-in": "pop-in .6s cubic-bezier(.2,.9,.3,1.3) both",
         kenburns: "kenburns 7s ease-out both",
         "slide-in-left": "slide-in-left .8s cubic-bezier(.2,.7,.2,1) both",
+        "splash-text": "splash-text .9s cubic-bezier(.2,.8,.25,1) both",
+        "splash-out": "splash-out 1.1s cubic-bezier(.2,.8,.3,1) both",
+        "splash-bounce": "splash-bounce 7s ease-out infinite",
+        ripple: "ripple 7s ease-out infinite",
+        spark: "spark 7s ease-out infinite",
       },
     },
   },

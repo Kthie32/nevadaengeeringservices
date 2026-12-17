@@ -79,7 +79,7 @@ export function SuccessPanel({ title, message, children }: { title: string; mess
       <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-700 text-white">
         <Icon name="check" size={24} />
       </span>
-      <h2 className="mt-4 font-heading text-h3 font-semibold text-navy">{title}</h2>
+      <h2 className="mt-4 font-heading text-2xl font-bold text-navy">{title}</h2>
       {message ? <p className="mt-2 text-ink">{message}</p> : null}
       {children}
     </div>

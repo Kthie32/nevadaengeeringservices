@@ -40,7 +40,7 @@ function Reason({ item, side }: { item: Item; side: "left" | "right" }) {
           <Icon name={item.icon} size={28} />
         </span>
         <div className="max-w-[210px]">
-          <h3 className="font-heading text-[19px] font-bold uppercase leading-tight text-navy-dark">
+          <h3 className="font-heading text-xl font-bold uppercase leading-tight text-navy-dark">
             <SplitTitle title={item.title} />
           </h3>
           <p className="mt-1 text-sm text-ink-muted">{item.short}</p>
@@ -81,7 +81,7 @@ export function WhyChooseUs() {
   const dots = { backgroundImage: "radial-gradient(#12315F 1.2px, transparent 1.2px)", backgroundSize: "12px 12px" };
 
   return (
-    <section aria-labelledby="why-heading" className="relative isolate overflow-hidden border-y border-line bg-gradient-to-b from-[#F7F9FD] via-white to-[#F7F9FD] py-16 lg:py-24">
+    <section aria-labelledby="why-heading" className="relative isolate overflow-hidden border-y border-line bg-gradient-to-b from-[#F7F9FD] via-white to-[#F7F9FD] py-10 lg:py-14">
       {/* soft corner glows + dot grids */}
       <div aria-hidden="true" className="absolute -left-40 -top-40 -z-10 h-96 w-96 rounded-full bg-mist blur-3xl" />
       <div aria-hidden="true" className="absolute -bottom-40 -right-40 -z-10 h-96 w-96 rounded-full bg-mist blur-3xl" />
@@ -91,23 +91,23 @@ export function WhyChooseUs() {
       <div className="container">
         {/* Heading */}
         <div className="text-center">
-          <h2 id="why-heading" className="font-heading text-[40px] font-bold uppercase leading-none tracking-tight text-navy-dark sm:text-[56px]">
+          <h2 id="why-heading" className="font-heading text-4xl md:text-5xl xl:text-6xl font-bold uppercase leading-none tracking-tight text-navy-dark">
             Why <span className="text-accent-text">Choose</span> Us?
           </h2>
           <span aria-hidden="true" className="mx-auto mt-5 block h-1.5 w-20 rounded-full bg-accent" />
         </div>
 
         {/* Reasons around the visual */}
-        <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-[1fr_360px_1fr] lg:gap-0">
+        <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-[1fr_360px_1fr] lg:gap-0">
           <div className="lg:order-2">
             <QuestionVisual />
           </div>
-          <ul className="grid gap-8 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-14">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:order-1 lg:grid-cols-1 lg:gap-10">
             {left.map((item) => (
               <Reason key={item.title} item={item} side="left" />
             ))}
           </ul>
-          <ul className="grid gap-8 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 lg:gap-14">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:order-3 lg:grid-cols-1 lg:gap-10">
             {right.map((item) => (
               <Reason key={item.title} item={item} side="right" />
             ))}
@@ -115,7 +115,7 @@ export function WhyChooseUs() {
         </div>
 
         {/* Closing line */}
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <p className="text-xl text-ink sm:text-2xl">{site.whyChoose.closing.lead}</p>
           <p className="mt-1 font-heading text-[28px] font-bold leading-tight text-navy-dark sm:text-[34px]">
             {site.whyChoose.closing.strong} <span className="text-accent-text">{site.whyChoose.closing.highlight}</span>
@@ -124,7 +124,7 @@ export function WhyChooseUs() {
         </div>
 
         {/* Services pill band */}
-        <nav aria-label="Our services" className="mt-12 rounded-[32px] bg-gradient-to-r from-navy-dark via-navy to-navy-dark px-4 py-5 shadow-header sm:px-6">
+        <nav aria-label="Our services" className="mt-8 rounded-[32px] bg-gradient-to-r from-navy-dark via-navy to-navy-dark px-4 py-5 shadow-header sm:px-6">
           <ul className="grid grid-cols-2 gap-y-2 sm:grid-cols-3 lg:grid-cols-5">
             {services.map((s) => (
               <li key={s.slug}>

@@ -5,13 +5,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { contact } from "@/content/contact";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { PUBLIC_EMAIL, whatsappLink } from "@/lib/config";
+import { whatsappLink } from "@/lib/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 /**
- * SERVICES OVERVIEW — poster-style layout (from the "Leontra Technologies" inspiration image):
- * headline + 3 icon points → circular photo flanked by an "Our Services" panel (1–5) and a numbered
- * card (06–10) with a hexagon badge → 4-value band → contact strip → wave footer with tagline.
+ * SERVICES OVERVIEW — numbered-infographic layout ("7 Key Services" poster), in the royal palette:
+ * navy hero band with a big numeral + diagonal photo → numbered service cards (4 + 3 + 3), each with
+ * a number badge, icon, title, summary and photo → values strip → navy "Looking for reliable solutions?" band.
  */
 
 export const metadata = pageMetadata({
@@ -21,272 +21,202 @@ export const metadata = pageMetadata({
   path: "/services",
 });
 
-const pillarIcons = ["wrench", "box", "layers"];
+/** Soft blue tints, cycled across the cards (all within the royal palette). */
+const tints = [
+  { card: "from-[#E8EFFE] to-white", badge: "from-royal-light to-royal-dark", icon: "text-royal" },
+  { card: "from-[#E6F1FF] to-white", badge: "from-accent to-royal-deep", icon: "text-accent" },
+  { card: "from-[#ECEFFB] to-white", badge: "from-royal to-navy-dark", icon: "text-navy" },
+  { card: "from-[#E9F3FF] to-white", badge: "from-[#4C8DF6] to-royal", icon: "text-royal-light" },
+];
 
-/** Royal-blue gradient used for circles and panels. */
-const blueGrad = "bg-gradient-to-br from-royal-light via-royal to-royal-dark";
-
-function Circuit({ className = "" }: { className?: string }) {
+function GearMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 260 160" fill="none" aria-hidden="true" className={className}>
-      <g stroke="currentColor" strokeWidth="1.5">
-        <path d="M0 30h70l20 20h60" />
-        <path d="M0 60h50l20 20h90l15-15h40" />
-        <path d="M0 95h80l25 25h55" />
-        <path d="M0 130h40l15-15h45" />
-      </g>
-      <g fill="currentColor">
-        <circle cx="150" cy="50" r="4" />
-        <circle cx="215" cy="65" r="4" />
-        <circle cx="160" cy="120" r="4" />
-        <circle cx="100" cy="115" r="4" />
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true" className={className}>
+      <g stroke="currentColor" strokeWidth="3">
+        <circle cx="50" cy="50" r="16" />
+        <path d="M50 14v10M50 76v10M14 50h10M76 50h10M24.5 24.5l7 7M68.5 68.5l7 7M24.5 75.5l7-7M68.5 31.5l7-7" />
+        <circle cx="50" cy="50" r="28" />
       </g>
     </svg>
   );
 }
 
 export default function ServicesPage() {
-  const left = services.slice(0, 5);
-  const right = services.slice(5);
+  const total = services.length;
 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
 
-      <div className="relative isolate overflow-hidden bg-gradient-to-b from-royal-tint via-white to-royal-tint">
-        {/* ── Decorative top waves + circuit lines + dot grid ── */}
-        <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute inset-x-0 top-0 -z-10 h-20 w-full text-royal lg:h-28">
-          <path d="M0 0h1440v40c-180 50-360 60-540 30S540 20 360 50 120 90 0 60Z" fill="currentColor" opacity=".9" />
-          <path d="M0 0h1440v20c-200 60-420 70-620 40S420 30 220 70 60 100 0 80Z" fill="currentColor" opacity=".25" />
-        </svg>
-        <Circuit className="absolute left-0 top-24 -z-10 hidden w-64 text-royal/20 lg:block" />
-        <div
-          aria-hidden="true"
-          className="absolute right-0 top-[420px] -z-10 hidden h-64 w-64 opacity-60 lg:block"
-          style={{ backgroundImage: "radial-gradient(#1F45C4 1.2px, transparent 1.2px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(to left, black, transparent)" }}
-        />
+      {/* ───────── 1. HERO BAND ───────── */}
+      <section aria-labelledby="services-h1" className="relative isolate overflow-hidden bg-gradient-to-br from-royal-deep via-navy to-royal-dark text-white">
+        {/* Photo on the right with a bright diagonal edge */}
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[46%] bg-royal-bright [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] lg:block" />
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[45%] overflow-hidden [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] lg:block">
+          <Image src="/images/services/structural-component-designs.webp" alt="" fill priority sizes="45vw" className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-royal-deep/50 to-transparent" />
+        </div>
+        <GearMark className="absolute -left-6 top-6 -z-10 w-40 text-white/10" />
+        <GearMark className="absolute left-24 top-32 -z-10 hidden w-20 text-white/10 sm:block" />
 
-        {/* ── 1. Headline + three icon points ── */}
-        <section aria-labelledby="services-h1" className="container pb-12 pt-28 lg:pb-16 lg:pt-36">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
+        <div className="container py-10 lg:py-12">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/70">
             <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" className="hover:text-royal hover:underline">
+                <Link href="/" className="hover:text-white hover:underline">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-royal">
+              <li aria-current="page" className="font-semibold text-white">
                 Services
               </li>
             </ol>
           </nav>
 
-          <div className="grid gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
-            <div>
-              <h1 id="services-h1" className="font-heading font-bold uppercase leading-[0.95] tracking-tight">
-                <span className="block text-[34px] text-navy-dark sm:text-[44px]">Smart</span>
-                <span className="block text-[56px] text-royal sm:text-[76px]">Engineering,</span>
-                <span className="mt-2 block text-[34px] text-navy-dark sm:text-[44px]">Reliable</span>
-                <span className="block text-[56px] text-royal sm:text-[76px]">Solutions.</span>
-              </h1>
-              <span aria-hidden="true" className="mt-6 block h-1.5 w-16 rounded-full bg-royal" />
-              <p className="mt-6 max-w-md text-lg text-ink">
-                Engineering, maintenance and quality supplies for businesses, industries and individuals{" "}
-                <span className="font-semibold text-royal">across Uganda.</span>
-              </p>
+          <div className="max-w-2xl lg:max-w-[52%]">
+            <h1 id="services-h1" className="flex items-start gap-4 font-heading font-bold sm:gap-6">
+              <span aria-hidden="true" className="text-[96px] leading-[0.85] text-royal-sky sm:text-[140px]">
+                {total}
+              </span>
+              <span className="pt-1">
+                <span className="sr-only">{total} </span>
+                <span className="block text-[34px] leading-tight sm:text-[48px]">Key Services</span>
+                <span className="block text-[22px] font-semibold leading-snug sm:text-[30px]">
+                  Offered by <span className="text-royal-sky">Nevada Engineering</span>
+                </span>
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-white/85">
+              From design to installation and maintenance, we deliver reliable engineering solutions and quality supplies to help your business
+              move forward across Uganda.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/quote"
-                className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-white hover:bg-accent-hover"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-white shadow-[0_10px_24px_rgba(37,99,235,0.45)] hover:bg-accent-hover"
               >
                 Request a Quote <Icon name="arrowRight" size={18} />
               </Link>
-            </div>
-
-            <span aria-hidden="true" className="hidden w-px self-stretch bg-royal/25 lg:block" />
-
-            <ul className="self-center divide-y divide-dashed divide-royal/30">
-              {site.about.pillars.map((p, i) => (
-                <li key={p.title} className="flex items-center gap-5 py-5 first:pt-0 last:pb-0">
-                  <span className={`inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-white shadow-card ring-4 ring-white ${blueGrad}`}>
-                    <Icon name={pillarIcons[i]} size={28} />
-                  </span>
-                  <div>
-                    <h2 className="font-heading text-xl font-bold uppercase text-navy-dark">{p.title}</h2>
-                    <p className="text-ink-muted">{p.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── 2. Circle photo + "Our Services" panel + numbered card + hexagon badge ── */}
-        <section aria-labelledby="our-services-heading" className="container pb-16 lg:pb-20">
-          <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[360px_1fr_340px] lg:items-start lg:gap-0">
-            {/* Center: circle photo with arc + hexagon badge (first on mobile) */}
-            <div className="relative z-0 flex justify-center pb-20 lg:order-2 lg:-mx-24 lg:pb-0">
-              <div className="relative aspect-square w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[540px]">
-                <span aria-hidden="true" className="absolute -inset-4 rounded-full border-[14px] border-royal border-b-transparent border-r-transparent -rotate-12" />
-                <div className={`relative h-full w-full rounded-full p-3 shadow-header ${blueGrad}`}>
-                  <div className="relative h-full w-full overflow-hidden rounded-full">
-                    <Image
-                      src="/images/services/electrical-solar-installation.webp"
-                      alt="Two Nevada technicians in hard hats holding a solar panel and testing equipment on a rooftop"
-                      fill
-                      priority
-                      sizes="(min-width: 1024px) 540px, 420px"
-                      className="object-cover"
-                    />
-                    <div aria-hidden="true" className="absolute inset-0 bg-royal-deep/25" />
-                  </div>
-                </div>
-                {/* Hexagon badge */}
-                <div className="absolute -bottom-16 left-1/2 w-[220px] -translate-x-1/2 drop-shadow-xl sm:w-[250px] lg:-bottom-10">
-                  <div className="bg-white p-1.5 [clip-path:polygon(50%_0,100%_16%,100%_84%,50%_100%,0_84%,0_16%)]">
-                    <div className={`flex flex-col items-center px-6 pb-8 pt-7 text-center text-white [clip-path:polygon(50%_0,100%_16%,100%_84%,50%_100%,0_84%,0_16%)] ${blueGrad}`}>
-                      <span className="font-heading text-lg font-bold uppercase leading-tight">Ten Services,</span>
-                      <span className="whitespace-nowrap font-heading text-[32px] font-bold uppercase leading-none sm:text-[40px]">One Team</span>
-                      <span aria-hidden="true" className="mt-3 flex items-center gap-2">
-                        <span className="h-0.5 w-6 bg-white/80" />
-                        <span className="h-2 w-2 rounded-full bg-white" />
-                        <span className="h-0.5 w-6 bg-white/80" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Left: OUR SERVICES (1–5) */}
-            <div className="relative z-10 lg:order-1 lg:mt-36">
-              <h2
-                id="our-services-heading"
-                className="relative z-10 ml-6 inline-block rounded-t-2xl border-2 border-b-0 border-royal-light/60 bg-royal-dark px-6 py-3 font-heading text-xl font-bold uppercase text-white"
+              <a
+                href="#service-cards"
+                className="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-white/70 px-6 font-heading font-semibold text-white hover:bg-white hover:text-royal-deep"
               >
-                Our Services
-              </h2>
-              <ul className={`-mt-px rounded-[28px] rounded-tl-none p-6 text-white shadow-header ${blueGrad}`}>
-                {left.map((s) => (
-                  <li key={s.slug} className="border-b border-white/20 last:border-0">
-                    <Link href={`/services/${s.slug}`} className="group flex items-center gap-4 py-3">
-                      <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-royal shadow-card">
-                        <Icon name={s.icon} size={26} />
-                      </span>
-                      <span className="font-heading text-[17px] font-bold uppercase leading-tight group-hover:underline">{s.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Right: numbered card (06–10) */}
-            <div className="relative z-10 lg:order-3 lg:mt-28">
-              <span aria-hidden="true" className={`absolute inset-0 translate-x-3 translate-y-3 rounded-[28px] ${blueGrad}`} />
-              <div className="relative rounded-[28px] border-2 border-royal/15 bg-white p-6 shadow-header">
-                <h2 className={`inline-block rounded-xl px-6 py-3 font-heading text-xl font-bold uppercase text-white ${blueGrad}`}>More Services</h2>
-                <ol className="mt-4">
-                  {right.map((s, i) => (
-                    <li key={s.slug} className="border-b border-royal/15 last:border-0">
-                      <Link href={`/services/${s.slug}`} className="group flex items-center gap-4 py-3">
-                        <span className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white ${blueGrad}`}>
-                          <Icon name={s.icon} size={26} />
-                        </span>
-                        <span>
-                          <span className="block font-heading text-sm font-bold text-royal">#{String(i + 6).padStart(2, "0")}</span>
-                          <span className="block font-heading text-[17px] font-bold uppercase leading-tight text-navy-dark group-hover:underline">{s.title}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+                Explore Services
+              </a>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ── 3. Value band ── */}
-        <section aria-labelledby="values-heading" className="container pb-8">
+      {/* ───────── 2. NUMBERED SERVICE CARDS ───────── */}
+      <section id="service-cards" aria-labelledby="cards-heading" className="scroll-mt-24 bg-surface py-10 lg:py-12">
+        <div className="container">
+          <h2 id="cards-heading" className="sr-only">
+            Our services
+          </h2>
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
+            {services.map((s, i) => {
+              const t = tints[i % tints.length];
+              const span = i < 4 ? "lg:col-span-3" : "lg:col-span-4";
+              return (
+                <li key={s.slug} className={`flex ${span}`}>
+                  <article
+                    className={`group relative flex w-full flex-col overflow-hidden rounded-[20px] border border-royal/10 bg-gradient-to-b ${t.card} p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(10,31,107,0.15)]`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${t.badge} font-heading text-[28px] font-bold text-white shadow-card ring-4 ring-white`}
+                      >
+                        {i + 1}
+                      </span>
+                      <Icon name={s.icon} size={34} className={t.icon} />
+                    </div>
+                    <h3 className="mt-5 font-heading text-2xl font-bold leading-tight text-royal-ink">
+                      <span className="sr-only">{i + 1}. </span>
+                      {s.title}
+                    </h3>
+                    <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-muted">{s.summary}</p>
+                    <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[14px] bg-white">
+                      <Image
+                        src={s.image.src}
+                        alt={s.image.alt}
+                        fill
+                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-2 font-heading font-semibold text-royal-bright">
+                      Learn more <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-1" />
+                    </span>
+                    <Link href={`/services/${s.slug}`} aria-label={`${s.title} — learn more`} className="absolute inset-0 z-[1] rounded-[20px]" />
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* ───────── 3. VALUES STRIP ───────── */}
+      <section aria-labelledby="values-heading" className="bg-white py-10">
+        <div className="container">
           <h2 id="values-heading" className="sr-only">
             Why work with us
           </h2>
-          <ul className={`grid gap-8 rounded-[24px] px-6 py-8 text-white shadow-header sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/25 lg:px-4 ${blueGrad}`}>
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {site.hero.features.map((f) => (
-              <li key={f.label} className="flex items-center gap-4 lg:px-6">
-                <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-white/30 to-white/5 ring-2 ring-white/40">
-                  <Icon name={f.icon} size={30} />
+              <li key={f.label} className="flex items-center gap-4">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-royal-tint text-royal">
+                  <Icon name={f.icon} size={26} />
                 </span>
                 <span>
-                  <span className="block font-heading text-lg font-bold uppercase leading-tight">{f.label}</span>
-                  <span className="mt-1 block text-sm text-white/85">{f.line}</span>
+                  <span className="block font-heading text-lg font-bold leading-tight text-royal-ink">{f.label}</span>
+                  <span className="mt-1 block text-sm text-ink-muted">{f.line}</span>
                 </span>
               </li>
             ))}
           </ul>
-        </section>
+        </div>
+      </section>
 
-        {/* ── 4. Contact strip ── */}
-        <section aria-labelledby="contact-strip-heading" className="container pb-16 lg:pb-20">
-          <h2 id="contact-strip-heading" className="sr-only">
-            Contact us
-          </h2>
-          <ul className="grid gap-6 rounded-[24px] border-2 border-royal/15 bg-white px-6 py-8 shadow-card md:grid-cols-3 md:gap-0 md:divide-x md:divide-royal/20">
-            <li className="flex items-center gap-4 md:px-6">
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-royal-deep text-white">
-                <Icon name="phone" size={24} />
-              </span>
-              <span>
-                <span className="block font-heading text-sm font-bold uppercase text-navy-dark">Phone</span>
-                <a href={`tel:${contact.phones[0].tel}`} className="font-heading text-xl font-semibold text-royal hover:underline">
-                  {contact.phones[0].display}
-                </a>
-              </span>
-            </li>
-            <li className="flex items-center gap-4 md:px-6">
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-royal-deep text-white">
-                <Icon name="mail" size={24} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-heading text-sm font-bold uppercase text-navy-dark">Email</span>
-                <a href={`mailto:${PUBLIC_EMAIL}`} className="block font-heading text-base font-semibold text-royal [overflow-wrap:anywhere] hover:underline xl:text-lg">
-                  {PUBLIC_EMAIL}
-                </a>
-              </span>
-            </li>
-            <li className="flex items-center gap-4 md:px-6">
-              <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-royal-deep text-white">
-                <Icon name="whatsapp" size={24} />
-              </span>
-              <span>
-                <span className="block font-heading text-sm font-bold uppercase text-navy-dark">WhatsApp</span>
-                <a
-                  href={whatsappLink("Hello Nevada Engineering, I would like to enquire about your services.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-heading text-xl font-semibold text-royal hover:underline"
-                >
-                  Chat with us<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        {/* ── 5. Wave footer with tagline ── */}
-        <div className="relative">
-          <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="block h-12 w-full text-royal lg:h-16">
-            <path d="M0 80V40c240-50 480-50 720-10s480 30 720-10v60Z" fill="currentColor" opacity=".35" />
-            <path d="M0 80V55c260-40 500-35 740-5s460 20 700-15v45Z" fill="currentColor" />
-          </svg>
-          <div className="bg-royal py-6">
-            <p className="container flex items-center justify-center gap-4 text-center font-heading text-sm font-semibold uppercase tracking-[0.35em] text-white sm:text-base">
-              <span aria-hidden="true" className="hidden h-px w-20 bg-white/60 sm:block" />
-              {site.taglineSentence}
-              <span aria-hidden="true" className="hidden h-px w-20 bg-white/60 sm:block" />
+      {/* ───────── 4. CTA BAND ───────── */}
+      <section aria-labelledby="services-cta" className="relative isolate overflow-hidden bg-gradient-to-r from-royal-deep via-navy to-royal-dark text-white">
+        <span aria-hidden="true" className="absolute right-0 top-0 -z-10 hidden h-3 w-40 bg-royal-bright [clip-path:polygon(8%_0,100%_0,92%_100%,0_100%)] lg:block" />
+        <div className="container grid items-center gap-8 py-10 lg:grid-cols-[auto_1fr_auto] lg:py-10">
+          <GearMark className="hidden w-24 text-white/80 lg:block" />
+          <div className="lg:border-l lg:border-white/25 lg:pl-10">
+            <h2 id="services-cta" className="font-heading text-3xl md:text-4xl font-bold leading-tight">
+              Looking for Reliable
+              <span className="block text-royal-sky">Engineering Solutions?</span>
+            </h2>
+            <p className="mt-3 max-w-2xl text-white/80">
+              <strong className="text-white">{site.name}</strong> provides engineering services and industrial supplies for businesses, industries,
+              NGOs and homes across Uganda.
             </p>
           </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Link href="/quote" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 font-heading font-semibold text-royal-deep hover:bg-royal-tint">
+              Request a Quote <Icon name="arrowRight" size={18} />
+            </Link>
+            <a
+              href={`tel:${contact.phones[0].tel}`}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/70 px-6 font-heading font-semibold text-white hover:bg-white/10"
+            >
+              <Icon name="phone" size={18} /> {contact.phones[0].display}
+            </a>
+            <a
+              href={whatsappLink("Hello Nevada Engineering, I would like to enquire about your services.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-heading font-semibold text-white hover:bg-whatsapp-hover"
+            >
+              <Icon name="whatsapp" size={18} /> WhatsApp Us<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

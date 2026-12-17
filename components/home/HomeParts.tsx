@@ -19,7 +19,7 @@ export function EyebrowLine({ children, onDark = false, className = "" }: { chil
 /** Serif section heading. */
 export function DisplayHeading({ id, children, onDark = false, className = "" }: { id?: string; children: ReactNode; onDark?: boolean; className?: string }) {
   return (
-    <h2 id={id} className={`font-display text-[30px] font-semibold leading-[38px] lg:text-[40px] lg:leading-[48px] ${onDark ? "text-white" : "text-navy-dark"} ${className}`}>
+    <h2 id={id} className={`font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1] ${onDark ? "text-white" : "text-navy-dark"} ${className}`}>
       {children}
     </h2>
   );
@@ -126,7 +126,7 @@ export function DiagonalSplit({
         <div className={`relative min-h-[280px] sm:min-h-[360px] lg:min-h-[480px] ${clip} ${imageSide === "right" ? "lg:order-2" : ""}`}>
           <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
         </div>
-        <div className={`flex items-center px-4 py-16 sm:px-6 lg:py-20 ${imageSide === "left" ? "lg:pl-12 lg:pr-[max(24px,calc((100vw-1200px)/2))]" : "lg:pr-12 lg:pl-[max(24px,calc((100vw-1200px)/2))]"}`}>
+        <div className={`flex items-center px-4 py-10 sm:px-6 lg:py-12 ${imageSide === "left" ? "lg:pl-12 lg:pr-[max(24px,calc((100vw-1200px)/2))]" : "lg:pr-12 lg:pl-[max(24px,calc((100vw-1200px)/2))]"}`}>
           <div className="w-full">{children}</div>
         </div>
       </div>

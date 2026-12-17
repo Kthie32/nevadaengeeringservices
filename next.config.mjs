@@ -17,8 +17,22 @@ const legacyServiceSlugs = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  compress: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF is ~20% smaller but many times slower to encode, which made first visits wait
+    // seconds per image. Source images are already WebP, so these convert almost instantly.
+    formats: ["image/webp"],
+    // Keep optimised images cached for 30 days so repeat visits load them instantly.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+  async headers() {
+    return [
+      {
+        // Static files in /public/images: cache for 30 days, then revalidate in the background.
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
   },
   experimental: {
     serverActions: {

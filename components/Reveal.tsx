@@ -18,17 +18,29 @@ export function Reveal({ children, className = "" }: { children: ReactNode; clas
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight && rect.bottom > 0) return; // already visible: let it play now
     el.classList.add("reveal-wait");
+    const play = () => {
+      el.classList.remove("reveal-wait");
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          el.classList.remove("reveal-wait");
-          io.disconnect();
-        }
+        // Play when seen — or, if it was scrolled past without being seen (fast fling), play anyway.
+        if (entries.some((e) => e.isIntersecting || e.boundingClientRect.bottom < 0)) play();
       },
       { threshold: 0.15 },
     );
+    // Backstop: a tall section skipped in one jump never crosses the threshold, so also play once its
+    // top has come up into the screen.
+    const onScroll = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) play();
+    };
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

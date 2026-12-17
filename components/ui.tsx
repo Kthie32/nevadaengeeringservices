@@ -25,7 +25,7 @@ export function Section({
     "navy-dark": "bg-navy-dark text-white",
   } as const;
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-16 lg:py-24 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-10 lg:py-14 ${className}`}>
       <div className="container">{children}</div>
     </section>
   );
@@ -51,9 +51,9 @@ export function SectionHeading({
   onDark?: boolean;
 }) {
   return (
-    <div className={`mb-10 lg:mb-12 ${align === "center" ? "mx-auto max-w-prose text-center" : "max-w-prose"}`}>
+    <div className={`mb-7 lg:mb-8 ${align === "center" ? "mx-auto max-w-prose text-center" : "max-w-prose"}`}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className={`font-heading text-h2-mobile font-bold lg:text-h2 ${onDark ? "text-white" : "text-navy"}`}>
+      <h2 id={id} className={`font-heading text-4xl md:text-5xl xl:text-6xl font-bold ${onDark ? "text-white" : "text-navy"} leading-[1.1]`}>
         {title}
       </h2>
       {intro ? <p className={`mt-4 text-lg ${onDark ? "text-white/80" : "text-ink-muted"}`}>{intro}</p> : null}

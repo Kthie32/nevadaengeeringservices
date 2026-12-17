@@ -37,8 +37,8 @@ export default function ProductsPage() {
 
       {/* ───────── HERO (Axis: "Precision built for what comes next.") ───────── */}
       <section aria-labelledby="products-h1" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-white to-[#EEF3FD]">
-        <div aria-hidden="true" className="absolute bottom-10 left-0 -z-10 hidden h-24 w-[14%] bg-royal-deep lg:block" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.55) 2.2px, transparent 2.4px)", backgroundSize: "18px 18px" }} />
-        <div className="container grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+        <div aria-hidden="true" className="absolute bottom-0 left-0 -z-10 hidden h-9 w-[14%] bg-royal-deep lg:block" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.55) 2.2px, transparent 2.4px)", backgroundSize: "18px 18px" }} />
+        <div className="container grid items-center gap-8 py-10 lg:grid-cols-[1.05fr_1fr] lg:py-12">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
               <ol className="flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function ProductsPage() {
             <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-royal-ink/70">
               Products &amp; Industrial Supplies <span aria-hidden="true" className="h-px w-16 bg-royal-bright/50" />
             </p>
-            <h1 id="products-h1" className="mt-5 font-body text-[44px] font-semibold leading-[1.05] tracking-tight text-royal-ink sm:text-[60px]">
+            <h1 id="products-h1" className="mt-5 font-body text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-royal-ink">
               Quality supplies <span className="text-royal-bright">for every job.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-muted">{site.productsIntro}</p>
@@ -69,10 +69,10 @@ export default function ProductsPage() {
               )}
             </div>
             {/* stat row with dividers */}
-            <dl className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-royal/15 border-t border-royal/15 pt-6">
+            <dl className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-royal/15 border-t border-royal/15 pt-6">
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse px-4 first:pl-0">
-                  <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">{s.label}</dt>
+                  <dt className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">{s.label}</dt>
                   <dd className="font-body text-[28px] font-semibold text-royal-ink sm:text-[34px]">{s.value}</dd>
                 </div>
               ))}
@@ -101,19 +101,19 @@ export default function ProductsPage() {
       </section>
 
       {/* ───────── CATALOGUE (Axis: "One factory. Complete control.") ───────── */}
-      <section aria-labelledby="catalogue-heading" className="relative bg-white py-14 lg:py-20">
+      <section aria-labelledby="catalogue-heading" className="relative bg-white py-10 lg:py-12">
         <div className="container">
-          <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mb-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-royal-ink/70">
                 Our Catalogue <span aria-hidden="true" className="h-px w-16 bg-royal-bright/50" />
               </p>
-              <h2 id="catalogue-heading" className="mt-4 font-body text-[34px] font-semibold leading-tight tracking-tight text-royal-ink sm:text-[46px]">
+              <h2 id="catalogue-heading" className="mt-4 font-body text-4xl md:text-5xl xl:text-6xl font-bold leading-tight tracking-tight text-royal-ink">
                 One supplier. <span className="text-royal-bright">Every part you need.</span>
               </h2>
               <p className="mt-3 max-w-2xl text-ink-muted">Choose a category or browse everything. Every item can be quoted in single or bulk quantities.</p>
             </div>
-            <p className="font-mono text-[11px] uppercase leading-relaxed tracking-[0.25em] text-royal-ink/60 lg:text-right">
+            <p className="font-mono text-xs uppercase leading-relaxed tracking-[0.25em] text-royal-ink/60 lg:text-right">
               Spares · Electrical
               <br />
               Solar · Safety
@@ -131,11 +131,11 @@ export default function ProductsPage() {
       {/* ───────── CTA BAND (Axis: "Build the part others cannot.") ───────── */}
       <section aria-labelledby="products-cta" className="relative isolate overflow-hidden bg-gradient-to-r from-royal-deep via-royal to-royal-bright text-white">
         <Icon name="gear" size={420} aria-hidden="true" className="motion-safe-loop absolute -right-16 top-1/2 -z-10 hidden -translate-y-1/2 animate-spin-slow text-white/10 md:block" />
-        <div className="container py-16 lg:py-20">
+        <div className="container py-10 lg:py-12">
           <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-white/80">
             Can&apos;t find it? <span aria-hidden="true" className="h-px w-16 bg-white/50" />
           </p>
-          <h2 id="products-cta" className="mt-4 max-w-2xl font-body text-[36px] font-semibold leading-[1.1] tracking-tight sm:text-[52px]">
+          <h2 id="products-cta" className="mt-4 max-w-2xl font-body text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight">
             We&apos;ll source the part you need.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/85">Send us the part number, a photo or a drawing and we&apos;ll come back with a quotation.</p>

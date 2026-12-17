@@ -97,7 +97,7 @@ export function AboutStrategy() {
   const dots = { backgroundImage: "radial-gradient(#BFD3F6 3px, transparent 3.2px)", backgroundSize: "18px 18px" };
 
   return (
-    <section aria-labelledby="about-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F8FAFF] via-[#F1F6FE] to-[#E4EEFC] py-10 lg:py-14">
+    <section aria-labelledby="about-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F8FAFF] via-[#F1F6FE] to-[#E4EEFC] py-10 lg:py-10">
       {/* decorative dots (top-left) + faint hex lines (bottom-right) */}
       <div aria-hidden="true" className="absolute left-0 top-10 -z-10 h-56 w-28 opacity-70 [mask-image:linear-gradient(to_right,black,transparent)]" style={dots} />
       <svg aria-hidden="true" viewBox="0 0 300 300" className="absolute -bottom-10 -right-10 -z-10 hidden w-80 text-royal/10 lg:block">
@@ -108,7 +108,7 @@ export function AboutStrategy() {
         </g>
       </svg>
 
-      <div className="container grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+      <div className="container grid items-center gap-8 lg:grid-cols-2 lg:gap-8">
         {/* Visual */}
         <div className="order-2 lg:order-1">
           <Visual />

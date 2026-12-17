@@ -77,16 +77,18 @@ for (const file of pages) {
 }
 
 // Content-level checks
-const products = fs.readFileSync("content/products.ts", "utf8");
-const descs = [...products.matchAll(/description: "([^"]+)"/g)].map((m) => m[1]);
+// (Content is stored in content/data/*.json — edited from /admin.)
+const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
+const { productCategories, products } = readJson("content/data/products.json");
+const descs = [...productCategories, ...products].map((p) => p.description);
 const dupes = descs.filter((d, i) => descs.indexOf(d) !== i);
-if (dupes.length) fail("content/products.ts", `duplicate descriptions: ${dupes.join(" | ")}`);
+if (dupes.length) fail("content/data/products.json", `duplicate descriptions: ${dupes.join(" | ")}`);
 
-const services = fs.readFileSync("content/services.ts", "utf8");
-const slugs = [...services.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1]);
-if (slugs.length !== 10 || new Set(slugs).size !== 10) fail("content/services.ts", `expected 10 unique services, found ${slugs.length}`);
-const bulletBlocks = [...services.matchAll(/bullets: \[([\s\S]*?)\]/g)].map((m) => m[1].replace(/\/\/.*$/gm, "").replace(/\s+/g, " ").trim());
-if (new Set(bulletBlocks).size !== bulletBlocks.length) fail("content/services.ts", "two services share identical bullets");
+const { services } = readJson("content/data/services.json");
+const slugs = services.map((s) => s.slug);
+if (!slugs.length || new Set(slugs).size !== slugs.length) fail("content/data/services.json", `service slugs must be unique (found ${slugs.length}, ${new Set(slugs).size} unique)`);
+const bulletBlocks = services.map((s) => JSON.stringify(s.bullets));
+if (new Set(bulletBlocks).size !== bulletBlocks.length) fail("content/data/services.json", "two services share identical bullets");
 
 console.log(`\nChecked ${pages.length} pages.`);
 if (pages.length < 10) {

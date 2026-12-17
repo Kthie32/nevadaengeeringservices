@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SpinningRing } from "@/components/about/SpinningRing";
 import { Icon } from "@/components/Icon";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
@@ -72,13 +73,13 @@ export function ServicesOrbit() {
   const dotsBlue = { backgroundImage: "radial-gradient(#2563EB 1.6px, transparent 1.8px)", backgroundSize: "14px 14px" };
 
   return (
-    <section aria-labelledby="services-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-white to-[#EEF3FD] pt-16 lg:pt-24">
+    <section aria-labelledby="services-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-white to-[#EEF3FD] pt-10 lg:pt-14">
       {/* decorative dot fields */}
       <div aria-hidden="true" className="absolute left-0 top-8 -z-10 hidden h-28 w-[26%] rounded-r-sm bg-royal-deep lg:block" style={dotsDark} />
       <div aria-hidden="true" className="absolute right-0 top-[45%] -z-10 hidden h-72 w-40 opacity-40 lg:block [mask-image:linear-gradient(to_left,black,transparent)]" style={dotsBlue} />
 
       <div className="container">
-        <div className="grid gap-12 xl:grid-cols-[1fr_720px] xl:gap-10">
+        <div className="grid gap-8 xl:grid-cols-[1fr_720px] xl:gap-8">
           {/* ── Left column ── */}
           <div className="xl:pt-32">
             <span aria-hidden="true" className="block h-1.5 w-20 bg-royal-bright" />
@@ -117,32 +118,36 @@ export function ServicesOrbit() {
 
           {/* ── Right column: orbit (xl+) ── */}
           <div className="relative hidden xl:block" style={{ width: W, height: H }}>
-            <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full">
-              <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#1F45C4" strokeOpacity=".35" strokeWidth="2" />
-              <ellipse cx={CX} cy={CY} rx={RX + 26} ry={RY + 26} fill="none" stroke="#2563EB" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="4 8" />
-              {arcDots.map((d, i) => (
-                <circle key={i} cx={d.x} cy={d.y} r="5" fill="#1F45C4" />
-              ))}
-            </svg>
+            {/* Spinning layer: 3 fast clockwise turns over 15 s, slowing to a stop, then a 10–12 s rest.
+                Icons counter-rotate to stay upright; labels fade out while spinning, back in at rest. */}
+            <SpinningRing className="group/orbit absolute inset-0" spinMs={15_000} turns={3} restMs={[10_000, 12_000]} startDelayMs={1_500} easing="cubic-bezier(.4,0,.15,1)">
+              <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible">
+                <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="#1F45C4" strokeOpacity=".35" strokeWidth="2" />
+                <ellipse cx={CX} cy={CY} rx={RX + 26} ry={RY + 26} fill="none" stroke="#2563EB" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="4 8" />
+                {arcDots.map((d, i) => (
+                  <circle key={i} cx={d.x} cy={d.y} r="5" fill="#1F45C4" />
+                ))}
+              </svg>
+              <ul>
+                {nodes.map(({ s, x, y, side }) => (
+                  <li key={s.slug} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: x, top: y }}>
+                    <Link href={`/services/${s.slug}`} data-counter className="group relative block rounded-full">
+                      <NodeIcon icon={s.icon} />
+                      <span className={`absolute w-[124px] transition-opacity duration-500 group-data-[spinning=true]/orbit:opacity-0 ${labelPos[side]}`}>
+                        <span className="block font-heading text-[14px] font-bold uppercase leading-tight text-royal group-hover:underline">{s.shortTitle}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </SpinningRing>
             <CenterCircle className="absolute left-1/2 top-1/2 h-[290px] w-[290px] -translate-x-1/2 -translate-y-1/2" />
-            <ul>
-              {nodes.map(({ s, x, y, side }) => (
-                <li key={s.slug} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: x, top: y }}>
-                  <Link href={`/services/${s.slug}`} className="group relative block rounded-full">
-                    <NodeIcon icon={s.icon} />
-                    <span className={`absolute w-[124px] ${labelPos[side]}`}>
-                      <span className="block font-heading text-[14px] font-bold uppercase leading-tight text-royal group-hover:underline">{s.shortTitle}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* ── Right column: stacked fallback (below xl) ── */}
           <div className="xl:hidden">
             <CenterCircle className="mx-auto h-[260px] w-[260px]" />
-            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
               {services.map((s) => (
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="group flex flex-col items-center gap-3 text-center">
@@ -156,7 +161,7 @@ export function ServicesOrbit() {
         </div>
 
         {/* ── Values strip ── */}
-        <ul className="relative z-10 mt-14 grid grid-cols-2 gap-y-8 rounded-2xl border border-royal/10 bg-white px-4 py-8 shadow-[0_12px_32px_rgba(10,31,107,0.10)] sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-royal/15 lg:px-0">
+        <ul className="relative z-10 mt-8 grid grid-cols-2 gap-y-8 rounded-2xl border border-royal/10 bg-white px-4 py-8 shadow-[0_12px_32px_rgba(10,31,107,0.10)] sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-royal/15 lg:px-0">
           {site.about.highlights.map((h, i) => (
             <li key={h} className="flex flex-col items-center gap-3 px-4 text-center">
               <Icon name={valueIcons[i]} size={40} className="text-royal-bright" />
@@ -167,7 +172,7 @@ export function ServicesOrbit() {
       </div>
 
       {/* ── Blue band with tagline + contacts ── */}
-      <div className="-mt-10 bg-gradient-to-r from-royal-deep via-royal-dark to-royal-deep pb-8 pt-16 text-white">
+      <div className="-mt-10 bg-gradient-to-r from-royal-deep via-royal-dark to-royal-deep pb-8 pt-14 text-white">
         <div className="container text-center">
           <p className="text-lg text-white/90 sm:text-xl">Engineering, maintenance and quality supplies across Uganda.</p>
           <p className="mt-1 flex items-center justify-center gap-4 font-heading text-xl font-bold text-royal-sky sm:text-2xl">

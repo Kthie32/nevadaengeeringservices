@@ -33,7 +33,7 @@ const onSite = [
 ];
 
 function Meta({ icon, value }: { icon: string; value: string }) {
-  if (isPlaceholder(value)) return <Placeholder inline label={value.replace(/^\[|\]$/g, "")} className="px-2 py-0.5 text-[11px]" />;
+  if (isPlaceholder(value)) return <Placeholder inline label={value.replace(/^\[|\]$/g, "")} className="px-2 py-0.5 text-xs" />;
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-royal-tint px-3 py-1 text-xs font-semibold text-royal">
       <Icon name={icon} size={13} /> {value}
@@ -50,7 +50,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="relative aspect-[16/11] overflow-hidden">
           <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-royal-deep/70 via-transparent to-transparent" />
-          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.2em] text-royal-ink backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-xs font-semibold tracking-[0.2em] text-royal-ink backdrop-blur">
             {String(index).padStart(2, "0")}
           </span>
           {service ? (
@@ -62,11 +62,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <figcaption className="sr-only">{img.caption}</figcaption>
       </figure>
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-heading text-[22px] font-bold leading-tight text-royal-ink">{project.title}</h3>
+        <h3 className="font-heading text-2xl font-bold leading-tight text-royal-ink">{project.title}</h3>
         <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{project.scope}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {[project.client, project.location, project.year].every(isPlaceholder) ? (
-            <Placeholder inline label="CLIENT · LOCATION · YEAR" className="px-2 py-0.5 text-[11px]" />
+            <Placeholder inline label="CLIENT · LOCATION · YEAR" className="px-2 py-0.5 text-xs" />
           ) : (
             <>
               <Meta icon="users" value={project.client} />
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
           <div className="absolute inset-0 bg-royal-deep/10" />
         </div>
 
-        <div className="container relative grid gap-10 py-14 lg:grid-cols-2 lg:py-24">
+        <div className="container relative grid gap-8 py-10 lg:grid-cols-2 lg:py-14">
           <div>
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink-muted">
               <ol className="flex items-center gap-2">
@@ -122,7 +122,7 @@ export default function ProjectsPage() {
             </nav>
             <p className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-royal-ink/70">Fabrication · Construction · Design · Installation</p>
             <h1 id="projects-h1" className="mt-4 font-body font-extrabold tracking-tight text-royal-ink">
-              <span className="block text-[44px] leading-[1.02] sm:text-[64px]">Our Projects:</span>
+              <span className="block text-[2.6rem] leading-[1.05] md:text-6xl xl:text-7xl">Our Projects:</span>
               <span className="mt-2 block text-[28px] font-bold leading-tight sm:text-[40px]">
                 See <span className="text-royal-bright">Quality Workmanship</span> in <span className="text-royal-bright">Action.</span>
               </span>
@@ -160,9 +160,9 @@ export default function ProjectsPage() {
       {/* ───────── KEY AREAS ───────── */}
       <section aria-labelledby="areas-heading" className="relative z-10 -mt-2 pb-6">
         <div className="container">
-          <div className="grid gap-10 rounded-[28px] border border-royal/10 bg-white p-6 shadow-[0_20px_50px_rgba(10,31,107,0.10)] sm:p-10 lg:grid-cols-[280px_1fr]">
+          <div className="grid gap-8 rounded-[28px] border border-royal/10 bg-white p-6 shadow-[0_20px_50px_rgba(10,31,107,0.10)] sm:p-10 lg:grid-cols-[280px_1fr]">
             <div>
-              <h2 id="areas-heading" className="font-body text-[32px] font-extrabold leading-tight text-royal-ink sm:text-[38px]">
+              <h2 id="areas-heading" className="font-body text-4xl md:text-5xl xl:text-6xl font-extrabold leading-tight text-royal-ink">
                 Key Areas <span className="block text-royal-bright">We Deliver</span>
               </h2>
               <span aria-hidden="true" className="mt-4 block h-1.5 w-20 rounded-full bg-royal-bright" />
@@ -174,9 +174,9 @@ export default function ProjectsPage() {
                     <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-royal-tint to-white text-royal-bright shadow-[0_8px_18px_rgba(31,69,196,0.15)] ring-1 ring-royal/10 transition-colors group-hover:bg-royal-bright group-hover:text-white">
                       <Icon name={s.icon} size={26} />
                     </span>
-                    <h3 className="mt-3 font-body text-lg font-bold text-royal-ink group-hover:text-royal-bright">{s.shortTitle}</h3>
+                    <h3 className="mt-3 font-body text-xl font-bold text-royal-ink group-hover:text-royal-bright">{s.shortTitle}</h3>
                     <p className="mt-1 text-sm text-ink-muted">{s.bullets[0]}.</p>
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-royal">
+                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-royal">
                       {count} {count === 1 ? "project" : "projects"}
                     </p>
                   </Link>
@@ -188,12 +188,12 @@ export default function ProjectsPage() {
       </section>
 
       {/* ───────── PROJECT LIST ───────── */}
-      <section id="project-list" aria-labelledby="project-list-heading" className="scroll-mt-24 bg-white py-14 lg:py-20">
+      <section id="project-list" aria-labelledby="project-list-heading" className="scroll-mt-24 bg-white py-10 lg:py-12">
         <div className="container">
           <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="font-heading text-eyebrow font-semibold uppercase text-royal-bright">Portfolio</p>
-              <h2 id="project-list-heading" className="mt-2 font-body text-[32px] font-extrabold text-royal-ink sm:text-[40px]">
+              <h2 id="project-list-heading" className="mt-2 font-body text-4xl md:text-5xl xl:text-6xl font-extrabold text-royal-ink leading-[1.1]">
                 Recent <span className="text-royal-bright">Work</span>
               </h2>
             </div>
@@ -206,10 +206,10 @@ export default function ProjectsPage() {
       </section>
 
       {/* ───────── ON SITE (replaces the old "Life at Agency" strip) ───────── */}
-      <section aria-labelledby="onsite-heading" className="bg-surface py-14 lg:py-20">
+      <section aria-labelledby="onsite-heading" className="bg-surface py-10 lg:py-12">
         <div className="container">
           <p className="font-heading text-eyebrow font-semibold uppercase text-royal-bright">Our Team at Work</p>
-          <h2 id="onsite-heading" className="mt-2 font-body text-[32px] font-extrabold text-royal-ink sm:text-[40px]">On Site</h2>
+          <h2 id="onsite-heading" className="mt-2 font-body text-4xl md:text-5xl xl:text-6xl font-extrabold text-royal-ink leading-[1.1]">On Site</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {onSite.map((img) => (
               <li key={img.src}>
@@ -226,14 +226,14 @@ export default function ProjectsPage() {
       </section>
 
       {/* ───────── CTA CARD (poster: "Get a Clear Picture of Your IT Health.") ───────── */}
-      <section aria-labelledby="projects-cta" className="bg-white py-14 lg:py-20">
+      <section aria-labelledby="projects-cta" className="bg-white py-10 lg:py-12">
         <div className="container">
-          <div className="grid items-center gap-8 rounded-[28px] bg-gradient-to-r from-[#EAF1FE] via-[#F4F7FE] to-[#E3EDFD] p-6 ring-1 ring-royal/10 sm:p-10 lg:grid-cols-[auto_1fr_auto_1fr] lg:gap-10">
+          <div className="grid items-center gap-8 rounded-[28px] bg-gradient-to-r from-[#EAF1FE] via-[#F4F7FE] to-[#E3EDFD] p-6 ring-1 ring-royal/10 sm:p-10 lg:grid-cols-[auto_1fr_auto_1fr] lg:gap-8">
             <span className="inline-flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_16px_32px_rgba(37,99,235,0.45)]">
               <Icon name="shield" size={48} />
             </span>
             <div>
-              <h2 id="projects-cta" className="font-body text-[28px] font-extrabold leading-tight text-royal-ink sm:text-[34px]">
+              <h2 id="projects-cta" className="font-body text-3xl md:text-4xl font-extrabold leading-tight text-royal-ink">
                 Have a Project <span className="text-royal-bright">in Mind?</span>
               </h2>
               <p className="mt-2 text-ink-muted">Tell us the scope. We&apos;ll assess, quote and deliver — safely and to specification.</p>

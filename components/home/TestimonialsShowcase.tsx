@@ -43,7 +43,7 @@ function Card({ t, featured, index }: { t: Testimonial; featured: boolean; index
       style={{ animationDelay: `${0.1 + index * 0.12}s` }}
     >
       {t.sample && SHOW_PLACEHOLDERS ? (
-        <span className="absolute right-5 top-5 rounded-full border border-dashed border-[#F7931E] bg-[#F7931E]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#F7931E]">
+        <span className="absolute right-5 top-5 rounded-full border border-dashed border-[#F7931E] bg-[#F7931E]/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-[#F7931E]">
           Sample
         </span>
       ) : null}
@@ -93,7 +93,7 @@ export function TestimonialsShowcase() {
   if (testimonials.length === 0 && !showTrust) return null;
 
   return (
-    <section aria-labelledby="trust-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-[#EEF3FD] via-[#F4F7FE] to-white py-16 lg:py-24">
+    <section aria-labelledby="trust-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-[#EEF3FD] via-[#F4F7FE] to-white py-10 lg:py-14">
       {/* decor */}
       <Icon name="quote" size={360} aria-hidden="true" className="absolute -left-16 -top-10 -z-10 text-royal/[0.05]" />
       <div aria-hidden="true" className="absolute -right-32 top-1/3 -z-10 h-80 w-80 rounded-full bg-royal-bright/10 blur-3xl" />
@@ -103,7 +103,7 @@ export function TestimonialsShowcase() {
           <p data-anim className="flex animate-fade-up items-center justify-center gap-3 font-heading text-eyebrow font-semibold uppercase text-royal-bright">
             <span aria-hidden="true" className="h-px w-10 bg-royal-bright" /> Testimonials <span aria-hidden="true" className="h-px w-10 bg-royal-bright" />
           </p>
-          <h2 id="trust-heading" data-anim className="mt-3 animate-fade-up font-heading text-[38px] font-bold leading-tight text-royal-ink sm:text-[52px]" style={{ animationDelay: "0.05s" }}>
+          <h2 id="trust-heading" data-anim className="mt-3 animate-fade-up font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-tight text-royal-ink" style={{ animationDelay: "0.05s" }}>
             What Our <span className="text-royal-bright">Clients</span> Say
           </h2>
           <p data-anim className="mt-3 animate-fade-up text-lg text-ink-muted" style={{ animationDelay: "0.1s" }}>
@@ -112,7 +112,7 @@ export function TestimonialsShowcase() {
         </div>
 
         {testimonials.length > 0 ? (
-          <div className="mt-14 grid items-stretch gap-6 md:grid-cols-3">
+          <div className="mt-8 grid items-stretch gap-6 md:grid-cols-3">
             {testimonials.slice(0, 3).map((t, i) => (
               <Card key={i} t={t} featured={i === 1} index={i} />
             ))}
@@ -120,7 +120,7 @@ export function TestimonialsShowcase() {
         ) : null}
 
         {showTrust ? (
-          <div data-anim className="mt-14 grid animate-fade-up gap-8 rounded-[24px] border border-royal/10 bg-white/80 p-6 shadow-[0_12px_30px_rgba(10,31,107,0.06)] backdrop-blur lg:grid-cols-[1fr_1.2fr] lg:items-center lg:p-8" style={{ animationDelay: "0.3s" }}>
+          <div data-anim className="mt-8 grid animate-fade-up gap-8 rounded-[24px] border border-royal/10 bg-white/80 p-6 shadow-[0_12px_30px_rgba(10,31,107,0.06)] backdrop-blur lg:grid-cols-[1fr_1.2fr] lg:items-center lg:p-8" style={{ animationDelay: "0.3s" }}>
             <div>
               <p className="mb-3 font-heading text-sm font-bold uppercase tracking-wider text-royal-ink">Trusted by</p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

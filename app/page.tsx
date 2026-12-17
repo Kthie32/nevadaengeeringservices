@@ -51,10 +51,10 @@ export default function HomePage() {
 
         <div className="grid lg:min-h-[620px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           {/* Text column (aligned to the container on the left) */}
-          <div className="flex items-center px-4 py-14 sm:px-6 lg:py-20 lg:pl-[max(24px,calc((100vw-1200px)/2))] lg:pr-10">
+          <div className="flex items-center px-4 py-10 sm:px-6 lg:py-12 lg:pl-[max(24px,calc((100vw-1200px)/2))] lg:pr-10">
             <div className="max-w-xl">
               <p data-anim className="mb-5 animate-fade-up font-heading text-eyebrow font-semibold uppercase text-royal-sky">{site.hero.eyebrow}</p>
-              <h1 id="hero-heading" className="border-l-[6px] border-royal-bright pl-5 font-heading text-[42px] font-bold leading-[1.05] sm:text-[60px] lg:text-[64px]">
+              <h1 id="hero-heading" className="border-l-[6px] border-royal-bright pl-5 font-heading text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.05]">
                 <span data-anim className="block animate-slide-in-left" style={{ animationDelay: "0.05s" }}>Smart Engineering.</span>
                 <span data-anim className="block animate-slide-in-left" style={{ animationDelay: "0.2s" }}>Reliable Solutions.</span>
                 <span data-anim className="block animate-slide-in-left text-royal-sky" style={{ animationDelay: "0.35s" }}>Across Uganda.</span>
@@ -83,7 +83,7 @@ export default function HomePage() {
 
       {/* ───────────── 2. FEATURE BAND — "Built for performance" ───────────── */}
       <section aria-labelledby="features-heading" className="border-b border-line bg-surface">
-        <div className="container grid items-center gap-10 py-14 lg:grid-cols-[1fr_1.9fr] lg:py-16">
+        <div className="container grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.9fr] lg:py-10">
           <div>
             <EyebrowLine>Built for Reliability</EyebrowLine>
             <DisplayHeading id="features-heading">Practical. Reliable. Safe.</DisplayHeading>
@@ -94,7 +94,7 @@ export default function HomePage() {
               <li key={f.label} className="px-4 text-center">
                 <Link href={f.href} className="group block">
                   <Icon name={f.icon} size={32} className="mx-auto text-accent" />
-                  <h3 className="mt-3 font-heading text-lg font-semibold leading-tight text-navy group-hover:underline">{f.label}</h3>
+                  <h3 className="mt-3 font-heading text-xl font-bold leading-tight text-navy group-hover:underline">{f.label}</h3>
                   <p className="mt-1 text-sm text-ink-muted">{f.line}</p>
                 </Link>
               </li>
@@ -110,8 +110,8 @@ export default function HomePage() {
       <ServicesOrbit />
 
       {/* ───────────── 5. HOW IT WORKS — 4 steps with arrows (restored design) ───────────── */}
-      <section aria-labelledby="process-heading" className="bg-mist py-14 lg:py-16">
-        <div className="container grid items-center gap-10 lg:grid-cols-[1fr_2.6fr]">
+      <section aria-labelledby="process-heading" className="bg-mist py-10 lg:py-10">
+        <div className="container grid items-center gap-8 lg:grid-cols-[1fr_2.6fr]">
           <div>
             <EyebrowLine>How It Works</EyebrowLine>
             <DisplayHeading id="process-heading">A Simple Path to a Job Well Done</DisplayHeading>
@@ -123,7 +123,7 @@ export default function HomePage() {
                   <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-navy shadow-card ring-1 ring-navy/10">
                     <Icon name={processIcons[i]} size={28} />
                   </span>
-                  <h3 className="mt-4 font-heading text-lg font-semibold text-navy">
+                  <h3 className="mt-4 font-heading text-xl font-bold text-navy">
                     {i + 1}. {step.title}
                   </h3>
                   <p className="mt-1 text-sm text-ink-muted">{step.text}</p>
@@ -143,9 +143,9 @@ export default function HomePage() {
       <ExcellenceCards />
 
       {/* ───────────── 6. RECENT PROJECTS — same frosted-glass cards as "Engineering Excellence in Action" ───────────── */}
-      <section aria-labelledby="projects-heading" className="bg-gradient-to-b from-white to-[#F1F6FE] py-16 lg:py-24">
+      <section aria-labelledby="projects-heading" className="bg-gradient-to-b from-white to-[#F1F6FE] py-10 lg:py-14">
         <div className="container">
-          <div className="mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end">
+          <div className="mb-7 flex flex-col justify-between gap-6 lg:mb-8 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <EyebrowLine>Our Work</EyebrowLine>
               <DisplayHeading id="projects-heading">Recent Projects</DisplayHeading>
@@ -179,7 +179,7 @@ export default function HomePage() {
       <ProductsShowcase />
 
       {/* ───────────── 9. TEAM — circle portraits (same design as /team) ───────────── */}
-      <section aria-labelledby="team-heading" className="bg-[#F7F9FD] py-16 lg:py-24">
+      <section aria-labelledby="team-heading" className="bg-[#F7F9FD] py-10 lg:py-14">
         <div className="container">
           <TeamCircles showBio={false} showIntroBox={false} cta />
         </div>
@@ -192,9 +192,9 @@ export default function HomePage() {
       <section aria-labelledby="cta-heading" className="relative isolate overflow-hidden bg-navy-dark text-white">
         <Image src="/images/services/industrial-spares-consumables.webp" alt="" aria-hidden="true" fill sizes="100vw" className="-z-20 object-cover object-right" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark via-navy-dark/90 to-navy-dark/40" />
-        <div className="container flex flex-col items-start justify-between gap-8 py-16 lg:flex-row lg:items-center lg:py-20">
+        <div className="container flex flex-col items-start justify-between gap-8 py-10 lg:flex-row lg:items-center lg:py-12">
           <div className="max-w-2xl">
-            <h2 id="cta-heading" className="font-display text-[30px] font-semibold leading-[38px] lg:text-[40px] lg:leading-[48px]">
+            <h2 id="cta-heading" className="font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1]">
               Need Reliable Engineering Solutions?
             </h2>
             <p className="mt-4 text-lg text-white/85">{site.ctaBand.text}</p>

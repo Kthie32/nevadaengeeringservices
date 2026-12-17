@@ -31,7 +31,7 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
 
       {/* ───────── HERO ───────── */}
-      <section aria-labelledby="contact-h1" className="relative isolate overflow-hidden bg-royal-deep pb-40 pt-16 text-white lg:pb-48 lg:pt-24">
+      <section aria-labelledby="contact-h1" className="relative isolate overflow-hidden bg-royal-deep pb-40 pt-10 text-white lg:pb-48 lg:pt-14">
         <Image src="/images/about/nevada-engineering-team-uniform.webp" alt="" aria-hidden="true" fill priority sizes="100vw" className="-z-20 object-cover object-[center_25%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-royal-deep/85 via-royal-dark/80 to-royal/75" />
         {/* slanted bottom edge */}
@@ -46,7 +46,7 @@ export default function ContactPage() {
               <li aria-current="page" className="text-white">Contact</li>
             </ol>
           </nav>
-          <h1 id="contact-h1" className="font-heading text-[44px] font-bold sm:text-[60px]">
+          <h1 id="contact-h1" className="font-heading text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.1]">
             Contact Us
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-xl text-white/90">
@@ -56,12 +56,12 @@ export default function ContactPage() {
       </section>
 
       {/* ───────── TWO-PANEL CARD ───────── */}
-      <section aria-label="Contact details and message form" className="relative z-10 -mt-32 pb-16 lg:-mt-40 lg:pb-24">
+      <section aria-label="Contact details and message form" className="relative z-10 -mt-32 pb-10 lg:-mt-40 lg:pb-14">
         <div className="container">
           <div className="grid overflow-hidden rounded-[24px] bg-white shadow-[0_30px_70px_rgba(10,31,107,0.18)] ring-1 ring-royal/10 lg:grid-cols-[0.9fr_1.1fr]">
             {/* Get in touch */}
             <div className="bg-[#F4F7FE] p-7 sm:p-10 lg:p-12">
-              <h2 className="font-heading text-[32px] font-bold text-royal-ink sm:text-[38px]">Get in touch</h2>
+              <h2 className="font-heading text-4xl md:text-5xl xl:text-6xl font-bold text-royal-ink leading-[1.1]">Get in touch</h2>
               <p className="mt-3 text-ink-muted">
                 Have a question, need a project quote, or require urgent technical support? Call, WhatsApp or email our team — or visit our Bweyogerere office.
               </p>
@@ -71,12 +71,12 @@ export default function ContactPage() {
               <div className="mt-8 border-t border-royal/15 pt-6">
                 {hasSocial ? (
                   <>
-                    <h3 className="font-heading text-lg font-bold text-royal-ink">Follow our social media</h3>
+                    <h3 className="font-heading text-xl font-bold text-royal-ink">Follow our social media</h3>
                     <SocialLinks links={social} className="mt-3" itemClassName="bg-royal-bright text-white hover:bg-royal" />
                   </>
                 ) : (
                   <>
-                    <h3 className="font-heading text-lg font-bold text-royal-ink">Prefer to chat?</h3>
+                    <h3 className="font-heading text-xl font-bold text-royal-ink">Prefer to chat?</h3>
                     <div className="mt-3 flex flex-wrap gap-3">
                       <a
                         href={whatsappLink()}
@@ -97,7 +97,7 @@ export default function ContactPage() {
 
             {/* Send us a message */}
             <div className="p-7 sm:p-10 lg:p-12">
-              <h2 className="font-heading text-[32px] font-bold text-royal-ink sm:text-[38px]">Send us a message</h2>
+              <h2 className="font-heading text-4xl md:text-5xl xl:text-6xl font-bold text-royal-ink leading-[1.1]">Send us a message</h2>
               <p className="mb-8 mt-3 text-ink-muted">We reply during working hours. Fields marked * are required.</p>
               <ContactForm />
             </div>

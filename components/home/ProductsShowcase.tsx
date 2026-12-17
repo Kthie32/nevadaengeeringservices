@@ -37,9 +37,16 @@ const ARC = `M ${A0.x} ${A0.y} A ${R} ${R} 0 1 1 ${A1.x} ${A1.y}`;
 
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
 
+/* Splash timing: discs burst out on scroll-in, then one disc "splashes" (bounce + ripples + sparks)
+   every SPLASH_GAP seconds in turn, on a 7 s loop (matches the 7 s keyframes in tailwind.config). */
+const BURST_START = 0.25;
+const BURST_STEP = 0.12;
+const SPLASH_GAP = 1.4;
+const SPARK_ANGLES = [0, 60, 120, 180, 240, 300];
+
 function Visual() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[600px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[600px] [container-type:inline-size]">
       {/* soft halo + slowly rotating dashed ring */}
       <div aria-hidden="true" className="absolute left-1/2 top-[55%] aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#FFFFFF_0%,#EEF3FD_55%,rgba(238,243,253,0)_72%)]" />
       <svg aria-hidden="true" viewBox={`0 0 ${VB} ${VB}`} className="absolute inset-0 h-full w-full">
@@ -87,13 +94,37 @@ function Visual() {
           const product = getProduct(slug);
           if (!product) return null;
           const p = pt(deg);
+          // Vector from this disc back to the centre (helmet), as a share of the visual's width.
+          const burst = {
+            "--sx": `${((C.x - p.x) / VB) * 100}cqw`,
+            "--sy": `${((C.y - 40 - p.y) / VB) * 100}cqw`,
+          } as CSSProperties;
+          const splashAt = BURST_START + 1.4 + i * SPLASH_GAP; // first recurring splash after the burst lands
           return (
             <li key={slug} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${(p.x / VB) * 100}%`, top: `${(p.y / VB) * 100}%` }}>
-              <div data-anim className="animate-pop-in" style={delay(0.25 + i * 0.12)}>
+              <div data-anim className="animate-splash-out" style={{ ...burst, ...delay(BURST_START + i * BURST_STEP) }}>
                 <Link href={`/quote?product=${product.slug}`} className="group flex flex-col items-center">
-                  <span className="motion-safe-loop inline-flex animate-bob items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal to-royal-deep p-[7px] shadow-[0_12px_26px_rgba(10,31,107,0.38)] ring-4 ring-white" style={delay(i * 0.6)}>
-                    <span className="relative block h-[58px] w-[58px] overflow-hidden rounded-full bg-white sm:h-[74px] sm:w-[74px]">
-                      <Image src={product.image.src} alt={product.image.alt} fill sizes="74px" className="object-cover transition-transform duration-300 group-hover:scale-110" />
+                  <span className="relative inline-flex">
+                    {/* splash: two ripple rings + spark dots, repeating */}
+                    <span aria-hidden="true" className="motion-safe-loop pointer-events-none absolute inset-0 animate-ripple rounded-full border-4 border-royal-bright" style={delay(splashAt)} />
+                    <span aria-hidden="true" className="motion-safe-loop pointer-events-none absolute inset-0 animate-ripple rounded-full border-2 border-royal-sky" style={delay(splashAt + 0.18)} />
+                    {SPARK_ANGLES.map((a) => (
+                      <span
+                        key={a}
+                        aria-hidden="true"
+                        className="motion-safe-loop pointer-events-none absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 animate-spark rounded-full bg-royal-sky shadow-[0_0_10px_#7DB4FF]"
+                        style={{ ...delay(splashAt), "--a": `${a + i * 17}deg` } as CSSProperties}
+                      />
+                    ))}
+                    <span className="motion-safe-loop inline-flex animate-bob" style={delay(i * 0.6)}>
+                      <span
+                        className="motion-safe-loop inline-flex animate-splash-bounce items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal to-royal-deep p-[7px] shadow-[0_12px_26px_rgba(10,31,107,0.38)] ring-4 ring-white"
+                        style={delay(splashAt)}
+                      >
+                        <span className="relative block h-[58px] w-[58px] overflow-hidden rounded-full bg-white sm:h-[74px] sm:w-[74px]">
+                          <Image src={product.image.src} alt={product.image.alt} fill sizes="74px" className="object-cover transition-transform duration-300 group-hover:scale-110" />
+                        </span>
+                      </span>
                     </span>
                   </span>
                   <span className="mt-2 w-[84px] text-center font-heading text-[12px] font-bold uppercase leading-tight tracking-wide text-royal-ink group-hover:text-royal-bright sm:w-auto sm:whitespace-nowrap sm:text-[15px]">
@@ -114,7 +145,7 @@ export function ProductsShowcase() {
   const dots = { backgroundImage: "radial-gradient(#2563EB 1.6px, transparent 1.8px)", backgroundSize: "12px 12px" };
 
   return (
-    <section aria-labelledby="products-heading" className="relative isolate overflow-hidden bg-white py-16 lg:py-24">
+    <section aria-labelledby="products-heading" className="relative isolate overflow-hidden bg-white py-10 lg:py-14">
       {/* poster decorations: dot field top-left, soft arc top-right, fine wave lines bottom-right */}
       <div aria-hidden="true" className="absolute left-0 top-0 -z-10 h-28 w-56 opacity-40 [mask-image:linear-gradient(to_bottom_right,black,transparent)]" style={dots} />
       <div aria-hidden="true" className="absolute -right-40 -top-40 -z-10 h-96 w-96 rounded-full border-[40px] border-royal-tint" />
@@ -124,20 +155,20 @@ export function ProductsShowcase() {
         ))}
       </svg>
 
-      <Reveal className="container grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
+      <Reveal className="container grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
         {/* ── Left ── */}
         <div>
           <p data-anim className="inline-block animate-fade-up rounded-r-full rounded-tl-lg bg-royal px-5 py-2 font-heading text-sm font-bold uppercase tracking-wider text-white" style={delay(0)}>
             Products & Industrial Supplies
           </p>
           <h2 id="products-heading" className="mt-6 font-body uppercase leading-[0.95] tracking-tight">
-            <span data-anim className="block animate-fade-up text-[38px] font-normal text-[#1E2230] sm:text-[56px]" style={delay(0.08)}>
+            <span data-anim className="block animate-splash-text text-[38px] font-normal text-[#1E2230] sm:text-[56px]" style={delay(0.08)}>
               Quality
             </span>
-            <span data-anim className="block animate-fade-up text-[48px] font-extrabold text-royal sm:text-[72px]" style={delay(0.16)}>
+            <span data-anim className="block animate-splash-text text-[48px] font-extrabold text-royal sm:text-[72px]" style={delay(0.16)}>
               Supplies
             </span>
-            <span data-anim className="block animate-fade-up text-[34px] font-extrabold text-royal sm:text-[52px]" style={delay(0.24)}>
+            <span data-anim className="block animate-splash-text text-[34px] font-extrabold text-royal sm:text-[52px]" style={delay(0.24)}>
               For Every Job.
             </span>
           </h2>
@@ -149,7 +180,7 @@ export function ProductsShowcase() {
           </p>
 
           {/* What We Supply box */}
-          <div data-anim className="relative mt-10 max-w-lg animate-fade-up rounded-2xl border border-royal/15 bg-white/80 px-5 pb-4 pt-8 shadow-[0_12px_30px_rgba(31,69,196,0.08)]" style={delay(0.44)}>
+          <div data-anim className="relative mt-7 max-w-lg animate-fade-up rounded-2xl border border-royal/15 bg-white/80 px-5 pb-4 pt-8 shadow-[0_12px_30px_rgba(31,69,196,0.08)]" style={delay(0.44)}>
             <h3 className="absolute -top-4 left-5 rounded-t-lg rounded-br-lg bg-royal px-5 py-2 font-heading text-base font-bold text-white">What We Supply</h3>
             <ul className="divide-y divide-royal/15">
               {productCategories.map((c, i) => (

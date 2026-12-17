@@ -14,7 +14,7 @@ function Item({ icon, title, children }: { icon: string; title: string; children
         <Icon name={icon} size={24} />
       </span>
       <div className="min-w-0 pt-1">
-        <h3 className="font-heading text-lg font-bold text-royal-ink">{title}</h3>
+        <h3 className="font-heading text-xl font-bold text-royal-ink">{title}</h3>
         <div className="mt-1 space-y-0.5 text-[15px] text-ink-muted">{children}</div>
       </div>
     </li>

@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  /* System font stack (as on mindcrescentlabs.com): headings, body and display all use it. */
+  :root {
+    --font-system: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-heading: var(--font-system);
+    --font-body: var(--font-system);
+    --font-display: var(--font-system);
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -15,8 +23,9 @@
   h2,
   h3,
   h4 {
-    @apply font-heading;
+    @apply font-heading font-bold;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   /* Visible focus: 2px blue outline + white halo (visible on light and dark backgrounds) */
   :focus-visible {
@@ -85,6 +94,11 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* Headings waiting to splash in (set by components/SplashHeadings.tsx once JS runs). */
+.splash-wait {
+  opacity: 0;
 }
 
 .skip-link {

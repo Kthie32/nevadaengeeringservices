@@ -35,7 +35,7 @@ export function GlassCard({
           <span className="inline-flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_10px_24px_rgba(37,99,235,0.45)] ring-4 ring-white">
             <Icon name={icon} size={32} />
           </span>
-          <h3 className="pb-1 font-heading text-[24px] font-bold leading-[1.05] text-royal-ink group-hover:text-royal-bright">{title}</h3>
+          <h3 className="pb-1 font-heading text-2xl font-bold leading-[1.05] text-royal-ink group-hover:text-royal-bright">{title}</h3>
         </div>
         <p className="mt-4 text-center text-[15px] leading-relaxed text-ink">{text}</p>
       </div>

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { CountUp } from "@/components/CountUp";
 import { JsonLd } from "@/components/JsonLd";
+import { LifecycleWheel } from "@/components/about/LifecycleWheel";
 import { CtaBand } from "@/components/sections";
 import { TeamCircles } from "@/components/TeamCircles";
 import { products } from "@/content/products";
@@ -15,7 +17,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
  * ABOUT — layout from the "SkyStructure · High-End Infrastructure & Engineering" template, in the
  * site-wide royal palette: dark photo hero with serif headline → three overlapping panels
  * (About Us / Our Expertise / Recent Projects) → "Company Overview" with stat boxes + photo →
- * mission & values → credentials → team → CTA.
+ * lifecycle wheel → mission & values → credentials → team → CTA.
  * Stats are real counts from the site content (services, product lines, directors) — nothing invented.
  */
 
@@ -37,9 +39,9 @@ const expertise = [
 export default function AboutPage() {
   const recent = projects.filter((p) => p.featured).slice(0, 2);
   const overviewStats = [
-    { value: String(services.length), label: "Specialist services" },
-    { value: String(products.length), label: "Product lines supplied" },
-    { value: String(team.length), label: "Directors leading the team" },
+    { value: services.length, label: "Specialist services" },
+    { value: products.length, label: "Product lines supplied" },
+    { value: team.length, label: "Directors leading the team" },
   ];
 
   return (
@@ -51,7 +53,7 @@ export default function AboutPage() {
         <Image src="/images/about/nevada-engineering-team-uniform.webp" alt="" aria-hidden="true" fill priority sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-royal-deep via-royal-deep/85 to-royal-dark/40" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-royal-deep to-transparent" />
-        <div className="container pt-14 lg:pt-24">
+        <div className="container pt-10 lg:pt-14">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/70">
             <ol className="flex items-center gap-2">
               <li>
@@ -62,7 +64,7 @@ export default function AboutPage() {
             </ol>
           </nav>
           <p className="font-heading text-eyebrow font-semibold uppercase text-royal-sky">About Us</p>
-          <h1 id="about-h1" className="mt-3 max-w-3xl font-display text-[44px] font-semibold leading-[1.08] sm:text-[64px]">
+          <h1 id="about-h1" className="mt-3 max-w-3xl font-display text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.08]">
             Building a Stronger, Smarter Uganda
           </h1>
           <p className="mt-5 text-xl text-white/85">{site.taglineSentence}</p>
@@ -85,7 +87,7 @@ export default function AboutPage() {
             <Image src="/images/about/engineers-reviewing-technical-drawings.webp" alt="" aria-hidden="true" fill sizes="(min-width: 1024px) 380px, 100vw" className="-z-20 object-cover" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-royal-deep/95 via-royal-deep/80 to-royal-dark/60" />
             <div>
-              <h2 className="font-display text-[28px] font-semibold">About Us</h2>
+              <h2 className="font-display text-3xl md:text-4xl font-bold leading-[1.1]">About Us</h2>
               <p className="mt-4 text-white/85">{site.about.whoWeAre[0]}</p>
             </div>
             <ul className="mt-6 space-y-2 text-sm">
@@ -99,12 +101,12 @@ export default function AboutPage() {
 
           {/* Our Expertise */}
           <article className="rounded-[22px] bg-gradient-to-br from-royal-dark via-royal to-royal-bright p-7 text-white shadow-[0_24px_50px_rgba(31,69,196,0.4)]">
-            <h2 className="font-display text-[28px] font-semibold">Our Expertise</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold leading-[1.1]">Our Expertise</h2>
             <ul className="mt-6 grid grid-cols-2 divide-white/15 overflow-hidden rounded-2xl border border-white/15">
               {expertise.map((e, i) => (
                 <li key={e.title} className={`p-5 ${i % 2 === 0 ? "border-r border-white/15" : ""} ${i < 2 ? "border-b border-white/15" : ""}`}>
                   <Icon name={e.icon} size={30} className="text-royal-sky" />
-                  <h3 className="mt-3 font-heading text-lg font-bold leading-tight">{e.title}</h3>
+                  <h3 className="mt-3 font-heading text-xl font-bold leading-tight">{e.title}</h3>
                   <p className="mt-1 text-sm text-white/80">{e.text}</p>
                 </li>
               ))}
@@ -114,7 +116,7 @@ export default function AboutPage() {
           {/* Recent Projects */}
           <article className="rounded-[22px] bg-royal-deep p-7 text-white shadow-[0_24px_50px_rgba(10,31,107,0.35)]">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-[28px] font-semibold">Recent Projects</h2>
+              <h2 className="font-display text-3xl md:text-4xl font-bold leading-[1.1]">Recent Projects</h2>
               <Link href="/projects" className="text-sm font-semibold text-royal-sky hover:underline">
                 View all
               </Link>
@@ -136,10 +138,10 @@ export default function AboutPage() {
       </section>
 
       {/* ───────── COMPANY OVERVIEW ───────── */}
-      <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-24 bg-white py-16 lg:py-24">
-        <div className="container grid items-center gap-12 lg:grid-cols-2">
+      <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-24 bg-white pb-4 pt-10 lg:pb-6 lg:pt-10">
+        <div className="container grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <h2 id="overview-heading" className="font-display text-[36px] font-semibold text-royal-ink sm:text-[44px]">
+            <h2 id="overview-heading" className="font-display text-4xl md:text-5xl xl:text-6xl font-bold text-royal-ink leading-[1.1]">
               Company <span className="text-royal-bright">Overview</span>
             </h2>
             <div className="mt-5 space-y-4 text-lg text-ink-muted">
@@ -151,7 +153,9 @@ export default function AboutPage() {
               {overviewStats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse rounded-2xl border border-royal/15 bg-gradient-to-b from-white to-royal-tint p-4 text-center shadow-[0_10px_24px_rgba(10,31,107,0.06)]">
                   <dt className="mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{s.label}</dt>
-                  <dd className="font-display text-[34px] font-semibold text-royal-bright sm:text-[42px]">{s.value}</dd>
+                  <dd className="font-display text-[34px] font-semibold text-royal-bright sm:text-[42px]">
+                    <CountUp value={s.value} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -166,14 +170,17 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ───────── LIFECYCLE WHEEL — "From enquiry to handover" (8 stages, each linked to its service) ───────── */}
+      <LifecycleWheel />
+
       {/* ───────── MISSION + VALUES ───────── */}
-      <section aria-labelledby="mission-heading" className="bg-surface py-16 lg:py-20">
+      <section aria-labelledby="mission-heading" className="bg-surface py-10 lg:py-10">
         <div className="container grid gap-6 lg:grid-cols-[1.1fr_1fr]">
           <div className="rounded-[24px] bg-gradient-to-br from-royal-deep via-royal-dark to-royal p-8 text-white shadow-[0_20px_44px_rgba(10,31,107,0.3)] lg:p-10">
             <Icon name="award" size={40} className="text-royal-sky" />
-            <h2 id="mission-heading" className="mt-4 font-display text-[30px] font-semibold">Our Mission</h2>
+            <h2 id="mission-heading" className="mt-4 font-display text-3xl md:text-4xl font-bold leading-[1.1]">Our Mission</h2>
             <p className="mt-4 text-lg text-white/90">{site.about.mission}</p>
-            <h3 className="mt-8 font-display text-[22px] font-semibold">Our Vision</h3>
+            <h3 className="mt-8 font-display text-2xl font-bold">Our Vision</h3>
             <p className="mt-2 text-white/90">{site.about.vision}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {site.about.values.map((v) => (
@@ -184,7 +191,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <div className="rounded-[24px] border border-royal/10 bg-white p-8 shadow-[0_14px_34px_rgba(10,31,107,0.08)] lg:p-10">
-            <h2 className="font-display text-[30px] font-semibold text-royal-ink">Why Clients Work With Us</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">Why Clients Work With Us</h2>
             <ul className="mt-6 space-y-4">
               {site.about.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3">
@@ -200,9 +207,9 @@ export default function AboutPage() {
       </section>
 
       {/* ───────── CREDENTIALS (⚠ SAMPLE data in content/site.ts → about.credentials) ───────── */}
-      <section aria-labelledby="credentials-heading" className="bg-white py-16 lg:py-20">
+      <section aria-labelledby="credentials-heading" className="bg-white py-10 lg:py-10">
         <div className="container">
-          <h2 id="credentials-heading" className="font-display text-[32px] font-semibold text-royal-ink">
+          <h2 id="credentials-heading" className="font-display text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">
             Registration, Certifications <span className="text-royal-bright">& Memberships</span>
           </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -211,7 +218,7 @@ export default function AboutPage() {
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white">
                   <Icon name={c.icon} size={22} />
                 </span>
-                <h3 className="mt-4 font-heading text-lg font-bold text-royal-ink">{c.title}</h3>
+                <h3 className="mt-4 font-heading text-xl font-bold text-royal-ink">{c.title}</h3>
                 <p className="mt-1 text-sm text-ink-muted">{c.text}</p>
               </li>
             ))}
@@ -220,7 +227,7 @@ export default function AboutPage() {
       </section>
 
       {/* ───────── TEAM — circle portraits (same design as /team) ───────── */}
-      <section id="team" aria-labelledby="team-heading" className="scroll-mt-24 bg-[#F7F9FD] py-16 lg:py-24">
+      <section id="team" aria-labelledby="team-heading" className="scroll-mt-24 bg-[#F7F9FD] py-10 lg:py-10">
         <div className="container">
           <TeamCircles cta />
         </div>

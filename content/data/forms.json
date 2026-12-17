@@ -1,0 +1,48 @@
+{
+  "forms": [
+    {
+      "id": "f_contact", "key": "contact", "name": "Contact", "usedFor": "Contact", "active": true, "updatedAt": "2026-12-17T00:00:00.000Z",
+      "fields": [
+        { "id": "c1", "type": "shortText", "label": "Full name", "name": "name", "placeholder": "", "help": "", "required": true, "width": "half" },
+        { "id": "c2", "type": "shortText", "label": "Company", "name": "company", "placeholder": "", "help": "", "required": false, "width": "half" },
+        { "id": "c3", "type": "email", "label": "Email", "name": "email", "placeholder": "", "help": "", "required": true, "width": "half" },
+        { "id": "c4", "type": "phone", "label": "Phone", "name": "phone", "placeholder": "", "help": "", "required": false, "width": "half" },
+        { "id": "c5", "type": "longText", "label": "Message", "name": "message", "placeholder": "", "help": "", "required": true, "width": "full" }
+      ]
+    },
+    {
+      "id": "f_quote", "key": "quote", "name": "Quote request", "usedFor": "Quote requests", "active": true, "updatedAt": "2026-12-17T00:00:00.000Z",
+      "fields": [
+        { "id": "q1", "type": "shortText", "label": "Full name", "name": "name", "required": true, "width": "half" },
+        { "id": "q2", "type": "shortText", "label": "Company", "name": "company", "required": false, "width": "half" },
+        { "id": "q3", "type": "email", "label": "Email", "name": "email", "required": true, "width": "half" },
+        { "id": "q4", "type": "phone", "label": "Phone", "name": "phone", "required": true, "width": "half" },
+        { "id": "q5", "type": "dropdown", "label": "Service or product", "name": "service", "required": false, "width": "half", "options": ["Services", "Products", "Not sure"] },
+        { "id": "q6", "type": "shortText", "label": "Project or delivery location", "name": "location", "required": true, "width": "half" },
+        { "id": "q7", "type": "budget", "label": "Budget", "name": "budget", "required": false, "width": "half" },
+        { "id": "q8", "type": "longText", "label": "What do you need?", "name": "message", "required": true, "width": "full" },
+        { "id": "q9", "type": "file", "label": "Photos or drawings", "name": "attachment", "required": false, "width": "full" }
+      ]
+    },
+    {
+      "id": "f_catalogue", "key": "catalogue", "name": "Catalogue request", "usedFor": "General", "active": true, "updatedAt": "2026-12-17T00:00:00.000Z",
+      "fields": [
+        { "id": "k1", "type": "shortText", "label": "Full name", "name": "name", "required": true, "width": "half" },
+        { "id": "k2", "type": "shortText", "label": "Company", "name": "company", "required": false, "width": "half" },
+        { "id": "k3", "type": "email", "label": "Email", "name": "email", "required": true, "width": "half" },
+        { "id": "k4", "type": "phone", "label": "Phone", "name": "phone", "required": false, "width": "half" },
+        { "id": "k5", "type": "chooseSeveral", "label": "Interested in", "name": "interests", "required": false, "width": "full", "options": ["Bearings & spares", "Electrical", "Solar", "PPE & safety", "Construction materials"] },
+        { "id": "k6", "type": "longText", "label": "Notes", "name": "message", "required": false, "width": "full" }
+      ]
+    },
+    {
+      "id": "f_privacy", "key": "privacy", "name": "Data request", "usedFor": "General", "active": true, "updatedAt": "2026-12-17T00:00:00.000Z",
+      "fields": [
+        { "id": "d1", "type": "shortText", "label": "Full name", "name": "name", "required": true, "width": "half" },
+        { "id": "d2", "type": "email", "label": "Email", "name": "email", "required": true, "width": "half" },
+        { "id": "d3", "type": "chooseOne", "label": "Request type", "name": "requestType", "required": true, "width": "full", "options": ["Send me a copy of my data", "Delete my data"] },
+        { "id": "d4", "type": "longText", "label": "Details", "name": "message", "required": false, "width": "full" }
+      ]
+    }
+  ]
+}

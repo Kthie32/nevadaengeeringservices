@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "id": "rd1", "from": "/our-services", "to": "/services", "type": "permanent", "active": true, "hits": 0 },
+    { "id": "rd2", "from": "/get-a-quote", "to": "/quote", "type": "permanent", "active": true, "hits": 0 }
+  ]
+}

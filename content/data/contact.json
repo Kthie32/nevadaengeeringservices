@@ -1,0 +1,70 @@
+{
+  "contact": {
+    "phones": [
+      {
+        "display": "+256 787 827 893",
+        "tel": "+256787827893"
+      },
+      {
+        "display": "+256 700 169 783",
+        "tel": "+256700169783"
+      },
+      {
+        "display": "+256 778 622 445",
+        "tel": "+256778622445"
+      }
+    ],
+    "whatsapp": "256787827893",
+    "whatsappConfirmed": false,
+    "email": "[info@CORRECT_DOMAIN]",
+    "quotesEmail": "[quotes@CORRECT_DOMAIN]",
+    "emailFallback": "nevadaengineeringservices@gmail.com",
+    "location": {
+      "area": "Bweyogerere",
+      "municipality": "Kira Municipality",
+      "district": "Wakiso",
+      "country": "Uganda",
+      "short": "Bweyogerere, Kira – Wakiso",
+      "street": "Plot 12, Kira Road, Bweyogerere",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bweyogerere%2C+Kira%2C+Wakiso%2C+Uganda",
+      "mapsEmbed": "https://www.google.com/maps?q=Bweyogerere,+Kira,+Wakiso,+Uganda&output=embed",
+      "geo": {
+        "latitude": "0.3544",
+        "longitude": "32.6687"
+      }
+    },
+    "hours": [
+      {
+        "days": "Mon – Fri",
+        "time": "9:00 AM – 9:00 PM",
+        "schema": {
+          "days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      },
+      {
+        "days": "Saturday",
+        "time": "9:00 AM – 7:00 PM",
+        "schema": {
+          "days": [
+            "Saturday"
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      },
+      {
+        "days": "Sunday",
+        "time": "Closed",
+        "schema": null
+      }
+    ]
+  }
+}

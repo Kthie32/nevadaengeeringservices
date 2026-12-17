@@ -3,6 +3,7 @@
 import { getProduct } from "@/content/products";
 import { getService } from "@/content/services";
 import { PUBLIC_EMAIL, QUOTES_EMAIL } from "@/lib/config";
+import { appendPrivate, readContent, writeContent } from "@/lib/admin/store";
 
 export type FormState = {
   status: "idle" | "success" | "error";
@@ -118,6 +119,20 @@ export async function submitQuote(_prev: FormState, fd: FormData): Promise<FormS
       ]),
       attachments,
     });
+    // Also store it so it appears in the admin Quote-requests board (best-effort).
+    try {
+      const existing = (await readContent("quotes").catch(() => ({}))) as { quotes?: unknown[] };
+      const quotes = Array.isArray(existing.quotes) ? existing.quotes : [];
+      const ref = `NES-${String(quotes.length + 1).padStart(4, "0")}`;
+      await writeContent("quotes", {
+        quotes: [
+          { id: `qt_${Date.now().toString(36)}`, ref, name: data.name, org: data.company, location: data.location, service: describeSubject(data.subject), email: data.email, phone: data.phone, message: data.description, status: "new", items: files.length, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+          ...quotes,
+        ],
+      });
+    } catch {
+      /* read-only host: emailed only */
+    }
     return { status: "success", message: "Thank you — your quote request has been sent. Our team will contact you during working hours." };
   } catch (err) {
     console.error("[forms] Quote submission failed:", err);
@@ -150,6 +165,18 @@ export async function submitContact(_prev: FormState, fd: FormData): Promise<For
         ["Subject", data.subject],
         ["Message", data.message],
       ]),
+    });
+    // Also store it so it appears in the admin Messages inbox (best-effort).
+    await appendPrivate("messages", "messages", {
+      id: `m_${Date.now().toString(36)}`,
+      formKey: "contact",
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      subject: data.subject,
+      message: data.message,
+      status: "new",
+      createdAt: new Date().toISOString(),
     });
     return { status: "success", message: "Thank you — your message has been sent. We will get back to you during working hours." };
   } catch (err) {

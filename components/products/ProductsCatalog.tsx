@@ -35,12 +35,12 @@ function ProductCard({ product, index, category }: { product: Product; index: nu
           sizes="(min-width: 1280px) 280px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
           className={`transition-transform duration-500 group-hover:scale-[1.06] ${isPhoto(product) ? "object-cover" : "object-contain p-6 mix-blend-multiply"}`}
         />
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-royal shadow-sm backdrop-blur">
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-royal shadow-sm backdrop-blur">
           <Icon name={category.icon} size={13} /> {category.name.split(" ")[0] === "Personal" ? "PPE" : category.name.split(" & ")[0].split(",")[0]}
         </span>
       </div>
 
-      <h3 className="mt-5 font-heading text-[22px] font-bold leading-tight text-royal-ink">{product.name}</h3>
+      <h3 className="mt-5 font-heading text-2xl font-bold leading-tight text-royal-ink">{product.name}</h3>
       <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-muted">{product.description}</p>
 
       <div className="mt-5 flex items-center gap-2">
@@ -77,7 +77,7 @@ function Group({ category, number, items }: { category: ProductCategory; number:
             <Icon name={category.icon} size={22} />
           </span>
           <div>
-            <h2 id={`cat-${category.slug}`} className="font-heading text-[26px] font-bold leading-tight text-royal-ink">
+            <h2 id={`cat-${category.slug}`} className="font-heading text-3xl md:text-4xl font-bold leading-tight text-royal-ink">
               {category.name}
             </h2>
             <p className="text-sm text-ink-muted">{category.tagline}</p>
@@ -121,7 +121,7 @@ export function CatalogView({ categories, products, initial }: { categories: Pro
   return (
     <div>
       {/* Category tabs */}
-      <div role="group" aria-label="Filter products by category" className="sticky top-[72px] z-20 -mx-4 mb-10 border-y border-royal/10 bg-white/85 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-3">
+      <div role="group" aria-label="Filter products by category" className="sticky top-[72px] z-20 -mx-4 mb-7 border-y border-royal/10 bg-white/85 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border sm:px-3">
         <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
           {[{ slug: "all", name: "All", icon: "layers" }, ...categories].map((c) => {
             const selected = c.slug === active;
@@ -151,7 +151,7 @@ export function CatalogView({ categories, products, initial }: { categories: Pro
         Showing {shown} products{active === "all" ? " in all categories" : ` in ${groups[0]?.category.name ?? ""}`}.
       </p>
 
-      <div className="space-y-16">
+      <div className="space-y-10">
         {groups.map((g) => (
           <Group key={g.category.slug} {...g} />
         ))}

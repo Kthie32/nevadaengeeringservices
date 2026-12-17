@@ -13,7 +13,7 @@ export function ExcellenceCards() {
   const { intro, cards } = site.excellence;
 
   return (
-    <section aria-labelledby="excellence-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-[#E9F2FE] via-[#F3F8FF] to-[#E3EEFD] py-16 lg:py-24">
+    <section aria-labelledby="excellence-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-[#E9F2FE] via-[#F3F8FF] to-[#E3EEFD] py-10 lg:py-14">
       {/* soft clouds / glows */}
       <div aria-hidden="true" className="absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-white blur-3xl" />
       <div aria-hidden="true" className="absolute -right-24 top-1/3 -z-10 h-80 w-80 rounded-full bg-white blur-3xl" />
@@ -25,7 +25,7 @@ export function ExcellenceCards() {
         <div className="text-center">
           <h2
             id="excellence-heading"
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 font-heading text-[34px] font-bold leading-none tracking-tight sm:text-[48px] lg:text-[56px]"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-none tracking-tight"
           >
             <span aria-hidden="true" className="hidden h-0.5 w-16 bg-gradient-to-r from-transparent to-royal-bright lg:block xl:w-24" />
             <span className="text-royal-ink">Engineering</span>
@@ -39,7 +39,7 @@ export function ExcellenceCards() {
         </div>
 
         {/* Cards */}
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((c) => (
             <li key={c.title} className="flex">
               <GlassCard href={c.href} linkLabel={`${c.title} — view service`} image={c.image} icon={c.icon} title={c.title} text={c.text} />
@@ -48,7 +48,7 @@ export function ExcellenceCards() {
         </ul>
 
         {/* CTA pill */}
-        <div className="mt-12 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <Link
             href="/projects"
             className="inline-flex h-14 items-center gap-3 rounded-full bg-gradient-to-r from-royal-dark via-royal-bright to-royal-dark px-10 font-heading text-lg font-bold text-white shadow-[0_14px_30px_rgba(31,69,196,0.4)] hover:brightness-110"

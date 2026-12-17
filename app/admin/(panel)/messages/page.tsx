@@ -1,0 +1,17 @@
+import { MessagesInbox } from "@/components/admin/MessagesInbox";
+import { storageMode } from "@/lib/admin/store";
+import { readContent } from "@/lib/admin/store";
+
+type Message = { id: string; formKey: string; name: string; email: string; phone?: string; subject?: string; message: string; status: string; createdAt: string };
+type FormDef = { key: string; name: string };
+
+export default async function MessagesPage() {
+  const [md, fd] = await Promise.all([
+    readContent("messages").catch(() => ({ messages: [] })),
+    readContent("forms").catch(() => ({ forms: [] })),
+  ]);
+  const messages = ((md as { messages?: Message[] }).messages ?? []).slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const forms = (fd as { forms?: FormDef[] }).forms ?? [];
+  const formNames = Object.fromEntries(forms.map((f) => [f.key, f.name]));
+  return <MessagesInbox messages={messages} formNames={formNames} storageReadonly={storageMode() === "readonly"} />;
+}

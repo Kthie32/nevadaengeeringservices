@@ -23,6 +23,24 @@ export function HeroSlider({ slides }: { slides: readonly Slide[] }) {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
 
+  // Only the first photo loads with the page; the others are fetched once the page has finished
+  // loading (well before the first slide change at 5 s), so they don't compete with it.
+  const [loadRest, setLoadRest] = useState(false);
+  useEffect(() => {
+    const start = () => window.setTimeout(() => setLoadRest(true), 1200);
+    if (document.readyState === "complete") {
+      const t = start();
+      return () => window.clearTimeout(t);
+    }
+    let t: number | undefined;
+    const onLoad = () => (t = start());
+    window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(t);
+    };
+  }, []);
+
   useEffect(() => {
     if (paused || reduced.current || count < 2) return;
     const t = window.setInterval(() => {
@@ -53,16 +71,18 @@ export function HeroSlider({ slides }: { slides: readonly Slide[] }) {
             aria-hidden={!active}
             className={`absolute inset-0 transition-opacity duration-1000 ease-out ${active ? "opacity-100" : "opacity-0"}`}
           >
-            <Image
-              src={s.src}
-              alt={s.alt}
-              fill
-              priority={i === 0}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              quality={72}
-              className={`object-cover ${active ? "motion-safe-loop animate-kenburns" : ""}`}
-            />
+            {i === 0 || loadRest || active ? (
+              <Image
+                src={s.src}
+                alt={s.alt}
+                fill
+                priority={i === 0}
+                fetchPriority={i === 0 ? "high" : "low"}
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                quality={72}
+                className={`object-cover ${active ? "motion-safe-loop animate-kenburns" : ""}`}
+              />
+            ) : null}
           </div>
         );
       })}

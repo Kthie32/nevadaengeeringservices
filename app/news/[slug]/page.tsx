@@ -64,7 +64,7 @@ export default function NewsPostPage({ params }: Params) {
               ),
             )}
           </div>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-7 flex flex-wrap gap-4">
             {post.relatedProductCategory ? <ButtonSecondary href={`/products?category=${post.relatedProductCategory}`}>Browse Safety Products</ButtonSecondary> : null}
             <ButtonSecondary href="/news">All News</ButtonSecondary>
           </div>

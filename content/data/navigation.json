@@ -1,0 +1,22 @@
+{
+  "mainNav": [
+    { "label": "Home", "href": "/", "mega": false },
+    { "label": "About", "href": "/about", "mega": false },
+    { "label": "Services", "href": "/services", "mega": true },
+    { "label": "Products", "href": "/products", "mega": false },
+    { "label": "Projects", "href": "/projects", "mega": false },
+    { "label": "Team", "href": "/team", "mega": false },
+    { "label": "News", "href": "/news", "mega": false },
+    { "label": "Contact", "href": "/contact", "mega": false }
+  ],
+  "footerCompanyLinks": [
+    { "label": "Who We Are", "href": "/about" },
+    { "label": "Services We Provide", "href": "/services" },
+    { "label": "What We Have Done", "href": "/projects" },
+    { "label": "Our Team", "href": "/team" },
+    { "label": "Products", "href": "/products" },
+    { "label": "News & Updates", "href": "/news" },
+    { "label": "Contact Us", "href": "/contact" },
+    { "label": "Request a Quote", "href": "/quote" }
+  ]
+}

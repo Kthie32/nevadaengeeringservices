@@ -1,0 +1,34 @@
+{
+  "theme": {
+    "brandColor": "#2563EB",
+    "brandColorDark": "#0A1F6B",
+    "accentColor": "#7DB4FF",
+    "headingFont": "System default (Segoe UI / San Francisco / Roboto)",
+    "bodyFont": "System default (Segoe UI / San Francisco / Roboto)"
+  },
+  "catalogue": {
+    "servicesIntro": "Engineering, maintenance and quality supplies for businesses, industries and individuals across Uganda.",
+    "productsIntro": "We supply and distribute high-grade mechanical spares, electrical gear and safety equipment — sourced for your operation and quoted to your needs.",
+    "projectsIntro": "Our portfolio of engineering projects, technical installations and industrial solutions — delivered by one team, from first site visit to handover."
+  },
+  "quote": {
+    "referencePrefix": "NES-",
+    "notifyEmail": "",
+    "showPrices": false,
+    "introText": "Tell us what you need and our team will prepare a quotation."
+  },
+  "email": {
+    "quoteSubject": "New quote request from the website",
+    "quoteAutoReply": "Thank you for your enquiry. Our team will review your request and get back to you during working hours.",
+    "contactSubject": "New message from the website",
+    "contactAutoReply": "Thank you for contacting Nevada Engineering. We will reply during working hours."
+  },
+  "chat": {
+    "enabled": true,
+    "buttonText": "Contact Us",
+    "whatsappMessage": "Hello Nevada Engineering, I found you on your website and would like to make an enquiry.",
+    "showWhatsApp": true,
+    "showCall": true,
+    "showEmail": true
+  }
+}

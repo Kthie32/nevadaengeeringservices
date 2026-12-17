@@ -16,7 +16,7 @@ export function Footer() {
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
-      <div className="container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-24">
+      <div className="container grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-4 lg:py-14">
         {/* About */}
         <div>
           <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} — home`}>
@@ -34,7 +34,7 @@ export function Footer() {
 
         {/* Services */}
         <nav aria-labelledby="footer-services">
-          <h3 id="footer-services" className="font-heading text-h3 font-semibold text-white">
+          <h3 id="footer-services" className="font-heading text-2xl font-bold text-white">
             Services
           </h3>
           <ul className="mt-6 space-y-2 text-sm">
@@ -50,7 +50,7 @@ export function Footer() {
 
         {/* Company */}
         <nav aria-labelledby="footer-company">
-          <h3 id="footer-company" className="font-heading text-h3 font-semibold text-white">
+          <h3 id="footer-company" className="font-heading text-2xl font-bold text-white">
             Company
           </h3>
           <ul className="mt-6 space-y-2 text-sm">
@@ -66,7 +66,7 @@ export function Footer() {
 
         {/* Contact */}
         <div>
-          <h3 className="font-heading text-h3 font-semibold text-white">Contact</h3>
+          <h3 className="font-heading text-2xl font-bold text-white">Contact</h3>
           <ul className="mt-6 space-y-4 text-sm">
             <li className="flex gap-3">
               <Icon name="pin" size={20} className="shrink-0 text-royal-sky" />

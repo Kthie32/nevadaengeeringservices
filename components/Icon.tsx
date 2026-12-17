@@ -27,6 +27,7 @@ const strokePaths: Record<string, JSX.Element> = {
   maintenance: (<><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5M12 7v5l3 2" /></>),
   phone: (<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />),
   mail: (<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></>),
+  chat: (<><path d="M21 12a8 8 0 0 1-11.6 7.14L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z" /><path d="M8.5 12h.01M12.5 12h.01M16.5 12h.01" /></>),
   pin: (<><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>),
   clock: (<><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>),
   menu: (<path d="M4 6h16M4 12h16M4 18h16" />),
@@ -52,6 +53,9 @@ const fillPaths: Record<string, JSX.Element> = {
 };
 
 export type IconKey = keyof typeof strokePaths | keyof typeof fillPaths;
+
+/** Every available icon name (used by the admin dashboard's icon picker). */
+export const iconNames: string[] = [...Object.keys(strokePaths), ...Object.keys(fillPaths)].sort();
 
 export function Icon({ name, size = 24, title, className, ...rest }: { name: string; size?: number; title?: string } & SVGProps<SVGSVGElement>) {
   const fill = fillPaths[name];
