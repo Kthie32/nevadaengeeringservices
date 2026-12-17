@@ -1,0 +1,129 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Icon } from "@/components/Icon";
+import { Placeholder } from "@/components/Placeholder";
+import { SocialLinks } from "@/components/SocialLinks";
+import { contact } from "@/content/contact";
+import { footerCompanyLinks } from "@/content/navigation";
+import { services } from "@/content/services";
+import { site } from "@/content/site";
+import { social } from "@/content/social";
+import { CURRENT_YEAR, PUBLIC_EMAIL, isPlaceholder, whatsappLink } from "@/lib/config";
+
+export function Footer() {
+  return (
+    <footer className="bg-navy-dark text-white/80" aria-labelledby="footer-heading">
+      <h2 id="footer-heading" className="sr-only">
+        Footer
+      </h2>
+      <div className="container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4 lg:py-24">
+        {/* About */}
+        <div>
+          <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} — home`}>
+            <span className="rounded-btn bg-white p-1">
+              <Image src={site.logo.src} alt="" width={48} height={48} className="h-12 w-12" />
+            </span>
+            <span className="font-heading text-lg font-bold leading-tight text-white">
+              NEVADA ENGINEERING
+              <span className="block text-xs font-medium text-white/70">Services and Supplies Ltd</span>
+            </span>
+          </Link>
+          <p className="mt-6 text-sm leading-relaxed">{site.footerAbout}</p>
+          <SocialLinks links={social} className="mt-6" itemClassName="bg-white/10 text-white hover:bg-accent hover:text-white" />
+        </div>
+
+        {/* Services */}
+        <nav aria-labelledby="footer-services">
+          <h3 id="footer-services" className="font-heading text-h3 font-semibold text-white">
+            Services
+          </h3>
+          <ul className="mt-6 space-y-2 text-sm">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className="hover:text-white hover:underline">
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Company */}
+        <nav aria-labelledby="footer-company">
+          <h3 id="footer-company" className="font-heading text-h3 font-semibold text-white">
+            Company
+          </h3>
+          <ul className="mt-6 space-y-2 text-sm">
+            {footerCompanyLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-white hover:underline">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Contact */}
+        <div>
+          <h3 className="font-heading text-h3 font-semibold text-white">Contact</h3>
+          <ul className="mt-6 space-y-4 text-sm">
+            <li className="flex gap-3">
+              <Icon name="pin" size={20} className="shrink-0 text-royal-sky" />
+              <a href={contact.location.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                {contact.location.area}, {contact.location.municipality}, {contact.location.district}
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="phone" size={20} className="shrink-0 text-royal-sky" />
+              <span className="flex flex-col">
+                {contact.phones.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className="hover:text-white hover:underline">
+                    {p.display}
+                  </a>
+                ))}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="whatsapp" size={20} className="shrink-0 text-royal-sky" />
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
+                Chat on WhatsApp
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="mail" size={20} className="shrink-0 text-royal-sky" />
+              <a href={`mailto:${PUBLIC_EMAIL}`} className="break-all hover:text-white hover:underline">
+                {PUBLIC_EMAIL}
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="clock" size={20} className="shrink-0 text-royal-sky" />
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                {contact.hours.map((h) => (
+                  <div key={h.days} className="contents">
+                    <dt className="text-white">{h.days}</dt>
+                    <dd>{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container flex flex-col items-start justify-between gap-3 py-6 text-sm sm:flex-row sm:items-center">
+          <p>
+            © {CURRENT_YEAR} {site.name}. All rights reserved.
+          </p>
+          {isPlaceholder(site.registrationNumber) ? (
+            <Placeholder inline onDark label="REGISTRATION NO." className="py-1" />
+          ) : (
+            <p>Company Reg. No. {site.registrationNumber}</p>
+          )}
+        </div>
+      </div>
+    </footer>
+  );
+}

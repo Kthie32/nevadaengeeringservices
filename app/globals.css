@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-body text-base text-ink antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+  /* Visible focus: 2px blue outline + white halo (visible on light and dark backgrounds) */
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    box-shadow: 0 0 0 4px #ffffff;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .hero-overlay {
+    background: linear-gradient(90deg, rgba(11, 31, 61, 0.88) 0%, rgba(11, 31, 61, 0.55) 55%, transparent 100%);
+  }
+  /* On narrow screens text spans the full width, so keep the overlay dark across it for AA contrast. */
+  @media (max-width: 767px) {
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(11, 31, 61, 0.8) 0%, rgba(11, 31, 61, 0.88) 100%);
+    }
+  }
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-royal-ink;
+  }
+  /* Form fields — soft filled style (Kassapay-inspired), used site-wide (contact + quote forms) */
+  .field-input {
+    @apply block min-h-12 w-full rounded-full border border-transparent bg-[#EFF3FA] px-5 py-3 text-base text-ink transition-colors placeholder:text-ink-muted/70 hover:bg-[#E8EEF8] focus:border-royal-bright focus:bg-white focus:outline-none;
+  }
+  textarea.field-input {
+    @apply rounded-2xl;
+  }
+  select.field-input {
+    @apply appearance-none pr-12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F45C4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-size: 18px;
+    background-position: right 18px center;
+    background-repeat: no-repeat;
+  }
+  .field-input[aria-invalid="true"] {
+    @apply border-red-700 bg-red-50;
+  }
+  .field-error {
+    @apply mt-1 text-sm font-medium text-red-700;
+  }
+}
+
+/* Scroll-reveal: elements wait (invisible) until <Reveal> adds .is-visible, then play their animation. */
+.reveal-wait [data-anim] {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-anim],
+  .motion-safe-loop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 16px;
+}
