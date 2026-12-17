@@ -1,48 +1,6 @@
 {
   "pages": [
     {
-      "id": "txsir5nu",
-      "slug": "new-page-2",
-      "title": "Untitled page",
-      "status": "draft",
-      "updatedAt": "2026-12-17T11:54:32.511Z",
-      "seo": {
-        "title": "",
-        "description": ""
-      },
-      "sections": [
-        {
-          "id": "4fqx576x",
-          "type": "pageHeader",
-          "data": {
-            "heading": "Untitled page",
-            "intro": ""
-          }
-        }
-      ]
-    },
-    {
-      "id": "nikn5wmd",
-      "slug": "new-page",
-      "title": "Untitled page",
-      "status": "draft",
-      "updatedAt": "2026-12-17T11:24:56.419Z",
-      "seo": {
-        "title": "",
-        "description": ""
-      },
-      "sections": [
-        {
-          "id": "rj5acbvk",
-          "type": "pageHeader",
-          "data": {
-            "heading": "Untitled page",
-            "intro": ""
-          }
-        }
-      ]
-    },
-    {
       "id": "example1",
       "slug": "example-page",
       "title": "Example page",

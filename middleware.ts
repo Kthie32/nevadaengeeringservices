@@ -36,7 +36,10 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  return NextResponse.next();
+  // Pass the path to the app so the not-found page can apply newly-added redirects at request time.
+  const headers = new Headers(req.headers);
+  headers.set("x-pathname", pathname);
+  return NextResponse.next({ request: { headers } });
 }
 
 // Run on all pages (so redirects work), but skip Next internals and static assets.

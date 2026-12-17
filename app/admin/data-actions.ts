@@ -25,7 +25,7 @@ function validRedirect(from: string, to: string): string | null {
 async function saveRedirects(redirects: Redirect[], note: string) {
   await writeContent("redirects", { redirects });
   revalidatePath("/", "layout");
-  return { ok: true, message: `${note} It takes effect after the next build (instant in dev).` };
+  return { ok: true, message: `${note} It applies right away for old or removed addresses.` };
 }
 
 export async function addRedirect(from: string, to: string, type: "permanent" | "temporary") {
