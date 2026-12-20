@@ -1,9 +1,11 @@
 import { FormsList } from "@/components/admin/FormsList";
 import { readContent } from "@/lib/admin/store";
+import { requireView } from "@/lib/admin/guardPage";
 
 type FormDef = { id: string; key: string; name: string; usedFor: string; active: boolean; updatedAt: string; fields: unknown[] };
 
 export default async function FormsPage() {
+  await requireView("forms.view");
   const [fd, md, qd] = await Promise.all([
     readContent("forms").catch(() => ({ forms: [] })),
     readContent("messages").catch(() => ({ messages: [] })),

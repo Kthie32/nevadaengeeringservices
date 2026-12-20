@@ -6,6 +6,8 @@ import { TeamCircles } from "@/components/TeamCircles";
 import { site } from "@/content/site";
 import { PUBLIC_EMAIL } from "@/lib/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 /**
  * OUR TEAM — circle-portrait layout (see components/TeamCircles.tsx) in the royal palette,
@@ -24,7 +26,13 @@ const cvMailto = `mailto:${PUBLIC_EMAIL}?subject=${encodeURIComponent("CV submis
   "Hello Nevada Engineering,\n\nPlease find my CV attached.\n\nName:\nPhone:\nArea of expertise:\n",
 )}`;
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  await ensureContent();
+  return <SystemPage pageKey="team" blocks={{ body: <Body /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Team", path: "/team" }])} />

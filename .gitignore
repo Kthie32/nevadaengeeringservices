@@ -16,3 +16,7 @@ content/data/messages.json
 content/data/quotes.json
 content/data/users.json
 content/data/activity.json
+
+# Firebase service-account keys — never commit
+*firebase-adminsdk*.json
+serviceAccount*.json

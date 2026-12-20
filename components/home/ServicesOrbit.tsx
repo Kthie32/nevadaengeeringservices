@@ -73,7 +73,7 @@ export function ServicesOrbit() {
   const dotsBlue = { backgroundImage: "radial-gradient(#2563EB 1.6px, transparent 1.8px)", backgroundSize: "14px 14px" };
 
   return (
-    <section aria-labelledby="services-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-white to-[#EEF3FD] pt-10 lg:pt-14">
+    <section aria-labelledby="services-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-surface via-white to-mist pt-10 lg:pt-14">
       {/* decorative dot fields */}
       <div aria-hidden="true" className="absolute left-0 top-8 -z-10 hidden h-28 w-[26%] rounded-r-sm bg-royal-deep lg:block" style={dotsDark} />
       <div aria-hidden="true" className="absolute right-0 top-[45%] -z-10 hidden h-72 w-40 opacity-40 lg:block [mask-image:linear-gradient(to_left,black,transparent)]" style={dotsBlue} />

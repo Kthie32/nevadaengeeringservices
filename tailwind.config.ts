@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import { tw } from "./lib/theme";
 
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.ts"],
@@ -11,15 +12,25 @@ const config: Config = {
     extend: {
       colors: {
         // Site palette = "Tailored Solutions" royal blue. (Names kept so existing classes follow.)
-        navy: { DEFAULT: "#0E2A8C", dark: "#0A1F6B" },
+        // Brand colours are DESIGN TOKENS (CSS variables) editable in Admin → Settings → Branding & identity.
+        // Defaults (lib/theme.ts) = the original Nevada royal-blue palette. Opacity modifiers still work.
+        navy: { DEFAULT: tw("royalDark"), dark: tw("royalDeep") },
         // accent = bright royal blue for CTAs/highlights; accent.text = darker blue for small text on white (AA).
-        accent: { DEFAULT: "#2563EB", hover: "#1D4ED8", text: "#1D4ED8" },
-        surface: "#F4F7FE",
-        mist: "#EEF3FD", // light blue-grey band ("How it works")
-        // Royal blue palette for the poster-style /services page
-        royal: { DEFAULT: "#1F45C4", dark: "#0E2A8C", deep: "#0A1F6B", light: "#3A6BF0", tint: "#EEF3FD", bright: "#2563EB", sky: "#7DB4FF", ink: "#0A1A5C" },
-        ink: { DEFAULT: "#1A1F2B", muted: "#5B6474" },
-        line: "#E2E6EC",
+        accent: { DEFAULT: tw("accent"), hover: tw("accentHover"), text: tw("accentHover") },
+        surface: tw("surface"),
+        mist: tw("mist"), // light blue-grey band ("How it works")
+        royal: {
+          DEFAULT: tw("royal"),
+          dark: tw("royalDark"),
+          deep: tw("royalDeep"),
+          light: tw("royalLight"),
+          tint: tw("royalTint"),
+          bright: tw("royalBright"),
+          sky: tw("royalSky"),
+          ink: tw("royalInk"),
+        },
+        ink: { DEFAULT: tw("ink"), muted: tw("inkMuted") },
+        line: tw("line"),
         whatsapp: { DEFAULT: "#25D366", hover: "#1EBE5A" },
         // Dark admin dashboard theme (royal-blue flavoured). Used only under /admin.
         ad: {

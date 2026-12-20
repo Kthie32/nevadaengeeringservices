@@ -5,6 +5,8 @@ import { Section } from "@/components/ui";
 import { getProduct, products } from "@/content/products";
 import { getService, services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 export const metadata = pageMetadata({
   title: "Request a Free Quote | Nevada Engineering Uganda",
@@ -15,7 +17,13 @@ export const metadata = pageMetadata({
 
 type Props = { searchParams: { service?: string; product?: string } };
 
-export default function QuotePage({ searchParams }: Props) {
+export default async function QuotePage({ searchParams }: Props) {
+  await ensureContent();
+  return <SystemPage pageKey="quote" blocks={{ body: <Body searchParams={searchParams} /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body({ searchParams }: Props) {
   const service = searchParams.service ? getService(searchParams.service) : undefined;
   const product = searchParams.product ? getProduct(searchParams.product) : undefined;
   const defaultSubject = service ? `service:${service.slug}` : product ? `product:${product.slug}` : "";
@@ -45,7 +53,7 @@ export default function QuotePage({ searchParams }: Props) {
               productOptions={products.map((p) => ({ value: `product:${p.slug}`, label: p.name }))}
             />
           </div>
-          <aside aria-labelledby="quote-contact-heading" className="h-fit rounded-[24px] bg-[#F4F7FE] p-7 ring-1 ring-royal/10 lg:sticky lg:top-24">
+          <aside aria-labelledby="quote-contact-heading" className="h-fit rounded-[24px] bg-surface p-7 ring-1 ring-royal/10 lg:sticky lg:top-24">
             <h2 id="quote-contact-heading" className="mb-6 font-heading text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">
               Prefer to talk?
             </h2>

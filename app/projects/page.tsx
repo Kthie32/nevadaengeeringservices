@@ -9,6 +9,8 @@ import { projects, type Project } from "@/content/projects";
 import { getService, services } from "@/content/services";
 import { isPlaceholder } from "@/lib/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 /**
  * PROJECTS — layout from the "Compton · IT Infrastructure Audit" poster, in the royal palette:
@@ -88,7 +90,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  await ensureContent();
+  return <SystemPage pageKey="projects" blocks={{ body: <Body /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body() {
   const cards = projects.map((p, i) => ({ key: p.slug, group: p.service, node: <ProjectCard project={p} index={i + 1} /> }));
   const groups = services.filter((s) => projects.some((p) => p.service === s.slug)).map((s) => ({ slug: s.slug, name: s.shortTitle }));
   const keyAreas = services
@@ -102,10 +110,10 @@ export default function ProjectsPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }])} />
 
       {/* ───────── HERO ───────── */}
-      <section aria-labelledby="projects-h1" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-white to-[#EEF3FD]">
+      <section aria-labelledby="projects-h1" className="relative isolate overflow-hidden bg-gradient-to-br from-surface via-white to-mist">
         <div aria-hidden="true" className="absolute -right-24 top-0 -z-10 hidden h-full w-[52%] lg:block">
           <Image src="/images/services/industrial-domestic-maintenance.webp" alt="" fill priority sizes="52vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F4F7FE] via-[#F4F7FE]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/40 to-transparent" />
           <div className="absolute inset-0 bg-royal-deep/10" />
         </div>
 
@@ -228,7 +236,7 @@ export default function ProjectsPage() {
       {/* ───────── CTA CARD (poster: "Get a Clear Picture of Your IT Health.") ───────── */}
       <section aria-labelledby="projects-cta" className="bg-white py-10 lg:py-12">
         <div className="container">
-          <div className="grid items-center gap-8 rounded-[28px] bg-gradient-to-r from-[#EAF1FE] via-[#F4F7FE] to-[#E3EDFD] p-6 ring-1 ring-royal/10 sm:p-10 lg:grid-cols-[auto_1fr_auto_1fr] lg:gap-8">
+          <div className="grid items-center gap-8 rounded-[28px] bg-gradient-to-r from-[#EAF1FE] via-surface to-[#E3EDFD] p-6 ring-1 ring-royal/10 sm:p-10 lg:grid-cols-[auto_1fr_auto_1fr] lg:gap-8">
             <span className="inline-flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_16px_32px_rgba(37,99,235,0.45)]">
               <Icon name="shield" size={48} />
             </span>

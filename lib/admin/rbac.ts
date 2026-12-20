@@ -7,6 +7,9 @@ export const SECTIONS: { key: string; label: string }[] = [
   { key: "news", label: "News" },
   { key: "testimonials", label: "Testimonials" },
   { key: "team", label: "Team" },
+  { key: "faq", label: "FAQs" },
+  { key: "gallery", label: "Gallery" },
+  { key: "announcements", label: "Announcement bar" },
   { key: "pages", label: "Pages" },
   { key: "menus", label: "Menus" },
   { key: "forms", label: "Forms" },
@@ -32,7 +35,7 @@ const viewAndManage = (keys: string[]) => keys.flatMap((k) => [`${k}.view`, `${k
 export const BUILTIN_ROLES: Role[] = [
   { id: "owner", name: "Owner", description: "Full access, including roles and billing-critical settings.", builtIn: true, permissions: ["*"] },
   { id: "administrator", name: "Administrator", description: "Runs the website and the team, except changing roles.", builtIn: true, permissions: ALL_PERMISSIONS.filter((p) => p !== "roles.manage") },
-  { id: "editor", name: "Editor", description: "Edits pages, products, portfolio and media.", builtIn: true, permissions: viewAndManage(["products", "projects", "services", "news", "testimonials", "team", "pages", "media"]) },
+  { id: "editor", name: "Editor", description: "Edits pages, products, portfolio and media.", builtIn: true, permissions: viewAndManage(["products", "projects", "services", "news", "testimonials", "team", "faq", "gallery", "announcements", "pages", "menus", "forms", "media"]) },
   { id: "sales", name: "Sales", description: "Handles quote requests and messages; can read the catalogue.", builtIn: true, permissions: ["quoteRequests.view", "quoteRequests.manage", "messages.view", "messages.manage", "products.view", "projects.view", "services.view", "news.view", "testimonials.view"] },
 ];
 
@@ -56,6 +59,10 @@ export function navPermission(href: string): string | null {
     "/admin/news": "news.view",
     "/admin/testimonials": "testimonials.view",
     "/admin/team": "team.view",
+    "/admin/faq": "faq.view",
+    "/admin/gallery": "gallery.view",
+    "/admin/announcements": "announcements.view",
+    "/admin/templates": "pages.view",
     "/admin/pages": "pages.view",
     "/admin/menus": "menus.view",
     "/admin/forms": "forms.view",
@@ -66,6 +73,8 @@ export function navPermission(href: string): string | null {
     "/admin/activity": "activity.view",
     "/admin/privacy": "privacy.view",
     "/admin/settings": "settings.view",
+    "/admin/settings/branding": "settings.view",
   };
   return map[href] ?? null; // null = always visible (e.g. Dashboard)
 }
+

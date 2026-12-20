@@ -1,13 +1,16 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ContentEditor, type Obj } from "@/components/admin/ContentEditor";
 import { iconNames } from "@/components/Icon";
 import { sitePages } from "@/lib/admin/collections";
 import { getSettingsSection } from "@/lib/admin/settingsSections";
 import { readContent } from "@/lib/admin/store";
+import { requireView } from "@/lib/admin/guardPage";
 
 export default async function SettingsSection({ params }: { params: { section: string } }) {
+  await requireView("settings.view");
+  if (params.section === "colours") redirect("/admin/settings/branding"); // old "Colours & fonts" screen
   const section = getSettingsSection(params.section);
-  if (!section) notFound();
+  if (!section || section.kind === "custom") notFound();
 
   const heading = (
     <div>
@@ -34,11 +37,6 @@ export default async function SettingsSection({ params }: { params: { section: s
   return (
     <div>
       {heading}
-      {section.key === "theme" ? (
-        <p className="mt-4 rounded-xl border border-ad-border bg-ad-panel2 p-3 text-xs text-ad-muted">
-          These values are saved now. Applying them live across the whole website (so the brand colours and fonts change everywhere) is a follow-up step — tell me when you want it wired up.
-        </p>
-      ) : null}
       {section.key === "email" || section.key === "quote" ? (
         <p className="mt-4 rounded-xl border border-ad-border bg-ad-panel2 p-3 text-xs text-ad-muted">
           This wording is saved now. It takes effect once the Quote and Contact forms are connected to it (part of the quote-requests/messages work that needs a database).

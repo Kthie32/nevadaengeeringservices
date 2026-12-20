@@ -2,6 +2,7 @@ import { Icon } from "@/components/Icon";
 import { SocialLinks } from "@/components/SocialLinks";
 import { contact } from "@/content/contact";
 import { social } from "@/content/social";
+import { topbarLinks } from "@/content/navigation";
 import { PUBLIC_EMAIL } from "@/lib/config";
 
 export function TopBar() {
@@ -23,6 +24,11 @@ export function TopBar() {
           <span className="sr-only"> (opens Google Maps in a new tab)</span>
         </a>
         <div className="flex items-center gap-6">
+          {topbarLinks.map((l) => (
+            <a key={l.href + l.label} href={l.href} className="hover:text-white hover:underline" {...(l.newTab || /^https?:/.test(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              {l.label}
+            </a>
+          ))}
           <a href={`tel:${phone.tel}`} className="inline-flex items-center gap-2 hover:text-white">
             <Icon name="phone" size={16} className="text-royal-sky" />
             {phone.display}

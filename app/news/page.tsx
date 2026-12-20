@@ -9,6 +9,8 @@ import { services } from "@/content/services";
 import { whatsappLink } from "@/lib/config";
 import { formatDate } from "@/lib/format";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 /**
  * NEWS — magazine layout (from the "SportNow" news template), keeping the site's standard article
@@ -80,7 +82,13 @@ function ArticleCard({ post }: { post: NewsPost }) {
   );
 }
 
-export default function NewsPage() {
+export default async function NewsPage() {
+  await ensureContent();
+  return <SystemPage pageKey="news" blocks={{ body: <Body /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body() {
   const [lead, ...others] = news;
   const side = others.slice(0, 2);
   const ppe = productCategories.find((c) => c.slug === "ppe");

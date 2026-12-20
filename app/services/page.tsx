@@ -7,6 +7,8 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { whatsappLink } from "@/lib/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 /**
  * SERVICES OVERVIEW — numbered-infographic layout ("7 Key Services" poster), in the royal palette:
@@ -41,7 +43,13 @@ function GearMark({ className = "" }: { className?: string }) {
   );
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  await ensureContent();
+  return <SystemPage pageKey="services" blocks={{ body: <Body /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body() {
   const total = services.length;
 
   return (

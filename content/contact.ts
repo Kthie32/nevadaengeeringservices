@@ -5,6 +5,9 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/contact.json";
+import { onContent, seed } from "./live";
 
-export const contact = data.contact;
+export let contact = seed.contact.contact;
+onContent((b) => {
+  contact = b.contact.contact;
+});

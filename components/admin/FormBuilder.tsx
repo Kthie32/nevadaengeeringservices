@@ -7,7 +7,7 @@ import { saveForm } from "@/app/admin/data-actions";
 import { Icon } from "@/components/Icon";
 
 type Field = { id: string; type: string; label: string; name: string; required?: boolean; width?: string; placeholder?: string; help?: string; options?: string[] };
-type FormDef = { id: string; key: string; name: string; usedFor: string; active: boolean; updatedAt: string; fields: Field[] };
+type FormDef = { id: string; key: string; name: string; usedFor: string; active: boolean; updatedAt: string; fields: Field[]; submitLabel?: string; successMessage?: string; notifyEmail?: string; requireOneOf?: string[] };
 
 const TYPES = [
   { type: "shortText", label: "Short text", icon: "quote" },
@@ -50,13 +50,17 @@ export function FormBuilder({ form, messageCount }: { form: FormDef; messageCoun
   const [usedFor, setUsedFor] = useState(form.usedFor);
   const [active, setActive] = useState(form.active);
   const [fields, setFields] = useState<Field[]>(form.fields);
+  const [submitLabel, setSubmitLabel] = useState(form.submitLabel ?? "Send");
+  const [successMessage, setSuccessMessage] = useState(form.successMessage ?? "");
+  const [notifyEmail, setNotifyEmail] = useState(form.notifyEmail ?? "");
+  const [requireOneOf, setRequireOneOf] = useState<string[]>(form.requireOneOf ?? []);
   const [sel, setSel] = useState<string | null>(form.fields[0]?.id ?? null);
   const [tab, setTab] = useState<"field" | "settings">("field");
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
   const [saving, start] = useTransition();
   const dragFrom = useRef<number | null>(null);
 
-  const snapshot = () => JSON.stringify({ name, key, usedFor, active, fields });
+  const snapshot = () => JSON.stringify({ name, key, usedFor, active, fields, submitLabel, successMessage, notifyEmail, requireOneOf });
   const [saved, setSaved] = useState(() => snapshot());
   const dirty = snapshot() !== saved;
   useEffect(() => {
@@ -213,6 +217,24 @@ export function FormBuilder({ form, messageCount }: { form: FormDef; messageCoun
                 <label className="flex items-center gap-2 text-sm font-semibold text-ad-text">
                   <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-5 w-5 accent-ad-bright" /> Active (accepting submissions)
                 </label>
+                <label className="block text-sm font-semibold text-ad-text">Button text
+                  <input value={submitLabel} onChange={(e) => setSubmitLabel(e.target.value)} maxLength={40} className="mt-1 h-10 w-full rounded-xl border border-ad-border bg-ad-panel px-3 font-normal text-ad-text focus:border-ad-accent focus:outline-none" />
+                </label>
+                <label className="block text-sm font-semibold text-ad-text">Message shown after sending
+                  <textarea value={successMessage} onChange={(e) => setSuccessMessage(e.target.value)} rows={3} maxLength={400} placeholder="Thank you — we have received your message…" className="mt-1 w-full rounded-xl border border-ad-border bg-ad-panel px-3 py-2 font-normal text-ad-text focus:border-ad-accent focus:outline-none" />
+                </label>
+                <label className="block text-sm font-semibold text-ad-text">Send submissions to (email)
+                  <input type="email" value={notifyEmail} onChange={(e) => setNotifyEmail(e.target.value)} placeholder="Leave empty for the main company email" className="mt-1 h-10 w-full rounded-xl border border-ad-border bg-ad-panel px-3 font-normal text-ad-text placeholder:text-ad-muted focus:border-ad-accent focus:outline-none" />
+                </label>
+                <fieldset className="rounded-xl border border-ad-border p-3">
+                  <legend className="px-1 text-sm font-semibold text-ad-text">At least one of these must be filled</legend>
+                  <p className="mb-2 text-xs text-ad-muted">E.g. tick Email and Phone so people can give either one.</p>
+                  {fields.filter((x) => !["tickBox", "file", "chooseSeveral"].includes(x.type)).map((x) => (
+                    <label key={x.id} className="flex items-center gap-2 text-sm text-ad-text">
+                      <input type="checkbox" checked={requireOneOf.includes(x.name)} onChange={(e) => setRequireOneOf(e.target.checked ? [...requireOneOf, x.name] : requireOneOf.filter((n) => n !== x.name))} className="h-4 w-4 accent-ad-bright" /> {x.label}
+                    </label>
+                  ))}
+                </fieldset>
               </div>
             )}
           </div>

@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { Placeholder } from "@/components/Placeholder";
 import { SocialLinks } from "@/components/SocialLinks";
 import { contact } from "@/content/contact";
-import { footerCompanyLinks } from "@/content/navigation";
+import { footerBottomLinks, footerCompanyLinks } from "@/content/navigation";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { social } from "@/content/social";
@@ -21,7 +21,7 @@ export function Footer() {
         <div>
           <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name} — home`}>
             <span className="rounded-btn bg-white p-1">
-              <Image src={site.logo.src} alt="" width={48} height={48} className="h-12 w-12" />
+              <Image src={(site as { footerLogo?: string }).footerLogo || site.logo.src} alt="" width={48} height={48} className="h-12 w-12" />
             </span>
             <span className="font-heading text-lg font-bold leading-tight text-white">
               NEVADA ENGINEERING
@@ -117,6 +117,19 @@ export function Footer() {
           <p>
             © {CURRENT_YEAR} {site.name}. All rights reserved.
           </p>
+          {footerBottomLinks.length ? (
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                {footerBottomLinks.map((l) => (
+                  <li key={l.href + l.label}>
+                    <a href={l.href} className="hover:text-white hover:underline" {...(l.newTab || /^https?:/.test(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
           {isPlaceholder(site.registrationNumber) ? (
             <Placeholder inline onDark label="REGISTRATION NO." className="py-1" />
           ) : (

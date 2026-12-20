@@ -5,7 +5,7 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/services.json";
+import { onContent } from "./live";
 
 export type IconName =
   | "consult" | "civil" | "shield" | "design" | "weld" | "solar" | "hvac" | "machine" | "gear" | "maintenance";
@@ -31,7 +31,10 @@ export type Service = {
   relatedProductCategory?: string;
 };
 
-export const services = data.services as Service[];
+export let services: Service[] = [];
+onContent((b) => {
+  services = b.services.services as Service[];
+});
 
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug);

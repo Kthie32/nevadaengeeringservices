@@ -25,7 +25,10 @@ export async function middleware(req: NextRequest) {
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     if (pathname === "/admin/login") return NextResponse.next();
     if (await verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value)) {
-      const res = NextResponse.next();
+      // Tell the admin layout which screen is requested (for its permission check).
+      const h = new Headers(req.headers);
+      h.set("x-pathname", pathname);
+      const res = NextResponse.next({ request: { headers: h } });
       res.headers.set("X-Robots-Tag", "noindex, nofollow");
       res.headers.set("Cache-Control", "no-store");
       return res;
@@ -44,5 +47,5 @@ export async function middleware(req: NextRequest) {
 
 // Run on all pages (so redirects work), but skip Next internals and static assets.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|images/|icon.png|apple-icon.png|robots.txt|sitemap.xml).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|images/|robots.txt|sitemap.xml).*)"],
 };

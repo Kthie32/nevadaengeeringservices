@@ -3,7 +3,8 @@
 import { getProduct } from "@/content/products";
 import { getService } from "@/content/services";
 import { PUBLIC_EMAIL, QUOTES_EMAIL } from "@/lib/config";
-import { appendPrivate, readContent, writeContent } from "@/lib/admin/store";
+import { appendPrivate, readContent } from "@/lib/admin/store";
+import { ensureContent } from "@/lib/liveContent";
 
 export type FormState = {
   status: "idle" | "success" | "error";
@@ -67,9 +68,17 @@ function rows(data: [string, string][]) {
     .join("")}</table>`;
 }
 
+/** Honeypot: a hidden field only bots fill in. Logged so a false positive is never silent. */
+function isSpam(fd: FormData): boolean {
+  const v = str(fd, "nes_hp_x7");
+  if (v) console.warn("[forms] Submission dropped as spam (hidden honeypot field was filled):", JSON.stringify(v).slice(0, 80));
+  return Boolean(v);
+}
+
 export async function submitQuote(_prev: FormState, fd: FormData): Promise<FormState> {
+  await ensureContent();
   // Honeypot: real users never fill this hidden field.
-  if (str(fd, "website")) return { status: "success" };
+  if (isSpam(fd)) return { status: "success" };
 
   const data = {
     name: str(fd, "name"),
@@ -124,12 +133,7 @@ export async function submitQuote(_prev: FormState, fd: FormData): Promise<FormS
       const existing = (await readContent("quotes").catch(() => ({}))) as { quotes?: unknown[] };
       const quotes = Array.isArray(existing.quotes) ? existing.quotes : [];
       const ref = `NES-${String(quotes.length + 1).padStart(4, "0")}`;
-      await writeContent("quotes", {
-        quotes: [
-          { id: `qt_${Date.now().toString(36)}`, ref, name: data.name, org: data.company, location: data.location, service: describeSubject(data.subject), email: data.email, phone: data.phone, message: data.description, status: "new", items: files.length, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
-          ...quotes,
-        ],
-      });
+      await appendPrivate("quotes", "quotes", { id: `qt_${Date.now().toString(36)}`, ref, name: data.name, org: data.company, location: data.location, service: describeSubject(data.subject), email: data.email, phone: data.phone, message: data.description, status: "new", items: files.length, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
     } catch {
       /* read-only host: emailed only */
     }
@@ -140,47 +144,79 @@ export async function submitQuote(_prev: FormState, fd: FormData): Promise<FormS
   }
 }
 
-export async function submitContact(_prev: FormState, fd: FormData): Promise<FormState> {
-  if (str(fd, "website")) return { status: "success" };
+/* ───────────────────────── Generic forms (Admin → Website → Forms) ───────────────────────── */
 
-  const data = { name: str(fd, "name"), company: str(fd, "company"), email: str(fd, "email"), phone: str(fd, "phone"), subject: str(fd, "subject"), message: str(fd, "message") };
+/**
+ * Handles ANY form built in the admin. The form's own configuration (fields, required, options)
+ * is re-checked here on the server, so a tampered browser can't skip validation. Submissions are
+ * stored in Admin → Messages (formKey = the form) and emailed to the form's notify address.
+ */
+export async function submitForm(_prev: FormState, fd: FormData): Promise<FormState> {
+  await ensureContent();
+  if (isSpam(fd)) return { status: "success" };
+  const { getForm } = await import("@/content/forms");
+  const form = getForm(str(fd, "__form"));
+  if (!form || !form.active) return { status: "error", message: "This form is not available right now. Please call or WhatsApp us instead." };
+
+  const values: { label: string; name: string; type: string; value: string }[] = [];
   const errors: Record<string, string> = {};
-  if (data.name.length < 2) errors.name = "Please enter your name.";
-  if (!data.email && !data.phone) errors.email = "Please give an email address or a phone number.";
-  if (data.email && !EMAIL_RE.test(data.email)) errors.email = "Please enter a valid email address.";
-  if (data.phone && !PHONE_RE.test(data.phone)) errors.phone = "Please enter a valid phone number.";
-  if (data.message.length < 10) errors.message = "Please write a short message (at least 10 characters).";
+  const files: File[] = [];
+  for (const f of form.fields) {
+    if (f.type === "file") {
+      for (const x of fd.getAll(f.name)) if (x instanceof File && x.size > 0) files.push(x);
+      continue;
+    }
+    let v = f.type === "chooseSeveral" ? fd.getAll(f.name).map(String).join(", ") : str(fd, f.name);
+    v = v.slice(0, f.type === "longText" ? 5000 : 300);
+    if (f.type === "tickBox") v = fd.get(f.name) ? "Yes" : "";
+    if (f.required && !v) errors[f.name] = f.type === "tickBox" ? "Please tick this box to continue." : `Please fill in “${f.label}”.`;
+    else if (v && f.type === "email" && !EMAIL_RE.test(v)) errors[f.name] = "Please enter a valid email address.";
+    else if (v && f.type === "phone" && !PHONE_RE.test(v)) errors[f.name] = "Please enter a valid phone number.";
+    else if (v && ["dropdown", "chooseOne", "select", "radio"].includes(f.type) && f.options?.length && !f.options.includes(v)) errors[f.name] = "Please choose one of the options.";
+    values.push({ label: f.label, name: f.name, type: f.type, value: v });
+  }
+  const one = form.requireOneOf ?? [];
+  if (one.length && one.every((n) => !str(fd, n))) errors[one[0]] = `Please give ${one.map((n) => form.fields.find((f) => f.name === n)?.label ?? n).join(" or ")}.`;
+  const total = files.reduce((s, f) => s + f.size, 0);
+  if (files.some((f) => !ALLOWED_TYPES.includes(f.type))) return { status: "error", message: "Attachments must be photos (JPG, PNG, WebP) or PDF files.", fieldErrors: errors };
+  if (total > MAX_UPLOAD_BYTES) return { status: "error", message: "Attachments are too large (10 MB in total). Please send fewer or smaller files.", fieldErrors: errors };
   if (Object.keys(errors).length) return { status: "error", message: "Please correct the highlighted fields.", fieldErrors: errors };
 
+  // Map common fields onto the inbox columns; everything else goes into the message body.
+  const byType = (t: string) => values.find((v) => v.type === t && v.value)?.value ?? "";
+  const byName = (...n: string[]) => values.find((v) => n.includes(v.name) && v.value)?.value ?? "";
+  const name = byName("name", "fullName", "full_name") || values.find((v) => v.type === "shortText" && v.value)?.value || "Website visitor";
+  const email = byType("email");
+  const phone = byType("phone");
+  const subject = byName("subject", "topic");
+  const mainMsg = byName("message", "details", "description");
+  const extra = values.filter((v) => v.value && !["name", "fullName", "full_name", "subject", "topic", "message", "details", "description"].includes(v.name) && v.type !== "email" && v.type !== "phone");
+  const message = [mainMsg, ...extra.map((v) => `${v.label}: ${v.value}`)].filter(Boolean).join("\n");
+
   try {
+    const attachments = await Promise.all(files.map(async (f) => ({ filename: f.name, content: Buffer.from(await f.arrayBuffer()).toString("base64") })));
     await sendEmail({
-      to: PUBLIC_EMAIL,
-      subject: data.subject ? `Website message: ${data.subject} — ${data.name}` : `Website message from ${data.name}`,
-      replyTo: data.email || undefined,
-      html: rows([
-        ["Name", data.name],
-        ["Company", data.company],
-        ["Email", data.email],
-        ["Phone", data.phone],
-        ["Subject", data.subject],
-        ["Message", data.message],
-      ]),
+      to: form.notifyEmail && EMAIL_RE.test(form.notifyEmail) ? form.notifyEmail : PUBLIC_EMAIL,
+      subject: `Website ${form.name}: ${subject || name}`,
+      replyTo: email || undefined,
+      html: rows([...values.map((v) => [v.label, v.value] as [string, string]), ...(files.length ? [["Attachments", files.map((f) => f.name).join(", ")] as [string, string]] : [])]),
+      attachments,
     });
-    // Also store it so it appears in the admin Messages inbox (best-effort).
     await appendPrivate("messages", "messages", {
-      id: `m_${Date.now().toString(36)}`,
-      formKey: "contact",
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      subject: data.subject,
-      message: data.message,
+      id: `m_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
+      formKey: form.key,
+      name,
+      email,
+      phone,
+      subject,
+      message: message + (files.length ? `\nAttachments (emailed): ${files.map((f) => f.name).join(", ")}` : ""),
+      fields: Object.fromEntries(values.map((v) => [v.label, v.value])),
       status: "new",
       createdAt: new Date().toISOString(),
     });
-    return { status: "success", message: "Thank you — your message has been sent. We will get back to you during working hours." };
+    return { status: "success", message: form.successMessage || "Thank you — we have received your message and will get back to you during working hours." };
   } catch (err) {
-    console.error("[forms] Contact submission failed:", err);
-    return { status: "error", message: "Sorry, we couldn't send your message. Please call or WhatsApp us instead." };
+    console.error(`[forms] "${form.key}" submission failed:`, err);
+    return { status: "error", message: "Sorry, we couldn't send this. Please call or WhatsApp us instead." };
   }
 }

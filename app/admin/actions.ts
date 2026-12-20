@@ -5,10 +5,9 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, SESSION_HOURS, adminConfigured, checkOwner, createSessionToken, ownerEmail, verifyPassword, verifySessionToken } from "@/lib/admin/auth";
 import { getCollection } from "@/lib/admin/collections";
-import { deleteMedia, listMedia, type MediaItem } from "@/lib/admin/media";
-import { newId, RESERVED_SLUGS, slugify, type Page } from "@/lib/admin/pageSections";
-import { logActivity, readUsers, writeUsers } from "@/lib/admin/people";
-import { readContent, saveUpload, storageMode, writeContent } from "@/lib/admin/store";
+import { deleteMediaFile, listLibrary, replaceMediaFile, storageReady, updateMediaMeta, uploadMediaFile, type LibraryItem } from "@/lib/admin/mediaStore";
+import { getCurrentUser, logActivity, readUsers, requirePermission, writeUsers } from "@/lib/admin/people";
+import { readContent, storageMode, writeContent } from "@/lib/admin/store";
 
 async function requireAdmin() {
   if (!(await verifySessionToken(cookies().get(SESSION_COOKIE)?.value))) throw new Error("Your session has expired. Please log in again.");
@@ -102,6 +101,9 @@ export async function saveContent(name: string, json: string): Promise<{ ok: boo
   try {
     await requireAdmin();
     if (!getCollection(name)) return { ok: false, message: "Unknown section." };
+    // Enforce the role's permission on the server (not just by hiding buttons).
+    const perm: Record<string, string> = { site: "settings", contact: "settings", social: "settings", settings: "settings", navigation: "menus", templates: "pages" };
+    await requirePermission(`${perm[name] ?? name}.manage`);
     if (json.length > 2_000_000) return { ok: false, message: "That content is too large to save." };
     const data = JSON.parse(json) as unknown;
     const problem = validate(await readContent(name), data);
@@ -113,7 +115,9 @@ export async function saveContent(name: string, json: string): Promise<{ ok: boo
     return {
       ok: true,
       message:
-        mode === "github"
+        mode === "firebase"
+          ? "Saved and published — the website shows the change now."
+          : mode === "github"
           ? "Saved. The live site will update in about 1–2 minutes, once the new version has been built."
           : process.env.NODE_ENV === "development"
             ? "Saved. Refresh the website to see your changes."
@@ -124,10 +128,11 @@ export async function saveContent(name: string, json: string): Promise<{ ok: boo
   }
 }
 
-export async function getMedia(): Promise<{ ok: boolean; message?: string; items: MediaItem[] }> {
+export async function getMedia(): Promise<{ ok: boolean; message?: string; items: LibraryItem[]; firebaseStorage?: boolean }> {
   try {
     await requireAdmin();
-    return { ok: true, items: await listMedia() };
+    await requirePermission("media.view");
+    return { ok: true, items: await listLibrary(), firebaseStorage: await storageReady() };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "Could not load the media library.", items: [] };
   }
@@ -136,140 +141,72 @@ export async function getMedia(): Promise<{ ok: boolean; message?: string; items
 export async function removeMedia(src: string): Promise<{ ok: boolean; message: string }> {
   try {
     await requireAdmin();
-    await deleteMedia(src);
-    return { ok: true, message: "Image deleted." };
+    await requirePermission("media.manage");
+    await deleteMediaFile(src);
+    await logActivity("Deleted a file from the media library", "deleted");
+    return { ok: true, message: "File deleted." };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "Delete failed." };
   }
 }
 
-const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/svg+xml": "svg" };
+const meName = async () => (await getCurrentUser())?.name ?? "Admin";
 
+/** Image upload used by image fields (images only). */
 export async function uploadImage(form: FormData): Promise<{ ok: boolean; message: string; src?: string }> {
   try {
     await requireAdmin();
+    await requirePermission("media.manage");
     const file = form.get("file");
     if (!(file instanceof File) || !file.size) return { ok: false, message: "Choose an image first." };
-    const ext = IMAGE_TYPES[file.type];
-    if (!ext) return { ok: false, message: "Please upload a JPG, PNG, WebP, AVIF or SVG image." };
-    if (file.size > 5 * 1024 * 1024) return { ok: false, message: "That image is over 5 MB. Please resize it (under 500 KB is ideal) and try again." };
-    const base = file.name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "image";
-    const name = `${base}-${Date.now().toString(36)}.${ext}`;
-    const src = await saveUpload(name, Buffer.from(await file.arrayBuffer()));
-    return { ok: true, message: "Image uploaded.", src };
+    if (!file.type.startsWith("image/")) return { ok: false, message: "Please upload a JPG, PNG, WebP, AVIF, GIF or SVG image." };
+    const r = await uploadMediaFile(file, String(form.get("folder") ?? "uploads"), await meName());
+    return { ok: true, message: r.duplicate ? "This image was already in the library — using the existing copy." : "Image uploaded.", src: r.src };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "Upload failed." };
   }
 }
 
-/* ───────────────────────── Pages (Website → Pages) ───────────────────────── */
-
-async function readPages(): Promise<Page[]> {
-  const d = (await readContent("pages").catch(() => ({ pages: [] }))) as { pages?: Page[] };
-  return Array.isArray(d.pages) ? d.pages : [];
-}
-async function writePages(pages: Page[]): Promise<void> {
-  await writeContent("pages", { pages });
-  revalidatePath("/", "layout");
-}
-
-export async function createPage(): Promise<{ ok: boolean; id?: string; message?: string }> {
+/** Media Library upload: images, documents (PDF/Office) and videos (MP4/WebM). */
+export async function uploadMedia(form: FormData): Promise<{ ok: boolean; message: string; src?: string; duplicate?: boolean }> {
   try {
     await requireAdmin();
-    const pages = await readPages();
-    let slug = "new-page";
-    for (let i = 2; RESERVED_SLUGS.has(slug) || pages.some((p) => p.slug === slug); i++) slug = `new-page-${i}`;
-    const page: Page = {
-      id: newId(),
-      slug,
-      title: "Untitled page",
-      status: "draft",
-      updatedAt: new Date().toISOString(),
-      seo: { title: "", description: "" },
-      sections: [{ id: newId(), type: "pageHeader", data: { heading: "Untitled page", intro: "" } }],
-    };
-    await writePages([page, ...pages]);
-    await logActivity("Created a new page", "created");
-    return { ok: true, id: page.id };
+    await requirePermission("media.manage");
+    const file = form.get("file");
+    if (!(file instanceof File) || !file.size) return { ok: false, message: "Choose a file first." };
+    const r = await uploadMediaFile(file, String(form.get("folder") ?? "uploads"), await meName());
+    if (!r.duplicate) await logActivity(`Uploaded ${file.name} to the media library`, "created");
+    return { ok: true, message: r.duplicate ? `${file.name} is already in the library (not uploaded twice).` : "Uploaded.", src: r.src, duplicate: r.duplicate };
   } catch (e) {
-    return { ok: false, message: e instanceof Error ? e.message : "Could not create the page." };
+    return { ok: false, message: e instanceof Error ? e.message : "Upload failed." };
   }
 }
 
-export async function savePage(id: string, json: string): Promise<{ ok: boolean; message: string; slug?: string }> {
+export async function replaceMedia(form: FormData): Promise<{ ok: boolean; message: string }> {
   try {
     await requireAdmin();
-    if (json.length > 3_000_000) return { ok: false, message: "That page is too large to save." };
-    const incoming = JSON.parse(json) as Partial<Page>;
-    const pages = await readPages();
-    const i = pages.findIndex((p) => p.id === id);
-    if (i < 0) return { ok: false, message: "That page no longer exists." };
+    await requirePermission("media.manage");
+    const file = form.get("file");
+    const src = String(form.get("src") ?? "");
+    if (!(file instanceof File) || !file.size || !src) return { ok: false, message: "Choose a file first." };
+    await replaceMediaFile(src, file, await meName());
+    revalidatePath("/", "layout");
+    await logActivity(`Replaced a file in the media library`, "updated");
+    return { ok: true, message: "File replaced — every page using it now shows the new version." };
+  } catch (e) {
+    return { ok: false, message: e instanceof Error ? e.message : "Replace failed." };
+  }
+}
 
-    const title = (incoming.title ?? "").trim() || "Untitled page";
-    let slug = slugify(incoming.slug ?? "") || slugify(title) || "page";
-    if (RESERVED_SLUGS.has(slug)) return { ok: false, message: `"/${slug}" is used by a built-in page. Choose another web address.` };
-    if (pages.some((p) => p.id !== id && p.slug === slug)) return { ok: false, message: `Another page already uses "/${slug}". Choose a unique web address.` };
-    const status = incoming.status === "published" ? "published" : "draft";
-
-    pages[i] = {
-      ...pages[i],
-      title,
-      slug,
-      status,
-      seo: { title: incoming.seo?.title ?? "", description: incoming.seo?.description ?? "" },
-      sections: Array.isArray(incoming.sections) ? incoming.sections : pages[i].sections,
-      updatedAt: new Date().toISOString(),
-    };
-    await writePages(pages);
-    revalidatePath(`/${slug}`);
-    await logActivity(status === "published" ? `Published page “${title}”` : `Saved page “${title}”`, status === "published" ? "published" : "updated");
-    return { ok: true, slug, message: status === "published" ? "Published. The page is live (after the next build on the live site)." : "Draft saved." };
+export async function saveMediaMeta(src: string, patch: { alt?: string; title?: string; folder?: string }): Promise<{ ok: boolean; message: string }> {
+  try {
+    await requireAdmin();
+    await requirePermission("media.manage");
+    await updateMediaMeta(src, patch);
+    return { ok: true, message: "Details saved." };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "Saving failed." };
   }
 }
 
-export async function duplicatePage(id: string): Promise<{ ok: boolean; id?: string; message?: string }> {
-  try {
-    await requireAdmin();
-    const pages = await readPages();
-    const src = pages.find((p) => p.id === id);
-    if (!src) return { ok: false, message: "That page no longer exists." };
-    let slug = `${src.slug}-copy`;
-    for (let i = 2; RESERVED_SLUGS.has(slug) || pages.some((p) => p.slug === slug); i++) slug = `${src.slug}-copy-${i}`;
-    const copy: Page = { ...structuredClone(src), id: newId(), slug, title: `${src.title} (copy)`, status: "draft", updatedAt: new Date().toISOString() };
-    copy.sections = copy.sections.map((s) => ({ ...s, id: newId() }));
-    await writePages([copy, ...pages]);
-    return { ok: true, id: copy.id };
-  } catch (e) {
-    return { ok: false, message: e instanceof Error ? e.message : "Could not duplicate the page." };
-  }
-}
 
-export async function deletePage(id: string): Promise<{ ok: boolean; message: string }> {
-  try {
-    await requireAdmin();
-    const pages = await readPages();
-    if (!pages.some((p) => p.id === id)) return { ok: false, message: "That page no longer exists." };
-    await writePages(pages.filter((p) => p.id !== id));
-    return { ok: true, message: "Page deleted." };
-  } catch (e) {
-    return { ok: false, message: e instanceof Error ? e.message : "Delete failed." };
-  }
-}
-
-export async function setPageStatus(id: string, status: "draft" | "published"): Promise<{ ok: boolean; message: string }> {
-  try {
-    await requireAdmin();
-    const pages = await readPages();
-    const p = pages.find((x) => x.id === id);
-    if (!p) return { ok: false, message: "That page no longer exists." };
-    p.status = status;
-    p.updatedAt = new Date().toISOString();
-    await writePages(pages);
-    revalidatePath(`/${p.slug}`);
-    return { ok: true, message: status === "published" ? "Page published." : "Page moved to drafts." };
-  } catch (e) {
-    return { ok: false, message: e instanceof Error ? e.message : "Update failed." };
-  }
-}

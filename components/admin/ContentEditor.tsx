@@ -1,5 +1,6 @@
 "use client";
 
+import { VersionHistory } from "@/components/admin/VersionHistory";
 import { useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { saveContent, uploadImage } from "@/app/admin/actions";
@@ -156,7 +157,7 @@ function IconField({ value, onChange, iconNames }: { value: string; onChange: (v
   );
 }
 
-function ImageField({ k, value, onChange }: { k: string; value: string; onChange: (v: string) => void }) {
+export function ImageField({ k, value, onChange, hint }: { k: string; value: string; onChange: (v: string) => void; hint?: string }) {
   const id = useId();
   const fileRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -220,7 +221,7 @@ function ImageField({ k, value, onChange }: { k: string; value: string; onChange
             </button>
           </span>
           {status ? <p className={`text-xs ${status.ok ? "text-emerald-400" : "text-red-400"}`}>{status.message}</p> : null}
-          <p className="text-xs text-ad-muted">JPG, PNG or WebP, under 500 KB is ideal (max 5 MB). Landscape photos work best.</p>
+          <p className="text-xs text-ad-muted">{hint ?? "JPG, PNG or WebP, under 500 KB is ideal (max 5 MB). Landscape photos work best."}</p>
         </div>
       </div>
 
@@ -469,6 +470,7 @@ export function ContentEditor({
   const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
   const [saving, startSave] = useTransition();
   const [openSignal, setOpenSignal] = useState(0);
+  const [historyOpen, setHistoryOpen] = useState(false);
   const keys = only ? [only] : Object.keys(initial);
   const [tab, setTab] = useState(keys[0]);
   const dirty = useMemo(() => JSON.stringify(value) !== saved, [value, saved]);
@@ -542,6 +544,9 @@ export function ContentEditor({
               {saving ? "Saving…" : status && (!dirty || !status.ok) ? status.message : dirty ? "You have unsaved changes." : "All changes saved."}
             </span>
             <span className="ml-auto flex gap-2">
+              <button type="button" onClick={() => setHistoryOpen(true)} className="inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-ad-text ring-1 ring-ad-border hover:bg-ad-panel2" title="Earlier versions">
+                <Icon name="history" size={16} /> History
+              </button>
               <button
                 type="button"
                 disabled={!dirty || saving}
@@ -562,6 +567,7 @@ export function ContentEditor({
           </div>
         </div>
       </div>
+      {historyOpen ? <VersionHistory name={name} onClose={() => setHistoryOpen(false)} /> : null}
     </LinksCtx.Provider>
   );
 }

@@ -4,16 +4,12 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Placeholder } from "@/components/Placeholder";
-import { SocialLinks } from "@/components/SocialLinks";
-import { ButtonPrimary, ButtonSecondary, Eyebrow, Section, SectionHeading, WhatsAppButton } from "@/components/ui";
-import type { Service } from "@/content/services";
+import { ButtonPrimary, Eyebrow, WhatsAppButton } from "@/components/ui";
 import type { Project } from "@/content/projects";
 import type { Product } from "@/content/products";
-import type { TeamMember } from "@/content/team";
-import { teamSocial } from "@/content/social";
 import { site } from "@/content/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { isPlaceholder, SHOW_PLACEHOLDERS, whatsappLink } from "@/lib/config";
+import { isPlaceholder, whatsappLink } from "@/lib/config";
 
 /* ---------- Breadcrumbs + inner-page hero ---------- */
 
@@ -74,78 +70,6 @@ export function PageHero({
   );
 }
 
-/* ---------- Service card ---------- */
-
-export function ServiceCard({ service, headingLevel = "h3" }: { service: Service; headingLevel?: "h2" | "h3" }) {
-  const H = headingLevel;
-  return (
-    <article className="group flex flex-col overflow-hidden rounded-card border border-line bg-white shadow-card">
-      <div className="relative aspect-[16/9] overflow-hidden">
-        <Image
-          src={service.image.src}
-          alt={service.image.alt}
-          fill
-          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="mb-4 flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-btn bg-navy text-white">
-            <Icon name={service.icon} size={22} />
-          </span>
-          <H className="font-heading text-h3 font-semibold text-navy">{service.title}</H>
-        </div>
-        <p className="line-clamp-2 text-ink-muted">{service.summary}</p>
-        <ul className="mt-4 space-y-2 text-sm">
-          {service.bullets.map((b) => (
-            <li key={b} className="flex gap-2">
-              <Icon name="check" size={18} className="mt-0.5 shrink-0 text-navy" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
-          <Link
-            href={`/services/${service.slug}`}
-            className="inline-flex h-12 items-center gap-1 font-heading font-semibold text-navy underline-offset-4 hover:underline"
-          >
-            Learn More<span className="sr-only"> about {service.title}</span>
-            <Icon name="arrowRight" size={16} />
-          </Link>
-          <Link
-            href={`/quote?service=${service.slug}`}
-            className="ml-auto inline-flex h-12 items-center rounded-full border-[1.5px] border-navy px-6 font-heading font-semibold text-navy hover:bg-navy hover:text-white"
-          >
-            Request Quote<span className="sr-only"> for {service.title}</span>
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/* ---------- Process steps ---------- */
-
-export function ProcessSteps({ steps }: { steps: readonly { title: string; text: string }[] }) {
-  return (
-    <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((s, i) => (
-        <li key={s.title} className="relative rounded-card border border-line bg-white p-6">
-          <span className="font-heading text-4xl font-bold text-navy/15" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3 className="mt-2 font-heading text-2xl font-bold text-navy">
-            <span className="sr-only">Step {i + 1}: </span>
-            {s.title}
-          </h3>
-          <p className="mt-2 text-ink-muted">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 /* ---------- FAQ accordion (native details/summary: keyboard accessible, no JS) ---------- */
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
@@ -182,30 +106,6 @@ export function CtaBand({ title = site.ctaBand.title, text = site.ctaBand.text, 
         </div>
       </div>
     </section>
-  );
-}
-
-/* ---------- Team card ---------- */
-
-export function TeamCard({ member, showBio = false }: { member: TeamMember; showBio?: boolean }) {
-  return (
-    <article className="overflow-hidden rounded-card border border-line bg-white shadow-card">
-      <div className="relative aspect-[4/5] bg-surface">
-        <Image src={member.photo.src} alt={member.photo.alt} fill sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
-      </div>
-      <div className="p-6">
-        <h3 className="font-heading text-2xl font-bold text-navy">{member.name}</h3>
-        <p className="text-ink-muted">{member.title}</p>
-        {showBio ? (
-          isPlaceholder(member.bio) ? (
-            <Placeholder label={`BIO — ${member.name}: background, qualifications, responsibilities`} className="mt-4" />
-          ) : (
-            <p className="mt-4 text-ink-muted">{member.bio}</p>
-          )
-        ) : null}
-        <SocialLinks links={teamSocial[member.slug] ?? {}} owner={member.name} className="mt-4" itemClassName="bg-surface text-navy hover:bg-navy hover:text-white" />
-      </div>
-    </article>
   );
 }
 
@@ -276,19 +176,3 @@ export function ProductCard({ product }: { product: Product }) {
   );
 }
 
-/* ---------- Generic two-column contact CTA used on inner pages ---------- */
-
-export function InlineContactCta({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="flex flex-col items-start gap-6 rounded-card bg-surface p-6 lg:flex-row lg:items-center lg:justify-between lg:p-10">
-      <div>
-        <h2 className="font-heading text-2xl font-bold text-navy">{title}</h2>
-        <p className="mt-2 text-ink-muted">{text}</p>
-      </div>
-      <div className="flex flex-wrap gap-4">
-        <ButtonPrimary href="/contact">Contact Us Today</ButtonPrimary>
-        <ButtonSecondary href="/quote">Request a Quote</ButtonSecondary>
-      </div>
-    </div>
-  );
-}

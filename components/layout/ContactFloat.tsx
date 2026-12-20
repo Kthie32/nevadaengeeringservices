@@ -2,48 +2,48 @@
 
 import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Icon } from "@/components/Icon";
-import { contact } from "@/content/contact";
-import { PUBLIC_EMAIL, whatsappLink } from "@/lib/config";
-
 /**
  * Floating "Contact us" button — bottom-right on every page. Hovering (mouse), tapping (touch) or
  * pressing Enter/Space (keyboard) opens three working contact options: WhatsApp, call and email.
- * All details come from content/contact.ts, so changing a number or address there updates this too.
+ * Details are passed from the server (root layout), so contact edits in the admin show at once.
  */
 
-const phone = contact.phones[0];
+export type ContactFloatData = { phone: { tel: string; display: string }; email: string; whatsappHref: string };
 
-const options = [
-  {
-    key: "whatsapp",
-    label: "WhatsApp Us",
-    detail: "Chat with our team",
-    icon: "whatsapp",
-    href: whatsappLink("Hello Nevada Engineering, I found you on your website and would like to make an enquiry."),
-    external: true,
-    badge: "bg-whatsapp",
-  },
-  {
-    key: "call",
-    label: "Call Us",
-    detail: phone.display,
-    icon: "phone",
-    href: `tel:${phone.tel}`,
-    external: false,
-    badge: "bg-gradient-to-br from-royal-light to-royal-dark",
-  },
-  {
-    key: "email",
-    label: "Email Us",
-    detail: PUBLIC_EMAIL,
-    icon: "mail",
-    href: `mailto:${PUBLIC_EMAIL}?subject=${encodeURIComponent("Website enquiry")}`,
-    external: false,
-    badge: "bg-gradient-to-br from-accent to-royal-deep",
-  },
-] as const;
+function buildOptions({ phone, email, whatsappHref }: ContactFloatData) {
+  return [
+    {
+      key: "whatsapp",
+      label: "WhatsApp Us",
+      detail: "Chat with our team",
+      icon: "whatsapp",
+      href: whatsappHref,
+      external: true,
+      badge: "bg-whatsapp",
+    },
+    {
+      key: "call",
+      label: "Call Us",
+      detail: phone.display,
+      icon: "phone",
+      href: `tel:${phone.tel}`,
+      external: false,
+      badge: "bg-gradient-to-br from-royal-light to-royal-dark",
+    },
+    {
+      key: "email",
+      label: "Email Us",
+      detail: email,
+      icon: "mail",
+      href: `mailto:${email}?subject=${encodeURIComponent("Website enquiry")}`,
+      external: false,
+      badge: "bg-gradient-to-br from-accent to-royal-deep",
+    },
+  ] as const;
+}
 
-export function ContactFloat() {
+export function ContactFloat({ data }: { data: ContactFloatData }) {
+  const options = buildOptions(data);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number>();

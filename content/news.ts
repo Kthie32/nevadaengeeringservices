@@ -5,7 +5,7 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/news.json";
+import { onContent } from "./live";
 
 export type NewsPost = {
   slug: string;
@@ -23,4 +23,7 @@ export type NewsPost = {
   relatedProductCategory?: string;
 };
 
-export const news = data.news as NewsPost[];
+export let news: NewsPost[] = [];
+onContent((b) => {
+  news = b.news.news as NewsPost[];
+});

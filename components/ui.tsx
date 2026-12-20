@@ -35,32 +35,6 @@ export function Eyebrow({ children, className = "", onDark = false }: { children
   return <p className={`mb-3 font-heading text-eyebrow font-semibold uppercase ${onDark ? "text-royal-sky" : "text-accent"} ${className}`}>{children}</p>;
 }
 
-export function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  intro,
-  align = "left",
-  onDark = false,
-}: {
-  id: string;
-  eyebrow?: string;
-  title: string;
-  intro?: string;
-  align?: "left" | "center";
-  onDark?: boolean;
-}) {
-  return (
-    <div className={`mb-7 lg:mb-8 ${align === "center" ? "mx-auto max-w-prose text-center" : "max-w-prose"}`}>
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className={`font-heading text-4xl md:text-5xl xl:text-6xl font-bold ${onDark ? "text-white" : "text-navy"} leading-[1.1]`}>
-        {title}
-      </h2>
-      {intro ? <p className={`mt-4 text-lg ${onDark ? "text-white/80" : "text-ink-muted"}`}>{intro}</p> : null}
-    </div>
-  );
-}
-
 /* ---------- Buttons ---------- */
 
 const base =
@@ -107,11 +81,3 @@ export function WhatsAppButton({ message, label = "WhatsApp Us", className = "" 
   );
 }
 
-export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
-  return (
-    <Link href={href} className={`inline-flex items-center gap-1 font-semibold text-navy underline-offset-4 hover:underline ${className}`}>
-      {children}
-      <Icon name="arrowRight" size={16} />
-    </Link>
-  );
-}

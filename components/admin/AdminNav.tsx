@@ -15,7 +15,7 @@ const TOP: NavLink[] = [
 
 const GROUPS: { title: string; items: NavLink[] }[] = [
   {
-    title: "Category",
+    title: "Content",
     items: [
       { href: "/admin/products", label: "Products", icon: "box" },
       { href: "/admin/projects", label: "Projects", icon: "layers" },
@@ -23,17 +23,25 @@ const GROUPS: { title: string; items: NavLink[] }[] = [
       { href: "/admin/news", label: "News & Updates", icon: "quote" },
       { href: "/admin/testimonials", label: "Testimonials & Stats", icon: "award" },
       { href: "/admin/team", label: "Team", icon: "users" },
+      { href: "/admin/faq", label: "FAQs", icon: "quote" },
+      { href: "/admin/gallery", label: "Gallery", icon: "layers" },
+      { href: "/admin/announcements", label: "Announcement bar", icon: "quote" },
     ],
   },
   {
-    title: "Website",
+    title: "Website structure",
     items: [
       { href: "/admin/pages", label: "Pages", icon: "design" },
-      { href: "/admin/menus", label: "Menus", icon: "menu" },
+      { href: "/admin/templates", label: "Template library", icon: "template" },
+      { href: "/admin/menus", label: "Menus & navigation", icon: "menu" },
       { href: "/admin/forms", label: "Forms", icon: "layers" },
       { href: "/admin/media", label: "Media Library", icon: "upload" },
       { href: "/admin/redirects", label: "Redirects", icon: "arrowRight" },
     ],
+  },
+  {
+    title: "Design",
+    items: [{ href: "/admin/settings/branding", label: "Branding & identity", icon: "palette" }],
   },
   {
     title: "Teams",
@@ -54,7 +62,7 @@ export function AdminNav({ perms }: { perms: string[] }) {
   };
   const item = ({ href, label, icon, exact }: NavLink) => {
     if (!allowed(href)) return null;
-    const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    const active = exact ? pathname === href : (pathname === href || pathname.startsWith(`${href}/`)) && !(href === "/admin/settings" && pathname.startsWith("/admin/settings/branding"));
     return (
       <Link
         key={href}

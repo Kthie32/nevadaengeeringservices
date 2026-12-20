@@ -24,6 +24,8 @@ const nextConfig = {
     formats: ["image/webp"],
     // Keep optimised images cached for 30 days so repeat visits load them instantly.
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Media Library files stored in Firebase Storage.
+    remotePatterns: [{ protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/**" }],
   },
   async headers() {
     return [
@@ -36,8 +38,8 @@ const nextConfig = {
   },
   experimental: {
     serverActions: {
-      // Quote form allows photo/drawing uploads up to 10 MB.
-      bodySizeLimit: "11mb",
+      // Quote form allows uploads up to 10 MB; the Media Library accepts videos up to 40 MB.
+      bodySizeLimit: "41mb",
     },
   },
   async redirects() {

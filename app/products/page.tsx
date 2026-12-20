@@ -9,6 +9,8 @@ import { productCategories, products } from "@/content/products";
 import { site } from "@/content/site";
 import { isPlaceholder, whatsappLink } from "@/lib/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 /**
  * PRODUCTS — layout inspired by the "Axis Works / Precision Manufacturing" template
@@ -24,7 +26,13 @@ export const metadata = pageMetadata({
   image: "/images/products/bearings-and-spares.webp",
 });
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  await ensureContent();
+  return <SystemPage pageKey="products" blocks={{ body: <Body /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body() {
   const stats = [
     { value: String(productCategories.length), label: "Product categories" },
     { value: String(products.length), label: "Product lines listed" },
@@ -36,7 +44,7 @@ export default function ProductsPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }])} />
 
       {/* ───────── HERO (Axis: "Precision built for what comes next.") ───────── */}
-      <section aria-labelledby="products-h1" className="relative isolate overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-white to-[#EEF3FD]">
+      <section aria-labelledby="products-h1" className="relative isolate overflow-hidden bg-gradient-to-br from-surface via-white to-mist">
         <div aria-hidden="true" className="absolute bottom-0 left-0 -z-10 hidden h-9 w-[14%] bg-royal-deep lg:block" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.55) 2.2px, transparent 2.4px)", backgroundSize: "18px 18px" }} />
         <div className="container grid items-center gap-8 py-10 lg:grid-cols-[1.05fr_1fr] lg:py-12">
           <div>

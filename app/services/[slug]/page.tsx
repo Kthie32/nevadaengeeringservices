@@ -10,6 +10,7 @@ import { getService, services } from "@/content/services";
 import { site } from "@/content/site";
 import { whatsappLink } from "@/lib/config";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
 
 /**
  * SERVICE DETAIL — layout from the "Tendances UI/UX" corporate template, in the royal palette:
@@ -20,13 +21,15 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 type Params = { params: { slug: string } };
 
-export const dynamicParams = false;
+export const dynamicParams = true; // new items published in the admin work without a rebuild
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await ensureContent();
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: Params) {
+export async function generateMetadata({ params }: Params) {
+  await ensureContent();
   const s = getService(params.slug);
   if (!s) return {};
   return pageMetadata({
@@ -40,7 +43,8 @@ export function generateMetadata({ params }: Params) {
 
 const stepIcons = ["consult", "design", "wrench", "headset"];
 
-export default function ServicePage({ params }: Params) {
+export default async function ServicePage({ params }: Params) {
+  await ensureContent();
   const service = getService(params.slug);
   if (!service) notFound();
 

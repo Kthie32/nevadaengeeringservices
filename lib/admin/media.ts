@@ -2,7 +2,7 @@ import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { collections } from "./collections";
-import { readContent, storageMode } from "./store";
+import { fileMode, readContent } from "./store";
 
 /** Every image under public/images, with where it is used in the content. */
 export type MediaItem = { src: string; folder: string; name: string; size: number; usedIn: string[] };
@@ -38,7 +38,7 @@ async function walk(dir: string): Promise<{ rel: string; size: number }[]> {
 
 /** Files as { src: "/images/…", size, sha? }. */
 async function listFiles(): Promise<{ src: string; size: number; sha?: string }[]> {
-  if (storageMode() === "github") {
+  if (fileMode() === "github") {
     const res = await gh(`git/trees/${encodeURIComponent(branch())}?recursive=1`);
     if (!res.ok) throw new Error(`Could not list images on GitHub (${res.status}).`);
     const prefix = repoPath(PUBLIC_IMAGES) + "/";
@@ -90,7 +90,7 @@ export async function deleteMedia(src: string): Promise<void> {
   if (!item) throw new Error("That image no longer exists.");
   if (item.usedIn.length) throw new Error(`This image is still used in: ${item.usedIn.join(", ")}. Replace it there first.`);
   const rel = `${PUBLIC_IMAGES}/${src.slice("/images/".length)}`;
-  const mode = storageMode();
+  const mode = fileMode();
   if (mode === "readonly") throw new Error("Deleting is not set up on this server yet (see README → Admin dashboard).");
   if (mode === "github") {
     const file = (await listFiles()).find((f) => f.src === src);

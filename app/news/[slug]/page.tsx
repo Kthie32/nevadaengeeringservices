@@ -5,16 +5,19 @@ import { ButtonSecondary, Section } from "@/components/ui";
 import { news } from "@/content/news";
 import { pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
+import { ensureContent } from "@/lib/liveContent";
 
 type Params = { params: { slug: string } };
 
-export const dynamicParams = false;
+export const dynamicParams = true; // new items published in the admin work without a rebuild
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  await ensureContent();
   return news.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Params) {
+export async function generateMetadata({ params }: Params) {
+  await ensureContent();
   const post = news.find((p) => p.slug === params.slug);
   if (!post) return {};
   return pageMetadata({
@@ -27,7 +30,8 @@ export function generateMetadata({ params }: Params) {
   });
 }
 
-export default function NewsPostPage({ params }: Params) {
+export default async function NewsPostPage({ params }: Params) {
+  await ensureContent();
   const post = news.find((p) => p.slug === params.slug);
   if (!post) notFound();
 

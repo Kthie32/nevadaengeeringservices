@@ -5,7 +5,7 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/products.json";
+import { onContent } from "./live";
 
 export type ProductCategory = {
   slug: string;
@@ -25,8 +25,12 @@ export type Product = {
   image: { src: string; alt: string };
 };
 
-export const productCategories = data.productCategories as ProductCategory[];
-export const products = data.products as Product[];
+export let productCategories: ProductCategory[] = [];
+export let products: Product[] = [];
+onContent((b) => {
+  productCategories = b.products.productCategories as ProductCategory[];
+  products = b.products.products as Product[];
+});
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

@@ -5,7 +5,7 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/projects.json";
+import { onContent } from "./live";
 
 export type Project = {
   slug: string;
@@ -19,4 +19,7 @@ export type Project = {
   images: { src: string; alt: string; caption: string }[];
 };
 
-export const projects = data.projects as Project[];
+export let projects: Project[] = [];
+onContent((b) => {
+  projects = b.projects.projects as Project[];
+});

@@ -1,0 +1,105 @@
+{
+  "faqIntro": "Answers to the questions customers ask us most often. Can't find yours? Call, WhatsApp or send us a message.",
+  "faqs": [
+    {
+      "q": "What does a technical assessment involve?",
+      "a": "We visit your site, inspect the equipment or process in question, talk to your operators and then share our findings and recommended next steps.",
+      "category": "Technical Consultancy"
+    },
+    {
+      "q": "Can you help us choose between equipment suppliers?",
+      "a": "Yes. We compare options against your operating conditions, budget and maintenance capacity and recommend what best fits your needs.",
+      "category": "Technical Consultancy"
+    },
+    {
+      "q": "Do you supply materials only, or only with construction work?",
+      "a": "Both. You can engage us for civil works, for material supply and delivery on its own, or for both together.",
+      "category": "Civil Works & Materials"
+    },
+    {
+      "q": "Can you build bases and plinths for machines or tanks?",
+      "a": "Yes. We regularly coordinate civil works with our installation and fabrication teams, so equipment bases are built to suit the equipment going on them.",
+      "category": "Civil Works & Materials"
+    },
+    {
+      "q": "Do you supply bulk PPE orders?",
+      "a": "Yes. We handle both individual and bulk orders. Share your quantities and sizes and we will prepare a quotation.",
+      "category": "PPE & Safety Supplies"
+    },
+    {
+      "q": "Can you help us choose the right PPE for a job?",
+      "a": "Yes. Tell us the work environment and hazards involved and we will recommend suitable protective equipment.",
+      "category": "PPE & Safety Supplies"
+    },
+    {
+      "q": "Can you fabricate what you design?",
+      "a": "Yes. Our welding and fabrication team can build the structures and components we design, which keeps the design and build under one roof.",
+      "category": "Structural & Component Design"
+    },
+    {
+      "q": "What information do you need to start a design?",
+      "a": "Dimensions, photos of the site or equipment, loads or capacities involved and any existing drawings. Upload them with your quote request.",
+      "category": "Structural & Component Design"
+    },
+    {
+      "q": "Do you fabricate on site or in a workshop?",
+      "a": "It depends on the job. Some items are fabricated off-site and installed; others, such as repairs and large structures, are completed on site. We advise during quoting.",
+      "category": "Welding & Fabrication"
+    },
+    {
+      "q": "Can you work from my drawings?",
+      "a": "Yes. Upload your drawings with your quote request. If you don't have drawings, our design team can prepare them.",
+      "category": "Welding & Fabrication"
+    },
+    {
+      "q": "How do you size a solar system?",
+      "a": "We start with the appliances or loads you need to power and how long you need them, then recommend panels, batteries and an inverter to match.",
+      "category": "Electrical & Solar"
+    },
+    {
+      "q": "Do you supply electrical materials without installation?",
+      "a": "Yes. You can order electrical and solar equipment from us for your own team to install.",
+      "category": "Electrical & Solar"
+    },
+    {
+      "q": "How often should air conditioners be serviced?",
+      "a": "It depends on usage and how dusty the environment is. We recommend a schedule after inspecting your units.",
+      "category": "HVAC Systems"
+    },
+    {
+      "q": "Do you offer maintenance contracts for several units?",
+      "a": "Yes. HVAC maintenance can be included in a contractual maintenance agreement covering all your units.",
+      "category": "HVAC Systems"
+    },
+    {
+      "q": "Can you install equipment bought from another supplier?",
+      "a": "Yes. We install and commission machinery regardless of where it was purchased, following the manufacturer's requirements.",
+      "category": "Machine Installation"
+    },
+    {
+      "q": "Do you prepare the foundation or base?",
+      "a": "We can. Our civil works team can build machine bases and plinths so the installation is completed by one contractor.",
+      "category": "Machine Installation"
+    },
+    {
+      "q": "Can you find a part if I only have the old one?",
+      "a": "Often, yes. Send a photo with any visible part numbers or dimensions and we will work to identify and source a match.",
+      "category": "Industrial Spares"
+    },
+    {
+      "q": "Do you supply in bulk for maintenance stores?",
+      "a": "Yes. We can quote for regular or bulk supply of frequently used spares and consumables.",
+      "category": "Industrial Spares"
+    },
+    {
+      "q": "What does a maintenance contract cover?",
+      "a": "Each contract is tailored. We agree the equipment, visit frequency and scope of work with you before starting.",
+      "category": "Contract Maintenance"
+    },
+    {
+      "q": "Do you handle domestic maintenance as well as industrial?",
+      "a": "Yes. We maintain household electrical and mechanical systems as well as industrial machinery.",
+      "category": "Contract Maintenance"
+    }
+  ]
+}

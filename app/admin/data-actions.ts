@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin/guard";
+import { requirePermission } from "@/lib/admin/people";
 import { logActivity } from "@/lib/admin/people";
 import { readContent, writeContent } from "@/lib/admin/store";
 
@@ -31,6 +32,7 @@ async function saveRedirects(redirects: Redirect[], note: string) {
 export async function addRedirect(from: string, to: string, type: "permanent" | "temporary") {
   try {
     await requireAdmin();
+    await requirePermission("redirects.manage");
     from = from.trim().replace(/\/+$/, "") || "/";
     to = to.trim();
     const err = validRedirect(from, to);
@@ -47,6 +49,7 @@ export async function addRedirect(from: string, to: string, type: "permanent" | 
 export async function updateRedirect(id: string, patch: Partial<Redirect>) {
   try {
     await requireAdmin();
+    await requirePermission("redirects.manage");
     const redirects = await readList<Redirect>("redirects", "redirects");
     const r = redirects.find((x) => x.id === id);
     if (!r) return { ok: false, message: "That redirect no longer exists." };
@@ -64,6 +67,7 @@ export async function updateRedirect(id: string, patch: Partial<Redirect>) {
 export async function deleteRedirect(id: string) {
   try {
     await requireAdmin();
+    await requirePermission("redirects.manage");
     const redirects = await readList<Redirect>("redirects", "redirects");
     if (!redirects.some((r) => r.id === id)) return { ok: false, message: "That redirect no longer exists." };
     return await saveRedirects(redirects.filter((r) => r.id !== id), "Redirect deleted.");
@@ -86,6 +90,7 @@ async function saveForms(forms: FormDef[]) {
 export async function createForm(): Promise<{ ok: boolean; id?: string; message?: string }> {
   try {
     await requireAdmin();
+    await requirePermission("forms.manage");
     const forms = await readList<FormDef>("forms", "forms");
     let key = "form";
     for (let i = 2; forms.some((f) => f.key === key); i++) key = `form-${i}`;
@@ -112,6 +117,7 @@ export async function createForm(): Promise<{ ok: boolean; id?: string; message?
 export async function saveForm(id: string, json: string) {
   try {
     await requireAdmin();
+    await requirePermission("forms.manage");
     const incoming = JSON.parse(json) as Partial<FormDef>;
     const forms = await readList<FormDef>("forms", "forms");
     const f = forms.find((x) => x.id === id);
@@ -123,7 +129,21 @@ export async function saveForm(id: string, json: string) {
     const names = fields.map((x) => x.name);
     if (new Set(names).size !== names.length) return { ok: false, message: "Two fields share the same field name. Each must be unique." };
     if (names.some((n) => !/^[a-z][a-z0-9_]*$/i.test(n))) return { ok: false, message: "Field names use letters, numbers and _ only (and must start with a letter)." };
-    Object.assign(f, { name, key, usedFor: incoming.usedFor ?? f.usedFor, active: incoming.active ?? f.active, fields, updatedAt: new Date().toISOString() });
+    const inc = incoming as Partial<FormDef> & { submitLabel?: string; successMessage?: string; notifyEmail?: string; requireOneOf?: string[] };
+    const notify = String(inc.notifyEmail ?? "").trim();
+    if (notify && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(notify)) return { ok: false, message: "The notification email address is not valid." };
+    Object.assign(f, {
+      name,
+      key,
+      usedFor: incoming.usedFor ?? f.usedFor,
+      active: incoming.active ?? f.active,
+      fields,
+      submitLabel: String(inc.submitLabel ?? "Send").replace(/[<>]/g, "").slice(0, 40) || "Send",
+      successMessage: String(inc.successMessage ?? "").replace(/[<>]/g, "").slice(0, 400),
+      notifyEmail: notify,
+      requireOneOf: Array.isArray(inc.requireOneOf) ? inc.requireOneOf.filter((n) => names.includes(n)) : [],
+      updatedAt: new Date().toISOString(),
+    });
     await saveForms(forms);
     return { ok: true, message: "Form saved." };
   } catch (e) {
@@ -133,6 +153,7 @@ export async function saveForm(id: string, json: string) {
 export async function deleteForm(id: string) {
   try {
     await requireAdmin();
+    await requirePermission("forms.manage");
     const forms = await readList<FormDef>("forms", "forms");
     const f = forms.find((x) => x.id === id);
     if (!f) return { ok: false, message: "That form no longer exists." };
@@ -146,6 +167,7 @@ export async function deleteForm(id: string) {
 export async function duplicateForm(id: string): Promise<{ ok: boolean; id?: string; message?: string }> {
   try {
     await requireAdmin();
+    await requirePermission("forms.manage");
     const forms = await readList<FormDef>("forms", "forms");
     const src = forms.find((x) => x.id === id);
     if (!src) return { ok: false, message: "That form no longer exists." };
@@ -165,6 +187,7 @@ type Message = { id: string; status: string };
 export async function setMessageStatus(ids: string[], status: "new" | "read" | "archived" | "spam") {
   try {
     await requireAdmin();
+    await requirePermission("messages.manage");
     const list = await readList<Message>("messages", "messages");
     let n = 0;
     for (const m of list) if (ids.includes(m.id)) { m.status = status; n++; }
@@ -177,6 +200,7 @@ export async function setMessageStatus(ids: string[], status: "new" | "read" | "
 export async function deleteMessages(ids: string[]) {
   try {
     await requireAdmin();
+    await requirePermission("messages.manage");
     const list = await readList<Message>("messages", "messages");
     await writeContent("messages", { messages: list.filter((m) => !ids.includes(m.id)) });
     return { ok: true, message: "Deleted." };
@@ -191,6 +215,7 @@ type Quote = { id: string; ref: string; name: string; org?: string; location?: s
 export async function setQuoteStatus(id: string, status: string) {
   try {
     await requireAdmin();
+    await requirePermission("quoteRequests.manage");
     const list = await readList<Quote>("quotes", "quotes");
     const q = list.find((x) => x.id === id);
     if (!q) return { ok: false, message: "That request no longer exists." };
@@ -205,6 +230,7 @@ export async function setQuoteStatus(id: string, status: string) {
 export async function addQuote(data: { name: string; org?: string; location?: string; message: string }) {
   try {
     await requireAdmin();
+    await requirePermission("quoteRequests.manage");
     if (!data.name?.trim()) return { ok: false, message: "A name is required." };
     const list = await readList<Quote>("quotes", "quotes");
     const ref = `NES-${String(list.length + 1).padStart(4, "0")}`;
@@ -229,6 +255,7 @@ export async function addQuote(data: { name: string; org?: string; location?: st
 export async function deleteQuote(id: string) {
   try {
     await requireAdmin();
+    await requirePermission("quoteRequests.manage");
     const list = await readList<Quote>("quotes", "quotes");
     await writeContent("quotes", { quotes: list.filter((q) => q.id !== id) });
     return { ok: true, message: "Deleted." };

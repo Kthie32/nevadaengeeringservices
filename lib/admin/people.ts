@@ -24,9 +24,6 @@ export async function writeCustomRoles(roles: Role[]): Promise<void> {
 export async function allRoles(): Promise<Role[]> {
   return [...BUILTIN_ROLES, ...(await readCustomRoles())];
 }
-export async function getRole(id: string): Promise<Role | undefined> {
-  return (await allRoles()).find((r) => r.id === id);
-}
 
 /** The signed-in person, resolved from the session cookie. Env Owner is synthetic. */
 export async function getCurrentUser(): Promise<CurrentUser | null> {

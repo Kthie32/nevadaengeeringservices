@@ -5,7 +5,7 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/team.json";
+import { onContent } from "./live";
 
 export type TeamMember = {
   slug: string;
@@ -15,4 +15,7 @@ export type TeamMember = {
   bio: string;
 };
 
-export const team = data.team as TeamMember[];
+export let team: TeamMember[] = [];
+onContent((b) => {
+  team = b.team.team as TeamMember[];
+});

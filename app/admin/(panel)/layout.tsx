@@ -82,14 +82,16 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         {mode !== "local" || process.env.NODE_ENV !== "development" ? (
           <div
             className={`border-b px-6 py-2.5 text-sm ${
-              mode === "github"
+              mode === "github" || mode === "firebase"
                 ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
                 : mode === "readonly"
                   ? "border-amber-500/20 bg-amber-500/10 text-amber-300"
                   : "border-ad-border bg-ad-panel text-ad-muted"
             }`}
           >
-            {mode === "github"
+            {mode === "firebase"
+              ? "Live editing is on (Firebase): published changes appear on the website within seconds. Every save is kept in version history."
+              : mode === "github"
               ? "Live editing is on: each save is committed to GitHub and the website updates in about 1–2 minutes."
               : mode === "readonly"
                 ? "Saving is turned off on this server. Add GITHUB_TOKEN and GITHUB_REPO to the environment variables to enable it (see README → Admin dashboard)."

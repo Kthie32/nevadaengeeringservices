@@ -1,0 +1,62 @@
+{
+  "galleryIntro": "A look at our workshop, installations and finished projects across Uganda.",
+  "albums": [
+    {
+      "slug": "projects",
+      "title": "Project photos",
+      "description": "Fabrication, installation and maintenance work by our team.",
+      "cover": {
+        "src": "/images/projects/steel-water-tank-stand.webp",
+        "alt": "Red-oxide primed steel tower with ladder supporting two black water tanks",
+        "caption": "Elevated steel tank stand with access ladder."
+      },
+      "images": [
+        {
+          "src": "/images/projects/steel-water-tank-stand.webp",
+          "alt": "Red-oxide primed steel tower with ladder supporting two black water tanks",
+          "caption": "Elevated steel tank stand with access ladder."
+        },
+        {
+          "src": "/images/projects/steel-frame-shed-construction.webp",
+          "alt": "Steel-frame shed with roof sheeting under construction beside concrete chambers",
+          "caption": "Steel shed frame and roofing with concrete works in progress."
+        },
+        {
+          "src": "/images/projects/production-line-layout-design.webp",
+          "alt": "3D model of a production line with a press machine, roller conveyor and operator",
+          "caption": "3D layout of a press-and-conveyor production line."
+        },
+        {
+          "src": "/images/services/structural-component-designs.webp",
+          "alt": "3D design of silos, conveyors and steel support structures",
+          "caption": "Silo and conveyor plant design model."
+        },
+        {
+          "src": "/images/projects/steel-lattice-tower-fabrication.webp",
+          "alt": "Tall galvanised steel lattice tower beside a building under construction",
+          "caption": "Galvanised steel lattice tower."
+        },
+        {
+          "src": "/images/projects/louvred-steel-gate-fabrication.webp",
+          "alt": "Large black louvred steel gate panel standing outdoors",
+          "caption": "Louvred steel gate panel before installation."
+        },
+        {
+          "src": "/images/projects/pump-and-blower-installation.webp",
+          "alt": "Industrial blowers with blue pipework and valves mounted on concrete plinths",
+          "caption": "Blower units and pipework on concrete bases."
+        },
+        {
+          "src": "/images/projects/electrical-panel-wiring.webp",
+          "alt": "Electrician in a blue hard hat and red gloves working inside a large control panel",
+          "caption": "Control panel wiring and terminations."
+        },
+        {
+          "src": "/images/projects/split-ac-outdoor-unit-servicing.webp",
+          "alt": "Technician in an orange hard hat servicing a wall-mounted air-conditioning outdoor unit",
+          "caption": "Outdoor AC unit servicing."
+        }
+      ]
+    }
+  ]
+}

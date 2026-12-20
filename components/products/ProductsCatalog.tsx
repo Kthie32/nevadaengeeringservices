@@ -27,7 +27,7 @@ function ProductCard({ product, index, category }: { product: Product; index: nu
         <span className="h-px flex-1 bg-gradient-to-r from-royal/30 to-transparent" />
       </div>
 
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#F4F7FE] to-[#E6EEFC]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-surface to-[#E6EEFC]">
         <Image
           src={product.image.src}
           alt={product.image.alt}

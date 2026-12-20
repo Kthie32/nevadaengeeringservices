@@ -2,10 +2,12 @@ import { headers } from "next/headers";
 import { permanentRedirect, redirect } from "next/navigation";
 import { ButtonPrimary, ButtonSecondary, Section } from "@/components/ui";
 import { matchRedirect } from "@/lib/redirects";
+import { ensureContent } from "@/lib/liveContent";
 
 export const metadata = { title: { absolute: "Page Not Found | Nevada Engineering" }, robots: { index: false } };
 
 export default async function NotFound() {
+  await ensureContent();
   // Apply any admin-managed redirect for this path (read live, so new ones work without a rebuild).
   const pathname = headers().get("x-pathname") ?? "";
   const hit = await matchRedirect(pathname);

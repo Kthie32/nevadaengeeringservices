@@ -19,7 +19,7 @@ export function MessagesInbox({ messages, formNames, storageReadonly }: { messag
   const [open, setOpen] = useState<Message | null>(null);
   const [menu, setMenu] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  const [busy, start] = useTransition();
+  const [, start] = useTransition();
 
   const counts = {
     all: messages.length,

@@ -90,8 +90,9 @@ export function SuccessPanel({ title, message, children }: { title: string; mess
 export function Honeypot() {
   return (
     <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-      <label htmlFor="website">Leave this field empty</label>
-      <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      {/* Deliberately not named like a real field (e.g. "website"), or browser autofill fills it and real messages get dropped as spam. */}
+      <label htmlFor="nes_hp_x7">Do not fill this in</label>
+      <input id="nes_hp_x7" name="nes_hp_x7" type="text" tabIndex={-1} autoComplete="new-password" data-lpignore="true" data-1p-ignore defaultValue="" />
     </div>
   );
 }

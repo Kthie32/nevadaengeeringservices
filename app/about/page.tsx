@@ -12,6 +12,8 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { team } from "@/content/team";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { ensureContent } from "@/lib/liveContent";
+import { SystemPage } from "@/components/cms/SystemPage";
 
 /**
  * ABOUT — layout from the "SkyStructure · High-End Infrastructure & Engineering" template, in the
@@ -36,7 +38,13 @@ const expertise = [
   { icon: "shield", title: "Workplace Safety", text: "PPE and safety supplies for every site." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  await ensureContent();
+  return <SystemPage pageKey="about" blocks={{ body: <Body /> }} />;
+}
+
+/** The built-in page content (one block in the admin page layout). */
+function Body() {
   const recent = projects.filter((p) => p.featured).slice(0, 2);
   const overviewStats = [
     { value: services.length, label: "Specialist services" },

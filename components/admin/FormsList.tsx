@@ -39,6 +39,7 @@ export function FormsList({ forms }: { forms: Row[] }) {
           <span className="sr-only">Search forms</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search…" className="h-10 w-full rounded-lg border border-ad-border bg-ad-panel px-4 text-sm text-ad-text placeholder:text-ad-muted focus:border-ad-accent focus:outline-none" />
         </label>
+        <a href="/admin/templates" onClick={(e) => { e.preventDefault(); router.push("/admin/templates"); }} className="inline-flex h-10 items-center gap-2 rounded-lg border border-ad-border px-4 text-sm font-semibold text-ad-text hover:bg-ad-panel2"><Icon name="template" size={16} /> From a template</a>
         <button type="button" disabled={busy} onClick={newForm} className="inline-flex h-10 items-center gap-2 rounded-lg bg-ad-quick px-4 text-sm font-bold text-ad-sidebar hover:brightness-105 disabled:opacity-60"><Icon name="plus" size={16} /> New form</button>
       </div>
       {msg ? <p className="mt-3 text-sm text-ad-muted" role="status">{msg}</p> : null}

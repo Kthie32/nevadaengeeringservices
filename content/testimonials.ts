@@ -5,7 +5,7 @@
  * You can also edit that JSON file by hand. Types and helpers stay here.
  */
 
-import data from "./data/testimonials.json";
+import { onContent } from "./live";
 
 export type Testimonial = {
   quote: string;
@@ -18,6 +18,11 @@ export type Testimonial = {
   sample?: boolean;
 };
 
-export const testimonials = data.testimonials as Testimonial[];
-export const clientLogos: { name: string; src: string }[] = data.clientLogos;
-export const stats: { label: string; value: string }[] = data.stats;
+export let testimonials: Testimonial[] = [];
+export let clientLogos: { name: string; src: string }[] = [];
+export let stats: { label: string; value: string }[] = [];
+onContent((b) => {
+  testimonials = b.testimonials.testimonials as Testimonial[];
+  clientLogos = b.testimonials.clientLogos;
+  stats = b.testimonials.stats;
+});

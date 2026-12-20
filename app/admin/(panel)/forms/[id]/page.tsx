@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { FormBuilder } from "@/components/admin/FormBuilder";
 import { readContent } from "@/lib/admin/store";
+import { requireView } from "@/lib/admin/guardPage";
 
 type FormField = { id: string; type: string; label: string; name: string; required?: boolean; width?: string; placeholder?: string; help?: string; options?: string[] };
 type FormDef = { id: string; key: string; name: string; usedFor: string; active: boolean; updatedAt: string; fields: FormField[] };
 
 export default async function EditForm({ params }: { params: { id: string } }) {
+  await requireView("forms.view");
   const [fd, md, qd] = await Promise.all([
     readContent("forms").catch(() => ({ forms: [] })),
     readContent("messages").catch(() => ({ messages: [] })),

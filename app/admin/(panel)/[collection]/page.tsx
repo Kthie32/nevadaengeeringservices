@@ -3,8 +3,11 @@ import { ContentEditor, type Obj } from "@/components/admin/ContentEditor";
 import { iconNames } from "@/components/Icon";
 import { getCollection, sitePages } from "@/lib/admin/collections";
 import { readContent } from "@/lib/admin/store";
+import { requireView } from "@/lib/admin/guardPage";
 
 export default async function EditCollection({ params }: { params: { collection: string } }) {
+  const map: Record<string, string> = { site: "settings", contact: "settings", social: "settings", settings: "settings", navigation: "menus" };
+  await requireView(`${map[params.collection] ?? params.collection}.view`);
   const c = getCollection(params.collection);
   if (!c) notFound();
   const [data, svc, nws] = await Promise.all([readContent(c.name), readContent("services"), readContent("news")]);

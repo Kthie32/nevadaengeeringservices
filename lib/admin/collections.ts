@@ -11,6 +11,9 @@ export const collections = [
   { name: "news", label: "News & Updates", icon: "quote", group: "Category", createLabel: "News post", description: "News articles: title, date, image, excerpt and body." },
   { name: "testimonials", label: "Testimonials & Stats", icon: "award", group: "Category", createLabel: "Testimonial", description: "Client testimonials, client logos and statistics." },
   { name: "team", label: "Team", icon: "users", group: "Category", createLabel: "Team member", description: "The directors shown on the About and Team pages (not admin accounts)." },
+  { name: "faq", label: "FAQs", icon: "quote", group: "Category", createLabel: "FAQ", description: "Frequently asked questions — shown on /faq and in FAQ sections." },
+  { name: "gallery", label: "Gallery", icon: "layers", group: "Category", createLabel: "Album", description: "Photo albums — shown on /gallery and in gallery sections." },
+  { name: "announcements", label: "Announcement bar", icon: "quote", group: "Category", description: "A message strip shown at the top of every page (turn it on or off)." },
   // ── Settings-only / special (not shown as their own sidebar item) ──
   { name: "contact", label: "Contact Details", icon: "phone", hidden: true, description: "Phones, WhatsApp, email, address, map and opening hours." },
   { name: "social", label: "Social Media", icon: "facebook", hidden: true, description: "Social profile links (leave empty to hide an icon)." },
@@ -18,9 +21,6 @@ export const collections = [
   { name: "navigation", label: "Menus", icon: "menu", hidden: true, description: "The header menu and the footer's Company links." },
   { name: "settings", label: "Settings", icon: "gear", hidden: true, description: "Theme, catalogue wording, quote, email wording and chat button settings." },
 ] as const;
-
-/** Collections shown as their own item in the sidebar (and on the dashboard). */
-export const navCollections = collections.filter((c) => !("hidden" in c && c.hidden));
 
 /** Internal pages offered as suggestions when editing a link. */
 export function sitePages(extra: { services: { slug: string; title: string }[]; news: { slug: string; title: string }[] }) {
@@ -32,6 +32,8 @@ export function sitePages(extra: { services: { slug: string; title: string }[]; 
     { href: "/projects", label: "Projects" },
     { href: "/team", label: "Team" },
     { href: "/news", label: "News" },
+    { href: "/faq", label: "FAQs" },
+    { href: "/gallery", label: "Gallery" },
     { href: "/contact", label: "Contact" },
     { href: "/quote", label: "Request a Quote" },
     ...extra.services.map((s) => ({ href: `/services/${s.slug}`, label: `Service: ${s.title}` })),
@@ -39,7 +41,6 @@ export function sitePages(extra: { services: { slug: string; title: string }[]; 
   ];
 }
 
-export type CollectionName = (typeof collections)[number]["name"];
 
 export function getCollection(name: string) {
   return collections.find((c) => c.name === name);

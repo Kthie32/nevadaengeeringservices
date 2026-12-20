@@ -1,0 +1,10 @@
+{
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "linkLabel": "",
+    "linkHref": "",
+    "style": "brand",
+    "dismissible": true
+  }
+}

@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "check:content": "node scripts/check-content.mjs"
+    "check:content": "node scripts/check-content.mjs",
+    "firebase:import": "node --env-file=.env.local scripts/firebase-import.mjs"
   },
   "dependencies": {
+    "firebase-admin": "13.4.0",
     "next": "14.2.35",
     "react": "18.3.1",
     "react-dom": "18.3.1",

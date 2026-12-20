@@ -93,7 +93,7 @@ export function TestimonialsShowcase() {
   if (testimonials.length === 0 && !showTrust) return null;
 
   return (
-    <section aria-labelledby="trust-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-[#EEF3FD] via-[#F4F7FE] to-white py-10 lg:py-14">
+    <section aria-labelledby="trust-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-mist via-surface to-white py-10 lg:py-14">
       {/* decor */}
       <Icon name="quote" size={360} aria-hidden="true" className="absolute -left-16 -top-10 -z-10 text-royal/[0.05]" />
       <div aria-hidden="true" className="absolute -right-32 top-1/3 -z-10 h-80 w-80 rounded-full bg-royal-bright/10 blur-3xl" />

@@ -1,0 +1,14 @@
+rules_version = '2';
+// Nevada website — uploads go through the Next.js server (firebase-admin) after a permission check,
+// so browsers may not write. Public website images are readable; everything else is private.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

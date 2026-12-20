@@ -8,11 +8,11 @@ export type SettingsSection = {
   label: string;
   desc: string;
   icon: string;
-} & ({ kind: "collection"; name: string } | { kind: "settings"; key: string });
+} & ({ kind: "collection"; name: string } | { kind: "settings"; key: string } | { kind: "custom" });
 
 export const settingsSections: SettingsSection[] = [
   { slug: "general", label: "General", desc: "Name, tagline, logo and site text", icon: "gear", kind: "collection", name: "site" },
-  { slug: "colours", label: "Colours & fonts", desc: "How the website looks", icon: "design", kind: "settings", key: "theme" },
+  { slug: "branding", label: "Branding & identity", desc: "Logo, favicon, colours and fonts", icon: "palette", kind: "custom" },
   { slug: "business", label: "Business details", desc: "Phones, email, address and hours", icon: "phone", kind: "collection", name: "contact" },
   { slug: "social", label: "Social links", desc: "Facebook, Instagram and others", icon: "facebook", kind: "collection", name: "social" },
   { slug: "quote", label: "Quote requests", desc: "References, notifications and prices", icon: "quote", kind: "settings", key: "quote" },

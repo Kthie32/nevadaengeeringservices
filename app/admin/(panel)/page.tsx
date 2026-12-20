@@ -11,7 +11,7 @@ async function count(name: string, key: string): Promise<number> {
   return n(d[key]);
 }
 
-export default async function AdminHome() {
+export default async function AdminHome({ searchParams }: { searchParams?: { noaccess?: string } }) {
   const [services, categories, products, projects, news, team, testimonials, nav] = await Promise.all([
     count("services", "services"),
     count("products", "productCategories"),
@@ -58,6 +58,11 @@ export default async function AdminHome() {
 
   return (
     <div className="mx-auto max-w-6xl">
+      {searchParams?.noaccess ? (
+        <p role="alert" className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
+          Your role doesn&apos;t include that section ({searchParams.noaccess.replace(/[^a-zA-Z]/g, "")}). Ask an administrator if you need access.
+        </p>
+      ) : null}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-heading text-3xl font-bold text-white">Overview</h1>

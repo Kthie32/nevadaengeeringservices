@@ -1,7 +1,9 @@
 import { UsersTable } from "@/components/admin/UsersTable";
 import { allRoles, can, getCurrentUser, readUsers } from "@/lib/admin/people";
+import { requireView } from "@/lib/admin/guardPage";
 
 export default async function UsersPage() {
+  await requireView("users.view");
   const [users, roles, me, manage] = await Promise.all([readUsers(), allRoles(), getCurrentUser(), can("users.manage")]);
   const roleName = (id: string) => roles.find((r) => r.id === id)?.name ?? "No role";
   const ownerRow = {
