@@ -4,7 +4,7 @@
       "slug": "industrial-and-technical-consultancy",
       "title": "Industrial and Technical Consultancy",
       "shortTitle": "Technical Consultancy",
-      "icon": "consult",
+      "icon": "clipboard",
       "summary": "Practical engineering advice and technical support that helps you plan projects, choose the right equipment and run operations more efficiently.",
       "bullets": [
         "Industrial Technical Assessments & Advisory",
@@ -100,7 +100,7 @@
       "slug": "general-civil-works-and-material-supply",
       "title": "General Civil Works and Material Supply",
       "shortTitle": "Civil Works & Materials",
-      "icon": "civil",
+      "icon": "bricks",
       "summary": "Building and general civil construction works, plus reliable supply and delivery of construction materials to your site.",
       "bullets": [
         "Building & General Civil Construction Works",
@@ -180,7 +180,7 @@
       "slug": "general-ppe-and-safety-supplies",
       "title": "General PPE and Safety Supplies",
       "shortTitle": "PPE & Safety Supplies",
-      "icon": "shield",
+      "icon": "hardHat",
       "summary": "Reliable sourcing and supply of personal protective equipment (PPE) and workplace safety products for individuals, sites and industries.",
       "bullets": [
         "Head, Eye, Hearing & Respiratory Protection",
@@ -285,7 +285,7 @@
       "slug": "customized-structural-and-component-designs",
       "title": "Customized Structural and Component Designs",
       "shortTitle": "Structural & Component Design",
-      "icon": "design",
+      "icon": "compass",
       "summary": "Custom design of steel structures, machine components and plant layouts — engineered to your load, space and production requirements.",
       "bullets": [
         "Steel Structure & Support Frame Design",
@@ -352,7 +352,7 @@
       "slug": "welding-and-fabrication-works",
       "title": "Welding and Fabrication Works",
       "shortTitle": "Welding & Fabrication",
-      "icon": "weld",
+      "icon": "flame",
       "summary": "Industrial and structural steel fabrication, welding and custom metalwork — from gates and tank stands to frames and machine repairs.",
       "bullets": [
         "Industrial & Structural Steel Fabrication",
@@ -499,7 +499,7 @@
       "slug": "heating-ventilation-and-air-conditioning-systems-hvac",
       "title": "Heating, Ventilation and Air Conditioning (HVAC)",
       "shortTitle": "HVAC Systems",
-      "icon": "hvac",
+      "icon": "fan",
       "summary": "Professional HVAC solutions for comfortable, healthy and efficient indoor environments in homes, offices and industrial facilities.",
       "bullets": [
         "Air Conditioning Installation & Servicing",
@@ -569,7 +569,7 @@
       "slug": "machine-installations-and-commissioning",
       "title": "Machine Installations and Commissioning",
       "shortTitle": "Machine Installation",
-      "icon": "machine",
+      "icon": "cog",
       "summary": "Professional installation, setup and commissioning of industrial machinery and equipment — tested and verified before handover.",
       "bullets": [
         "Industrial Machinery Installation & Setup",
@@ -661,7 +661,7 @@
       "slug": "supply-of-industrial-spares-and-consumables",
       "title": "Supply of Industrial Spares and Consumables",
       "shortTitle": "Industrial Spares",
-      "icon": "gear",
+      "icon": "nut",
       "summary": "Quality mechanical spares, transmission components, lubricants and maintenance consumables to keep your equipment running.",
       "bullets": [
         "Mechanical & Engineering Spare Parts",
@@ -757,7 +757,7 @@
       "slug": "contractual-industrial-and-domestic-maintenance",
       "title": "Contractual Industrial and Domestic Maintenance",
       "shortTitle": "Contract Maintenance",
-      "icon": "maintenance",
+      "icon": "calendar",
       "summary": "Reliable preventive and corrective maintenance designed to keep industrial facilities, machinery and domestic systems operating safely and efficiently.",
       "bullets": [
         "Preventive & Scheduled Maintenance",

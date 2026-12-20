@@ -56,7 +56,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {String(index).padStart(2, "0")}
           </span>
           {service ? (
-            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-royal-bright px-3 py-1.5 text-xs font-semibold text-white shadow-[0_6px_14px_rgba(37,99,235,0.45)]">
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-royal-bright px-3 py-1.5 text-xs font-semibold text-white shadow-[0_6px_14px_rgb(var(--c-royal-bright)/0.45)]">
               <Icon name={service.icon} size={14} /> {service.shortTitle}
             </span>
           ) : null}
@@ -128,14 +128,8 @@ function Body() {
                 <li aria-current="page" className="font-semibold text-royal">Projects</li>
               </ol>
             </nav>
-            <p className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-royal-ink/70">Fabrication · Construction · Design · Installation</p>
-            <h1 id="projects-h1" className="mt-4 font-body font-extrabold tracking-tight text-royal-ink">
-              <span className="block text-[2.6rem] leading-[1.05] md:text-6xl xl:text-7xl">Our Projects:</span>
-              <span className="mt-2 block text-[28px] font-bold leading-tight sm:text-[40px]">
-                See <span className="text-royal-bright">Quality Workmanship</span> in <span className="text-royal-bright">Action.</span>
-              </span>
-            </h1>
-            <span aria-hidden="true" className="mt-6 block h-1.5 w-28 rounded-full bg-royal-bright" />
+            <p className="heading-eyebrow">Fabrication · Construction · Design · Installation</p>
+            <h1 id="projects-h1" className="heading-page text-royal-ink">Our Projects: See Quality Workmanship in Action</h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink">
               Our portfolio of engineering projects, technical installations and industrial solutions — delivered by one team, from first site visit to handover.
             </p>
@@ -148,7 +142,7 @@ function Body() {
             </div>
             <div className="absolute -bottom-6 right-4 w-64 rounded-2xl border border-white/50 bg-royal-deep/75 p-5 text-white shadow-[0_20px_40px_rgba(10,31,107,0.35)] backdrop-blur-md lg:static lg:mb-6 lg:mr-6">
               <p className="mb-3 flex items-center gap-2 font-heading font-bold">
-                <Icon name="shield" size={22} className="text-royal-sky" /> Every project
+                <Icon name="shield" size={18} className="text-royal-sky" /> Every project
               </p>
               <ul className="space-y-2 text-sm">
                 {["Site assessment", "Clear quotation", "Safe execution", "Handover & support"].map((x) => (
@@ -170,17 +164,16 @@ function Body() {
         <div className="container">
           <div className="grid gap-8 rounded-[28px] border border-royal/10 bg-white p-6 shadow-[0_20px_50px_rgba(10,31,107,0.10)] sm:p-10 lg:grid-cols-[280px_1fr]">
             <div>
-              <h2 id="areas-heading" className="font-body text-4xl md:text-5xl xl:text-6xl font-extrabold leading-tight text-royal-ink">
-                Key Areas <span className="block text-royal-bright">We Deliver</span>
+              <h2 id="areas-heading" className="heading-section text-royal-ink">
+                Key Areas <span className="block">We Deliver</span>
               </h2>
-              <span aria-hidden="true" className="mt-4 block h-1.5 w-20 rounded-full bg-royal-bright" />
             </div>
             <ul className="grid gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {keyAreas.map(({ s, count }) => (
                 <li key={s.slug} className="border-royal/15 sm:px-6 lg:border-l lg:[&:nth-child(3n+1)]:border-l-0 lg:[&:nth-child(3n+1)]:pl-0">
                   <Link href={`/projects?service=${s.slug}#project-list`} className="group block">
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-royal-tint to-white text-royal-bright shadow-[0_8px_18px_rgba(31,69,196,0.15)] ring-1 ring-royal/10 transition-colors group-hover:bg-royal-bright group-hover:text-white">
-                      <Icon name={s.icon} size={26} />
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-royal-tint to-white text-royal-bright shadow-[0_8px_18px_rgb(var(--c-royal)/0.15)] ring-1 ring-royal/10 transition-colors group-hover:bg-royal-bright group-hover:text-white">
+                      <Icon name={s.icon} size={20} />
                     </span>
                     <h3 className="mt-3 font-body text-xl font-bold text-royal-ink group-hover:text-royal-bright">{s.shortTitle}</h3>
                     <p className="mt-1 text-sm text-ink-muted">{s.bullets[0]}.</p>
@@ -196,13 +189,13 @@ function Body() {
       </section>
 
       {/* ───────── PROJECT LIST ───────── */}
-      <section id="project-list" aria-labelledby="project-list-heading" className="scroll-mt-24 bg-white py-10 lg:py-12">
+      <section id="project-list" aria-labelledby="project-list-heading" className="scroll-mt-24 bg-white py-16 lg:py-20">
         <div className="container">
           <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-              <p className="font-heading text-eyebrow font-semibold uppercase text-royal-bright">Portfolio</p>
-              <h2 id="project-list-heading" className="mt-2 font-body text-4xl md:text-5xl xl:text-6xl font-extrabold text-royal-ink leading-[1.1]">
-                Recent <span className="text-royal-bright">Work</span>
+              <p className="heading-eyebrow">Portfolio</p>
+              <h2 id="project-list-heading" className="heading-section mt-2 text-royal-ink">
+                Recent Work
               </h2>
             </div>
             <p className="max-w-md text-ink-muted">Filter by service to see related work. Client names are shown only with permission.</p>
@@ -214,10 +207,10 @@ function Body() {
       </section>
 
       {/* ───────── ON SITE (replaces the old "Life at Agency" strip) ───────── */}
-      <section aria-labelledby="onsite-heading" className="bg-surface py-10 lg:py-12">
+      <section aria-labelledby="onsite-heading" className="bg-surface py-16 lg:py-20">
         <div className="container">
-          <p className="font-heading text-eyebrow font-semibold uppercase text-royal-bright">Our Team at Work</p>
-          <h2 id="onsite-heading" className="mt-2 font-body text-4xl md:text-5xl xl:text-6xl font-extrabold text-royal-ink leading-[1.1]">On Site</h2>
+          <p className="heading-eyebrow">Our Team at Work</p>
+          <h2 id="onsite-heading" className="heading-section mt-2 text-royal-ink">On Site</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {onSite.map((img) => (
               <li key={img.src}>
@@ -234,15 +227,15 @@ function Body() {
       </section>
 
       {/* ───────── CTA CARD (poster: "Get a Clear Picture of Your IT Health.") ───────── */}
-      <section aria-labelledby="projects-cta" className="bg-white py-10 lg:py-12">
+      <section aria-labelledby="projects-cta" className="bg-white py-16 lg:py-20">
         <div className="container">
           <div className="grid items-center gap-8 rounded-[28px] bg-gradient-to-r from-[#EAF1FE] via-surface to-[#E3EDFD] p-6 ring-1 ring-royal/10 sm:p-10 lg:grid-cols-[auto_1fr_auto_1fr] lg:gap-8">
-            <span className="inline-flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_16px_32px_rgba(37,99,235,0.45)]">
-              <Icon name="shield" size={48} />
+            <span className="inline-flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_16px_32px_rgb(var(--c-royal-bright)/0.45)]">
+              <Icon name="shield" size={26} />
             </span>
             <div>
-              <h2 id="projects-cta" className="font-body text-3xl md:text-4xl font-extrabold leading-tight text-royal-ink">
-                Have a Project <span className="text-royal-bright">in Mind?</span>
+              <h2 id="projects-cta" className="heading-section text-royal-ink">
+                Have a Project in Mind?
               </h2>
               <p className="mt-2 text-ink-muted">Tell us the scope. We&apos;ll assess, quote and deliver — safely and to specification.</p>
             </div>
@@ -250,7 +243,7 @@ function Body() {
             <div>
               <Link
                 href="/quote"
-                className="inline-flex h-14 items-center gap-3 rounded-full bg-gradient-to-r from-royal-bright to-royal py-2 pl-2 pr-7 font-heading text-lg font-bold text-white shadow-[0_14px_28px_rgba(37,99,235,0.4)] hover:brightness-110"
+                className="inline-flex h-14 items-center gap-3 rounded-full bg-gradient-to-r from-royal-bright to-royal py-2 pl-2 pr-7 font-heading text-lg font-bold text-white shadow-[0_14px_28px_rgb(var(--c-royal-bright)/0.4)] hover:brightness-110"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-royal-bright">
                   <Icon name="arrowRight" size={20} />

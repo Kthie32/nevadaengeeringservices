@@ -7,7 +7,7 @@ import type { Announcement } from "@/content/announcements";
 
 const STYLES: Record<Announcement["style"], string> = {
   brand: "bg-royal text-white",
-  accent: "bg-accent text-white",
+  accent: "bg-accent text-on-accent",
   warning: "bg-amber-400 text-black",
   dark: "bg-royal-deep text-white",
 };

@@ -37,7 +37,7 @@ function Card({ t, featured, index }: { t: Testimonial; featured: boolean; index
       data-anim
       className={`relative flex h-full animate-fade-up flex-col rounded-[24px] p-7 transition-transform duration-300 hover:-translate-y-1 ${
         featured
-          ? "bg-gradient-to-br from-royal-bright via-royal to-royal-deep text-white shadow-[0_24px_50px_rgba(31,69,196,0.45)] lg:-translate-y-5 lg:hover:-translate-y-6"
+          ? "bg-gradient-to-br from-royal-bright via-royal to-royal-deep text-white shadow-[0_24px_50px_rgb(var(--c-royal)/0.45)] lg:-translate-y-5 lg:hover:-translate-y-6"
           : "border border-royal/10 bg-white text-ink shadow-[0_14px_36px_rgba(10,31,107,0.10)]"
       }`}
       style={{ animationDelay: `${0.1 + index * 0.12}s` }}
@@ -51,10 +51,10 @@ function Card({ t, featured, index }: { t: Testimonial; featured: boolean; index
       <div className="flex items-center gap-4">
         <span
           className={`inline-flex h-14 w-14 items-center justify-center rounded-full ${
-            featured ? "bg-white/15 ring-1 ring-white/30" : "bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_10px_22px_rgba(37,99,235,0.4)]"
+            featured ? "bg-white/15 ring-1 ring-white/30" : "bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_10px_22px_rgb(var(--c-royal-bright)/0.4)]"
           }`}
         >
-          <Icon name="quote" size={26} />
+          <Icon name="quote" size={20} />
         </span>
         <Stars n={t.rating} onDark={featured} />
       </div>
@@ -93,20 +93,20 @@ export function TestimonialsShowcase() {
   if (testimonials.length === 0 && !showTrust) return null;
 
   return (
-    <section aria-labelledby="trust-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-mist via-surface to-white py-10 lg:py-14">
+    <section aria-labelledby="trust-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-mist via-surface to-white py-16 lg:py-20">
       {/* decor */}
       <Icon name="quote" size={360} aria-hidden="true" className="absolute -left-16 -top-10 -z-10 text-royal/[0.05]" />
       <div aria-hidden="true" className="absolute -right-32 top-1/3 -z-10 h-80 w-80 rounded-full bg-royal-bright/10 blur-3xl" />
 
       <Reveal className="container">
         <div className="mx-auto max-w-2xl text-center">
-          <p data-anim className="flex animate-fade-up items-center justify-center gap-3 font-heading text-eyebrow font-semibold uppercase text-royal-bright">
-            <span aria-hidden="true" className="h-px w-10 bg-royal-bright" /> Testimonials <span aria-hidden="true" className="h-px w-10 bg-royal-bright" />
+          <p data-anim className="heading-eyebrow animate-fade-up">
+            Testimonials
           </p>
-          <h2 id="trust-heading" data-anim className="mt-3 animate-fade-up font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-tight text-royal-ink" style={{ animationDelay: "0.05s" }}>
-            What Our <span className="text-royal-bright">Clients</span> Say
+          <h2 id="trust-heading" data-anim className="heading-section mt-3 animate-fade-up text-royal-ink" style={{ animationDelay: "0.05s" }}>
+            What Our Clients Say
           </h2>
-          <p data-anim className="mt-3 animate-fade-up text-lg text-ink-muted" style={{ animationDelay: "0.1s" }}>
+          <p data-anim className="mt-3 animate-fade-up text-body-lg text-ink-muted" style={{ animationDelay: "0.1s" }}>
             Feedback from the businesses, institutions and development partners we work with across Uganda.
           </p>
         </div>

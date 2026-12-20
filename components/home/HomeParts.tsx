@@ -5,30 +5,28 @@ import { whatsappLink } from "@/lib/config";
 
 /* Building blocks for the NovaMotion-style home page. */
 
-/** Small uppercase label followed by a thin rule: "BUILT FOR PERFORMANCE ———" */
+/** Label above a section heading — the site-wide "clean label + heading" style (.heading-eyebrow). */
 export function EyebrowLine({ children, onDark = false, className = "" }: { children: ReactNode; onDark?: boolean; className?: string }) {
-  return (
-    <p className={`mb-3 flex items-center gap-3 font-heading text-eyebrow font-semibold uppercase ${onDark ? "text-white/80" : "text-navy"} ${className}`}>
-      <span>{children}</span>
-      <span aria-hidden="true" className="h-px w-16 bg-accent" />
-    </p>
-  );
+  return <p className={`heading-eyebrow ${onDark ? "heading-on-dark" : ""} ${className}`}>{children}</p>;
 }
 
-/** Serif section heading. */
+/** Section heading — the site-wide style (.heading-section): bold navy, no highlights or ornaments. */
 export function DisplayHeading({ id, children, onDark = false, className = "" }: { id?: string; children: ReactNode; onDark?: boolean; className?: string }) {
   return (
-    <h2 id={id} className={`font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1] ${onDark ? "text-white" : "text-navy-dark"} ${className}`}>
+    <h2 id={id} className={`heading-section ${onDark ? "text-white" : "text-royal-ink"} ${className}`}>
       {children}
     </h2>
   );
 }
 
-const pillBase = "inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-heading text-base font-semibold tracking-wide transition-colors";
+/** Standard vertical rhythm for home sections (64px mobile → 80px desktop). */
+export const SECTION_Y = "py-16 lg:py-20";
+
+const pillBase = "inline-flex h-12 items-center justify-center gap-2 rounded-btn px-6 font-body text-label-lg font-semibold transition-colors";
 
 export function PillPrimary({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`${pillBase} bg-accent text-white hover:bg-accent-hover ${className}`}>
+    <Link href={href} className={`${pillBase} bg-accent text-on-accent hover:bg-accent-hover ${className}`}>
       {children}
       <Icon name="arrowRight" size={18} />
     </Link>

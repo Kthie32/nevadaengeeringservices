@@ -33,13 +33,13 @@ export default async function TeamProfile({ params }: Params) {
   return (
     <>
       <PageHero crumbs={[{ name: "Team", path: "/team" }, { name: m.name, path: `/team/${m.slug}` }]} eyebrow={m.title} title={m.name} />
-      <section className="bg-white py-12 lg:py-16">
+      <section className="bg-white py-16 lg:py-20">
         <div className="container grid items-start gap-10 md:grid-cols-[320px_1fr]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-surface shadow-card">
             <Image src={m.photo.src} alt={m.photo.alt} fill sizes="320px" className="object-cover object-top" />
           </div>
           <div>
-            <h2 className="font-heading text-3xl font-bold text-royal-ink">About {m.name.split(" ")[0]}</h2>
+            <h2 className="heading-section text-royal-ink">About {m.name.split(" ")[0]}</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-ink-muted">{bioOf(m)}</p>
             <SocialLinks links={teamSocial[m.slug] ?? {}} owner={m.name} className="mt-6" itemClassName="bg-surface text-navy hover:bg-navy hover:text-white" />
           </div>

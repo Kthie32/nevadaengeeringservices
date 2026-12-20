@@ -25,14 +25,14 @@ export function Section({
     "navy-dark": "bg-navy-dark text-white",
   } as const;
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-10 lg:py-14 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-16 lg:py-20 ${className}`}>
       <div className="container">{children}</div>
     </section>
   );
 }
 
 export function Eyebrow({ children, className = "", onDark = false }: { children: ReactNode; className?: string; onDark?: boolean }) {
-  return <p className={`mb-3 font-heading text-eyebrow font-semibold uppercase ${onDark ? "text-royal-sky" : "text-accent"} ${className}`}>{children}</p>;
+  return <p className={`heading-eyebrow ${onDark ? "heading-on-dark" : ""} ${className}`}>{children}</p>;
 }
 
 /* ---------- Buttons ---------- */
@@ -44,7 +44,7 @@ type BtnProps = { href: string; children: ReactNode; className?: string; externa
 
 export function ButtonPrimary({ href, children, className = "", ariaLabel }: BtnProps) {
   return (
-    <Link href={href} aria-label={ariaLabel} className={`${base} bg-accent text-white hover:bg-accent-hover ${className}`}>
+    <Link href={href} aria-label={ariaLabel} className={`${base} bg-accent text-on-accent hover:bg-accent-hover ${className}`}>
       {children}
     </Link>
   );

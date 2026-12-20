@@ -1,7 +1,7 @@
 import { BrandingEditor } from "@/components/admin/BrandingEditor";
 import type { BrandingPayload } from "@/app/admin/branding-actions";
 import { readContent } from "@/lib/admin/store";
-import type { Theme } from "@/lib/theme";
+import { DEFAULT_BODY_FONT, DEFAULT_HEADING_FONT, type Theme } from "@/lib/theme";
 import { requireView } from "@/lib/admin/guardPage";
 
 type SiteDoc = { site: { name: string; shortName?: string; tagline?: string; logo: { src: string; alt: string }; footerLogo?: string; favicon?: string; appleIcon?: string } };
@@ -20,7 +20,7 @@ export default async function BrandingPage() {
       favicon: site.favicon ?? "",
       appleIcon: site.appleIcon ?? "",
     },
-    theme: { tokens: theme.tokens ?? {}, headingFont: theme.headingFont && !theme.headingFont.startsWith("System") ? theme.headingFont : "system", bodyFont: theme.bodyFont && !theme.bodyFont.startsWith("System") ? theme.bodyFont : "system" },
+    theme: { tokens: theme.tokens ?? {}, headingFont: theme.headingFont && !theme.headingFont.startsWith("System") ? theme.headingFont : DEFAULT_HEADING_FONT, bodyFont: theme.bodyFont && !theme.bodyFont.startsWith("System") ? theme.bodyFont : DEFAULT_BODY_FONT },
   };
   return (
     <div>

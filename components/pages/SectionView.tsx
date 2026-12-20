@@ -45,7 +45,7 @@ function Heading({ text, intro, light = false, center = false }: { text: string;
   if (!text && !intro) return null;
   return (
     <div className={`cms-content mb-8 max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
-      {text ? <h2 className={`font-heading text-[30px] font-bold leading-tight sm:text-[38px] ${light ? "text-white" : "text-royal-ink"}`}>{text}</h2> : null}
+      {text ? <h2 className={`heading-section ${light ? "text-white" : "text-royal-ink"}`}>{text}</h2> : null}
       {intro ? <p className={`mt-3 text-[17px] ${light ? "text-white/85" : "text-ink-muted"}`}>{intro}</p> : null}
     </div>
   );
@@ -56,7 +56,7 @@ function MoreButton({ d }: { d: SectionData }) {
   if (!label) return null;
   return (
     <div className="cms-buttons mt-8 flex">
-      <Link href={safeHref(str(d, "buttonHref", "/"))} className="cms-btn inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-white hover:bg-accent-hover">
+      <Link href={safeHref(str(d, "buttonHref", "/"))} className="cms-btn inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-on-accent hover:bg-accent-hover">
         {label} <Icon name="arrowRight" size={18} />
       </Link>
     </div>
@@ -89,14 +89,14 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
           ) : null}
           <div className={`container grid items-center gap-10 ${centered || !image.src ? "" : "lg:grid-cols-[1.05fr_0.95fr]"}`}>
             <div className={`cms-content ${centered ? "mx-auto max-w-3xl text-center" : ""}`}>
-              {str(d, "eyebrow") ? <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-royal-sky">{str(d, "eyebrow")}</p> : null}
-              <h1 className="mt-4 font-heading text-[40px] font-bold leading-[1.05] sm:text-[56px] xl:text-[64px]">
-                {str(d, "heading")} {str(d, "highlight") ? <span className="text-royal-sky">{str(d, "highlight")}</span> : null}
+              {str(d, "eyebrow") ? <p className="heading-eyebrow heading-on-dark">{str(d, "eyebrow")}</p> : null}
+              <h1 className="heading-page mt-4">
+                {str(d, "heading")} {str(d, "highlight")}
               </h1>
               {str(d, "text") ? <p className="mt-5 max-w-xl text-lg text-white/85">{str(d, "text")}</p> : null}
               <div className={`cms-buttons mt-8 flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`}>
                 {str(d, "primaryLabel") ? (
-                  <Link href={safeHref(str(d, "primaryHref", "/quote"))} className="cms-btn inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-heading font-semibold uppercase text-white shadow-lg hover:bg-accent-hover">
+                  <Link href={safeHref(str(d, "primaryHref", "/quote"))} className="cms-btn inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-heading font-semibold uppercase text-on-accent shadow-lg hover:bg-accent-hover">
                     {str(d, "primaryLabel")} <Icon name="arrowRight" size={18} />
                   </Link>
                 ) : null}
@@ -122,7 +122,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
         <section className="bg-gradient-to-br from-royal-deep via-navy to-royal-dark py-14 text-white lg:py-20">
           <div className="container">
             <div className="cms-content">
-              <h1 className="font-heading text-[34px] font-bold leading-tight sm:text-[52px]">{str(d, "heading", "Page")}</h1>
+              <h1 className="heading-page">{str(d, "heading", "Page")}</h1>
               {str(d, "intro") ? <p className="mt-4 max-w-2xl text-lg text-white/85">{str(d, "intro")}</p> : null}
             </div>
           </div>
@@ -131,10 +131,10 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "text":
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <div className="cms-content max-w-prose">
-              {str(d, "heading") ? <h2 className="font-heading text-3xl font-bold text-royal-ink">{str(d, "heading")}</h2> : null}
+              {str(d, "heading") ? <h2 className="heading-section text-royal-ink">{str(d, "heading")}</h2> : null}
               {paras(str(d, "body"))}
             </div>
           </div>
@@ -143,13 +143,13 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "statement":
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <p className="cms-content max-w-3xl font-display text-[26px] font-semibold leading-snug text-royal-ink sm:text-[34px]">{str(d, "statement")}</p>
             <ul className="cms-grid mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" style={{ ["--cols-default" as string]: 4 }}>
               {arr(d, "highlights").map((h, i) => (
                 <li key={i} className="cms-card">
-                  <Icon name={str(h, "icon", "award")} size={28} className="text-royal-bright" />
+                  <Icon name={str(h, "icon", "award")} size={20} className="text-royal-bright" />
                   <h3 className="mt-3 font-heading text-lg font-bold text-royal-ink">{str(h, "title")}</h3>
                   <p className="mt-1 text-sm text-ink-muted">{str(h, "text")}</p>
                 </li>
@@ -163,14 +163,14 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
       const image = img(d, "image");
       const right = str(d, "imageSide") === "right" || section.design?.layout?.imageSide === "right";
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
             <div className={`relative aspect-[4/3] overflow-hidden rounded-[20px] bg-surface shadow-card ${right ? "lg:order-2" : ""}`}>
               {image.src ? <Image src={image.src} alt={image.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" /> : null}
             </div>
             <div className="cms-content">
-              {str(d, "eyebrow") ? <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-royal-bright">{str(d, "eyebrow")}</p> : null}
-              {str(d, "heading") ? <h2 className="mt-1 font-heading text-3xl font-bold text-royal-ink">{str(d, "heading")}</h2> : null}
+              {str(d, "eyebrow") ? <p className="heading-eyebrow">{str(d, "eyebrow")}</p> : null}
+              {str(d, "heading") ? <h2 className="heading-section mt-1 text-royal-ink">{str(d, "heading")}</h2> : null}
               {paras(str(d, "body"))}
               <MoreButton d={d} />
             </div>
@@ -181,14 +181,14 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "featureCards":
       return (
-        <section className="bg-mist py-12 lg:py-16">
+        <section className="bg-mist py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} intro={str(d, "intro")} />
             <ul className="cms-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
               {arr(d, "cards").map((c, i) => (
                 <li key={i} className="cms-card rounded-[20px] border border-line bg-white p-7 shadow-card">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white">
-                    <Icon name={str(c, "icon", "award")} size={22} />
+                    <Icon name={str(c, "icon", "award")} size={18} />
                   </span>
                   <h3 className="mt-4 font-heading text-xl font-bold text-royal-ink">{str(c, "title")}</h3>
                   <p className="mt-2 text-ink-muted">{str(c, "text")}</p>
@@ -201,9 +201,9 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "steps":
       return (
-        <section className="bg-mist py-12 lg:py-16">
+        <section className="bg-mist py-16 lg:py-20">
           <div className="container">
-            {str(d, "heading") ? <h2 className="cms-content font-heading text-3xl font-bold text-royal-ink">{str(d, "heading")}</h2> : null}
+            {str(d, "heading") ? <h2 className="heading-section cms-content text-royal-ink">{str(d, "heading")}</h2> : null}
             <ol className="cms-grid mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" style={{ ["--cols-default" as string]: 4 }}>
               {arr(d, "steps").map((s, i) => (
                 <li key={i} className="cms-card rounded-card border border-line bg-white p-6">
@@ -219,7 +219,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "timeline":
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container max-w-4xl">
             <Heading text={str(d, "heading")} />
             <ol className="relative border-l-2 border-royal/20 pl-8">
@@ -239,7 +239,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
     case "video": {
       const v = videoEmbed(str(d, "url"));
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container max-w-5xl">
             <Heading text={str(d, "heading")} center />
             <div className="relative aspect-video overflow-hidden rounded-[20px] bg-royal-deep shadow-card">
@@ -262,7 +262,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
       const album = albums.find((a) => a.slug === str(d, "album"));
       const images = own.length ? own : (album?.images ?? []);
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} />
             <ul className="cms-grid grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -284,9 +284,9 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "quoteBlock":
       return (
-        <section className="bg-mist py-12 lg:py-16">
+        <section className="bg-mist py-16 lg:py-20">
           <figure className="container cms-content max-w-3xl text-center">
-            <Icon name="quote" size={40} className="mx-auto text-royal-bright" />
+            <Icon name="quote" size={24} className="mx-auto text-royal-bright" />
             <blockquote className="mt-4 font-display text-[24px] font-semibold leading-snug text-royal-ink sm:text-[30px]">“{str(d, "quote")}”</blockquote>
             {str(d, "author") ? <figcaption className="mt-4 font-semibold text-ink-muted">— {str(d, "author")}</figcaption> : null}
           </figure>
@@ -298,7 +298,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
       let list = only.length ? services.filter((s) => only.includes(s.slug)) : services;
       if (num(d, "limit") > 0) list = list.slice(0, num(d, "limit"));
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} intro={str(d, "intro")} />
             <ul className="cms-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -328,7 +328,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
       if (!list.length) list = projects;
       if (num(d, "limit") > 0) list = list.slice(0, num(d, "limit"));
       return (
-        <section className="bg-gradient-to-b from-white to-surface py-12 lg:py-16">
+        <section className="bg-gradient-to-b from-white to-surface py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} intro={str(d, "intro")} />
             <ul className="cms-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -358,7 +358,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
         ? products.filter((p) => p.category === cat).map((p) => ({ key: p.slug, title: p.name, text: p.description, image: p.image, href: `/products?category=${cat}` }))
         : productCategories.map((c) => ({ key: c.slug, title: c.name, text: c.tagline || c.description, image: c.image, href: `/products?category=${c.slug}` }));
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} intro={str(d, "intro")} />
             <ul className="cms-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -383,7 +383,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
     case "newsPreview": {
       const list = news.slice(0, Math.max(1, num(d, "limit", 3)));
       return (
-        <section className="bg-surface py-12 lg:py-16">
+        <section className="bg-surface py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} />
             <ul className="cms-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -408,7 +408,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "teamGrid":
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} intro={str(d, "intro")} center />
             <ul className="cms-grid grid gap-8 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -431,7 +431,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
     case "testimonials": {
       const list = testimonials.slice(0, Math.max(1, num(d, "limit", 3)));
       return (
-        <section className="bg-mist py-12 lg:py-16">
+        <section className="bg-mist py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} center />
             <ul className="cms-grid grid gap-6 md:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>
@@ -474,9 +474,9 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
     case "partners": {
       const logos = bool(d, "useClientLogos") ? clientLogos : arr(d, "logos").map((l) => ({ name: str(l, "name"), src: str(l, "src") })).filter((l) => l.src);
       return (
-        <section className="bg-white py-10 lg:py-12">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
-            {str(d, "heading") ? <p className="cms-content mb-6 text-center text-sm font-semibold uppercase tracking-[0.16em] text-ink-muted">{str(d, "heading")}</p> : null}
+            {str(d, "heading") ? <p className="heading-eyebrow cms-content mb-6 text-center">{str(d, "heading")}</p> : null}
             <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
               {logos.map((l, i) => (
                 <li key={i} className="cms-card relative h-14 w-36 opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0">
@@ -493,7 +493,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
       const cat = str(d, "category");
       const list = bool(d, "useSiteFaqs") ? siteFaqs.filter((f) => !cat || f.category === cat) : arr(d, "items").map((f) => ({ q: str(f, "q"), a: str(f, "a") }));
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container max-w-3xl">
             <Heading text={str(d, "heading")} center />
             <div className="divide-y divide-line rounded-[20px] border border-line bg-white">
@@ -517,7 +517,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
         <section className="bg-gradient-to-r from-royal-deep via-navy to-royal-dark py-12 text-white lg:py-14">
           <div className="container flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="cms-content">
-              <h2 className="font-heading text-[26px] font-bold sm:text-[32px]">{str(d, "heading")}</h2>
+              <h2 className="heading-section">{str(d, "heading")}</h2>
               {str(d, "text") ? <p className="mt-2 text-white/85">{str(d, "text")}</p> : null}
             </div>
             {str(d, "buttonLabel") ? (
@@ -533,7 +533,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
 
     case "contactInfo":
       return (
-        <section className="bg-surface py-12 lg:py-16">
+        <section className="bg-surface py-16 lg:py-20">
           <div className={`container grid gap-10 ${d.showMap !== false ? "lg:grid-cols-2" : "max-w-3xl"}`}>
             <div>
               <Heading text={str(d, "heading")} intro={str(d, "intro")} />
@@ -549,7 +549,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
     case "form": {
       const form = getForm(str(d, "formKey", "contact"));
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container max-w-3xl">
             <Heading text={str(d, "heading")} intro={str(d, "intro")} />
             {form && form.active ? <CmsForm form={form} /> : <p className="rounded-xl bg-surface p-4 text-ink-muted">This form is not available right now.</p>}
@@ -576,7 +576,7 @@ function SectionBody({ section, ctx }: { section: Section; ctx: SectionContext }
           : [];
       const links = kids.length ? kids : arr(d, "links").map((l) => ({ label: str(l, "label"), href: str(l, "href"), text: str(l, "text") }));
       return (
-        <section className="bg-white py-12 lg:py-16">
+        <section className="bg-white py-16 lg:py-20">
           <div className="container">
             <Heading text={str(d, "heading")} />
             <ul className="cms-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3" style={{ ["--cols-default" as string]: 3 }}>

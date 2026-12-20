@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <>
       <PageHero crumbs={[{ name: "Projects", path: "/projects" }, { name: p.title, path: `/projects/${p.slug}` }]} eyebrow="Project" title={p.title} intro={p.scope} image={p.images[0]} />
-      <section className="bg-white py-12 lg:py-16">
+      <section className="bg-white py-16 lg:py-20">
         <div className="container grid gap-10 lg:grid-cols-[1fr_340px]">
           <div className="grid gap-4 sm:grid-cols-2">
             {p.images.map((im, i) => (
@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </div>
           <aside className="h-fit rounded-[20px] border border-line bg-surface p-6">
-            <h2 className="font-heading text-xl font-bold text-royal-ink">Project details</h2>
+            <h2 className="heading-sub text-royal-ink">Project details</h2>
             <dl className="mt-4 space-y-3">
               {facts.map(([k, v]) => (
                 <div key={k}>
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: Params) {
       {others.length ? (
         <section className="bg-surface py-12">
           <div className="container">
-            <h2 className="font-heading text-2xl font-bold text-royal-ink">More projects</h2>
+            <h2 className="heading-sub text-royal-ink">More projects</h2>
             <ul className="mt-6 grid gap-6 sm:grid-cols-3">
               {others.map((o) => (
                 <li key={o.slug}>

@@ -67,7 +67,7 @@ function Body() {
         <GearMark className="absolute -left-6 top-6 -z-10 w-40 text-white/10" />
         <GearMark className="absolute left-24 top-32 -z-10 hidden w-20 text-white/10 sm:block" />
 
-        <div className="container py-10 lg:py-12">
+        <div className="container py-12 lg:py-16">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/70">
             <ol className="flex items-center gap-2">
               <li>
@@ -83,18 +83,8 @@ function Body() {
           </nav>
 
           <div className="max-w-2xl lg:max-w-[52%]">
-            <h1 id="services-h1" className="flex items-start gap-4 font-heading font-bold sm:gap-6">
-              <span aria-hidden="true" className="text-[96px] leading-[0.85] text-royal-sky sm:text-[140px]">
-                {total}
-              </span>
-              <span className="pt-1">
-                <span className="sr-only">{total} </span>
-                <span className="block text-[34px] leading-tight sm:text-[48px]">Key Services</span>
-                <span className="block text-[22px] font-semibold leading-snug sm:text-[30px]">
-                  Offered by <span className="text-royal-sky">Nevada Engineering</span>
-                </span>
-              </span>
-            </h1>
+            <p className="heading-eyebrow heading-on-dark">{total} Key Services</p>
+            <h1 id="services-h1" className="heading-page">Engineering Services Offered by Nevada Engineering</h1>
             <p className="mt-6 max-w-xl text-lg text-white/85">
               From design to installation and maintenance, we deliver reliable engineering solutions and quality supplies to help your business
               move forward across Uganda.
@@ -102,7 +92,7 @@ function Body() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/quote"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-white shadow-[0_10px_24px_rgba(37,99,235,0.45)] hover:bg-accent-hover"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-on-accent shadow-[0_10px_24px_rgb(var(--c-royal-bright)/0.45)] hover:bg-accent-hover"
               >
                 Request a Quote <Icon name="arrowRight" size={18} />
               </Link>
@@ -118,7 +108,7 @@ function Body() {
       </section>
 
       {/* ───────── 2. NUMBERED SERVICE CARDS ───────── */}
-      <section id="service-cards" aria-labelledby="cards-heading" className="scroll-mt-24 bg-surface py-10 lg:py-12">
+      <section id="service-cards" aria-labelledby="cards-heading" className="scroll-mt-24 bg-surface py-16 lg:py-20">
         <div className="container">
           <h2 id="cards-heading" className="sr-only">
             Our services
@@ -139,7 +129,7 @@ function Body() {
                       >
                         {i + 1}
                       </span>
-                      <Icon name={s.icon} size={34} className={t.icon} />
+                      <Icon name={s.icon} size={22} className={t.icon} />
                     </div>
                     <h3 className="mt-5 font-heading text-2xl font-bold leading-tight text-royal-ink">
                       <span className="sr-only">{i + 1}. </span>
@@ -177,7 +167,7 @@ function Body() {
             {site.hero.features.map((f) => (
               <li key={f.label} className="flex items-center gap-4">
                 <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-royal-tint text-royal">
-                  <Icon name={f.icon} size={26} />
+                  <Icon name={f.icon} size={20} />
                 </span>
                 <span>
                   <span className="block font-heading text-lg font-bold leading-tight text-royal-ink">{f.label}</span>
@@ -195,9 +185,9 @@ function Body() {
         <div className="container grid items-center gap-8 py-10 lg:grid-cols-[auto_1fr_auto] lg:py-10">
           <GearMark className="hidden w-24 text-white/80 lg:block" />
           <div className="lg:border-l lg:border-white/25 lg:pl-10">
-            <h2 id="services-cta" className="font-heading text-3xl md:text-4xl font-bold leading-tight">
+            <h2 id="services-cta" className="heading-section">
               Looking for Reliable
-              <span className="block text-royal-sky">Engineering Solutions?</span>
+              <span className="block">Engineering Solutions?</span>
             </h2>
             <p className="mt-3 max-w-2xl text-white/80">
               <strong className="text-white">{site.name}</strong> provides engineering services and industrial supplies for businesses, industries,

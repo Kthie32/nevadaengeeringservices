@@ -84,10 +84,9 @@ export default async function ServicePage({ params }: Params) {
               </li>
             </ol>
           </nav>
-          <h1 id="service-h1" className="max-w-3xl font-heading text-[2.6rem] md:text-6xl xl:text-7xl font-bold uppercase leading-[1.05] tracking-wide">
+          <h1 id="service-h1" className="heading-page max-w-3xl">
             {service.title}
           </h1>
-          <span aria-hidden="true" className="mt-6 block h-1 w-14 bg-royal-bright" />
           <p className="mt-6 max-w-xl text-lg text-white/85">{service.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -118,7 +117,7 @@ export default async function ServicePage({ params }: Params) {
             {steps.map((step, i) => (
               <li key={step.title} className="relative flex flex-col items-center px-6 py-8 text-center lg:py-10">
                 {i > 0 ? <span aria-hidden="true" className="absolute left-0 top-1/2 hidden h-24 w-px -translate-y-1/2 bg-line lg:block" /> : null}
-                <Icon name={step.icon ?? stepIcons[i % stepIcons.length]} size={36} className="text-royal-ink" />
+                <Icon name={step.icon ?? stepIcons[i % stepIcons.length]} size={22} className="text-royal-ink" />
                 <h3 className="mt-4 font-heading text-[15px] font-bold uppercase leading-tight tracking-wide text-royal-ink">
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}
@@ -131,7 +130,7 @@ export default async function ServicePage({ params }: Params) {
                 href={`/quote?service=${service.slug}`}
                 className="group flex h-full flex-col items-center justify-center bg-gradient-to-b from-royal-light to-royal-dark px-6 py-10 text-center text-white shadow-[0_20px_40px_rgba(10,31,107,0.35)] lg:-my-6 lg:rounded-[6px] lg:py-10"
               >
-                <Icon name={service.icon} size={38} />
+                <Icon name={service.icon} size={24} />
                 <span className="mt-4 font-heading text-[15px] font-bold uppercase leading-tight tracking-wide">Get Started</span>
                 <span className="mt-1 text-sm text-white/85">Get a clear quotation</span>
                 <span className="mt-5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-royal-deep transition-transform group-hover:translate-x-1">
@@ -144,9 +143,9 @@ export default async function ServicePage({ params }: Params) {
       </section>
 
       {/* ───────── 3. WHY CHOOSE US ───────── */}
-      <section aria-labelledby="why-heading" className="bg-white py-10 lg:py-14">
+      <section aria-labelledby="why-heading" className="bg-white py-16 lg:py-20">
         <div className="container">
-          <h2 id="why-heading" className="text-center font-heading text-3xl md:text-4xl font-bold uppercase tracking-wide text-royal-ink leading-[1.1]">
+          <h2 id="why-heading" className="heading-section text-center text-royal-ink">
             Why Choose Us?
           </h2>
           <ul className="relative mx-auto mt-8 grid max-w-xl grid-cols-3 text-center">
@@ -169,7 +168,7 @@ export default async function ServicePage({ params }: Params) {
               <span
                 aria-hidden="true"
                 className="absolute -bottom-6 -left-12 hidden h-40 w-24 opacity-70 sm:block"
-                style={{ backgroundImage: "radial-gradient(#1F45C4 1.2px, transparent 1.2px)", backgroundSize: "12px 12px" }}
+                style={{ backgroundImage: "radial-gradient(rgb(var(--c-royal)) 1.2px, transparent 1.2px)", backgroundSize: "12px 12px" }}
               />
               <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] shadow-header">
                 <Image src={whyImage.src} alt={whyImage.alt} fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
@@ -198,14 +197,13 @@ export default async function ServicePage({ params }: Params) {
       </section>
 
       {/* ───────── 4. LIGHT BAND: WHAT WE OFFER (+ this service's own projects) ───────── */}
-      <section aria-labelledby="offer-heading" className="bg-surface py-10 lg:py-12">
+      <section aria-labelledby="offer-heading" className="bg-surface py-16 lg:py-20">
         <div className="container grid gap-8 lg:grid-cols-[300px_1fr] lg:items-center lg:gap-10">
           <div>
-            <p className="font-heading text-eyebrow font-semibold uppercase text-royal-bright">{service.shortTitle}</p>
-            <h2 id="offer-heading" className="mt-2 font-heading text-3xl md:text-4xl font-bold leading-tight text-royal-ink">
+            <p className="heading-eyebrow">{service.shortTitle}</p>
+            <h2 id="offer-heading" className="heading-section mt-2 text-royal-ink">
               What We Offer
             </h2>
-            <span aria-hidden="true" className="mt-5 block h-1 w-12 bg-royal-bright" />
             <p className="mt-5 max-w-sm text-ink-muted">{service.summary}</p>
             {category ? (
               <Link href={`/products?category=${category.slug}`} className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-royal-bright hover:underline">
@@ -229,9 +227,9 @@ export default async function ServicePage({ params }: Params) {
                     <div aria-hidden="true" className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br from-royal-deep via-navy to-royal-light text-white/90">
                       <span
                         className="absolute inset-0 opacity-30"
-                        style={{ backgroundImage: "radial-gradient(#7DB4FF 1.2px, transparent 1.2px)", backgroundSize: "14px 14px" }}
+                        style={{ backgroundImage: "radial-gradient(rgb(var(--c-royal-sky)) 1.2px, transparent 1.2px)", backgroundSize: "14px 14px" }}
                       />
-                      <Icon name={o.icon ?? service.icon} size={56} className="relative" />
+                      <Icon name={o.icon ?? service.icon} size={28} className="relative" />
                     </div>
                   )}
                   <span aria-hidden="true" className="relative z-[1] -mt-6 ml-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-royal-light to-royal-dark text-white shadow-card ring-4 ring-white">
@@ -249,10 +247,10 @@ export default async function ServicePage({ params }: Params) {
       </section>
 
       {related.length > 0 ? (
-        <section aria-labelledby="work-heading" className="bg-white py-10 lg:py-12">
+        <section aria-labelledby="work-heading" className="bg-white py-16 lg:py-20">
           <div className="container">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="work-heading" className="font-heading text-3xl md:text-4xl font-bold leading-tight text-royal-ink">
+              <h2 id="work-heading" className="heading-section text-royal-ink">
                 Recent {service.shortTitle} Projects
               </h2>
               <Link href={`/projects?service=${service.slug}`} className="inline-flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-royal-bright hover:underline">
@@ -287,19 +285,18 @@ export default async function ServicePage({ params }: Params) {
         <span
           aria-hidden="true"
           className="absolute left-0 top-0 -z-10 h-48 w-48 opacity-40"
-          style={{ backgroundImage: "radial-gradient(#7DB4FF 1.2px, transparent 1.2px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(135deg, black, transparent)" }}
+          style={{ backgroundImage: "radial-gradient(rgb(var(--c-royal-sky)) 1.2px, transparent 1.2px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(135deg, black, transparent)" }}
         />
         <div className="container grid gap-8 py-10 lg:grid-cols-[1fr_2fr] lg:gap-10 lg:py-12">
           <div className="flex flex-col">
-            <p className="font-heading text-eyebrow font-semibold uppercase text-royal-sky">What We Do</p>
-            <h2 id="scope-heading" className="mt-3 font-heading text-3xl md:text-4xl font-bold leading-snug">
+            <p className="heading-eyebrow heading-on-dark">What We Do</p>
+            <h2 id="scope-heading" className="heading-section mt-3">
               Clear scope.
               <br />
               Quality work.
               <br />
               Lasting results.
             </h2>
-            <span aria-hidden="true" className="mt-5 block h-1 w-12 bg-royal-bright" />
             <Link
               href={`/quote?service=${service.slug}`}
               aria-label={`Request a quote for ${service.title}`}
@@ -312,7 +309,7 @@ export default async function ServicePage({ params }: Params) {
             {service.scope.map((item) => (
               <li key={item} className="flex items-center gap-4 rounded-[6px] border border-white/25 p-5 transition-colors hover:border-royal-sky/70 hover:bg-white/5">
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light to-royal-bright text-white">
-                  <Icon name={service.icon} size={22} />
+                  <Icon name={service.icon} size={18} />
                 </span>
                 <span className="text-[15px] font-medium leading-snug text-white/90">{item}</span>
               </li>
@@ -322,13 +319,12 @@ export default async function ServicePage({ params }: Params) {
       </section>
 
       {/* ───────── 6. FAQ ───────── */}
-      <section aria-labelledby="faq-heading" className="bg-white py-10 lg:py-12">
+      <section aria-labelledby="faq-heading" className="bg-white py-16 lg:py-20">
         <div className="container grid gap-8 lg:grid-cols-[360px_1fr] lg:gap-10">
           <div>
-            <h2 id="faq-heading" className="font-heading text-3xl md:text-4xl font-bold uppercase leading-tight tracking-wide text-royal-ink">
+            <h2 id="faq-heading" className="heading-section text-royal-ink">
               Frequently Asked Questions
             </h2>
-            <span aria-hidden="true" className="mt-5 block h-1 w-12 bg-royal-bright" />
             <p className="mt-5 text-ink-muted">Can&apos;t find your answer? Call or WhatsApp us during working hours.</p>
           </div>
           <Faq items={service.faqs} />
@@ -338,7 +334,7 @@ export default async function ServicePage({ params }: Params) {
       {/* ───────── 7. OTHER SERVICES ───────── */}
       <section aria-labelledby="other-services-heading" className="bg-surface py-10">
         <div className="container">
-          <h2 id="other-services-heading" className="font-heading text-2xl font-bold uppercase tracking-wide text-royal-ink">
+          <h2 id="other-services-heading" className="heading-sub text-royal-ink">
             Other Services
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -52,11 +52,11 @@ export function TeamCircles({
   return (
     <div>
       <div className="text-center">
-        <H id={headingId} className="font-heading text-4xl font-bold uppercase leading-[1.1] tracking-wide text-royal-ink md:text-5xl xl:text-6xl">
-          {title[0]} <span className="text-royal-bright">{title[1]}</span>
+        <H id={headingId} className="heading-section text-royal-ink">
+          {title[0]} {title[1]}
         </H>
         <Stars />
-        <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-16 rounded-full bg-royal-bright" />
+        <span aria-hidden="true" className="mx-auto mt-4 flex w-24 items-center justify-center"><span className="h-1 w-10 rounded-full bg-royal" /><span className="mx-1 h-1 w-3 rounded-full bg-accent" /><span className="h-1 w-1.5 rounded-full bg-accent/60" /></span>
       </div>
 
       <ul className="mx-auto mt-8 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,8 +83,8 @@ export function TeamCircles({
       {showIntroBox ? (
         <div className="relative mx-auto mt-8 max-w-4xl border border-royal/15 bg-white/70 px-6 py-6 text-center shadow-[0_10px_26px_rgba(10,31,107,0.06)] sm:px-12">
           <p className="text-[17px] leading-relaxed text-ink-muted">{site.teamIntro}</p>
-          <span aria-hidden="true" className="absolute -bottom-5 -right-3 inline-flex h-12 w-12 items-center justify-center rounded-b-full rounded-tl-full bg-gradient-to-br from-royal-light to-royal-bright text-white shadow-[0_8px_18px_rgba(37,99,235,0.4)]">
-            <Icon name="chevronDown" size={22} />
+          <span aria-hidden="true" className="absolute -bottom-5 -right-3 inline-flex h-12 w-12 items-center justify-center rounded-b-full rounded-tl-full bg-gradient-to-br from-royal-light to-royal-bright text-white shadow-[0_8px_18px_rgb(var(--c-royal-bright)/0.4)]">
+            <Icon name="chevronDown" size={18} />
           </span>
         </div>
       ) : null}

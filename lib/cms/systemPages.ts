@@ -17,15 +17,12 @@ export const SYSTEM_PAGES: SystemPageDef[] = [
     title: "Home",
     path: "/",
     blocks: [
-      { key: "hero", label: "Hero slider", ...site("hero") },
-      { key: "features", label: "Feature band" , ...site("features") },
-      { key: "about", label: "About (strategy)", ...site("about") },
-      { key: "servicesOrbit", label: "Services orbit", editHref: "/admin/services", editLabel: "Edit services" },
-      { key: "process", label: "How it works (4 steps)", ...site("process") },
-      { key: "excellence", label: "Engineering excellence cards", ...site("excellence") },
-      { key: "projects", label: "Recent projects", editHref: "/admin/projects", editLabel: "Edit projects" },
-      { key: "whyChoose", label: "Why choose us", ...site("whyChoose") },
-      { key: "products", label: "Products showcase", editHref: "/admin/products", editLabel: "Edit products" },
+      { key: "hero", label: "Hero (photo stage)", ...site("hero") },
+      { key: "features", label: "Practical. Reliable. Safe.", ...site("features") },
+      { key: "about", label: "About + Tailored Solutions", ...site("about") },
+      { key: "process", label: "How it works + Recent projects", ...site("process") },
+      { key: "excellence", label: "Engineering excellence (3 cards)", ...site("excellence") },
+      { key: "products", label: "Quality supplies (category orbit)", editHref: "/admin/products", editLabel: "Edit products" },
       { key: "team", label: "Team", editHref: "/admin/team", editLabel: "Edit team" },
       { key: "testimonials", label: "Testimonials & trust", editHref: "/admin/testimonials", editLabel: "Edit testimonials" },
       { key: "cta", label: "Photo call-to-action", ...site("ctaBand") },
@@ -68,7 +65,18 @@ export function defaultSystemPage(key: string): Page {
 
 /** All system pages: stored records where they exist, defaults otherwise (in SYSTEM_PAGES order). */
 export function withSystemPages(pages: Page[]): Page[] {
-  const sys = SYSTEM_PAGES.map((d) => pages.find((p) => p.kind === "system" && p.systemKey === d.key) ?? defaultSystemPage(d.key));
+  const sys = SYSTEM_PAGES.map((d) => {
+    const stored = pages.find((p) => p.kind === "system" && p.systemKey === d.key);
+    if (!stored) return defaultSystemPage(d.key);
+    // Keep only built-in blocks that exist in the code, and add any that are missing.
+    const known = new Set(d.blocks.map((b) => systemBlockType(b.key)));
+    const fix = (list: Section[]) => {
+      const kept = list.filter((s) => !s.type.startsWith("system:") || known.has(s.type));
+      const have = new Set(kept.map((s) => s.type));
+      return [...kept, ...d.blocks.filter((b) => !have.has(systemBlockType(b.key))).map((b) => ({ id: `sys-${b.key}`, type: systemBlockType(b.key), data: {} }))];
+    };
+    return { ...stored, sections: fix(stored.sections), ...(stored.live ? { live: { ...stored.live, sections: fix(stored.live.sections) } } : {}) };
+  });
   return [...sys, ...pages.filter((p) => p.kind !== "system")];
 }
 

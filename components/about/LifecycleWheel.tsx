@@ -117,7 +117,7 @@ function labelPos(i: number) {
 const hoverCss = stages
   .map(
     (_, i) =>
-      `.lc-wheel:has([data-seg=s${i}]:hover) .lc-seg-${i},.lc-wheel:has([data-seg=s${i}]:focus-visible) .lc-seg-${i}{fill:url(#lc-hover);stroke:#2563EB}`,
+      `.lc-wheel:has([data-seg=s${i}]:hover) .lc-seg-${i},.lc-wheel:has([data-seg=s${i}]:focus-visible) .lc-seg-${i}{fill:url(#lc-hover);stroke:rgb(var(--c-royal-bright))}`,
   )
   .join("");
 
@@ -127,21 +127,20 @@ export function LifecycleWheel() {
       <span
         aria-hidden="true"
         className="absolute left-0 top-10 -z-10 h-56 w-40 opacity-50"
-        style={{ backgroundImage: "radial-gradient(#1F45C4 1.1px, transparent 1.1px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(to right, black, transparent)" }}
+        style={{ backgroundImage: "radial-gradient(rgb(var(--c-royal)) 1.1px, transparent 1.1px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(to right, black, transparent)" }}
       />
       <span
         aria-hidden="true"
         className="absolute bottom-10 right-0 -z-10 h-56 w-40 opacity-50"
-        style={{ backgroundImage: "radial-gradient(#1F45C4 1.1px, transparent 1.1px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(to left, black, transparent)" }}
+        style={{ backgroundImage: "radial-gradient(rgb(var(--c-royal)) 1.1px, transparent 1.1px)", backgroundSize: "14px 14px", maskImage: "linear-gradient(to left, black, transparent)" }}
       />
 
       <div className="container">
         {/* Heading */}
         <div className="mx-auto max-w-4xl text-center">
-          <h2 id="lifecycle-heading" className="font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-tight text-royal-ink">
-            Engineering What <span className="text-royal-bright">Uganda Runs On</span>
+          <h2 id="lifecycle-heading" className="heading-section text-royal-ink">
+            Engineering What Uganda Runs On
           </h2>
-          <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-14 rounded-full bg-royal-bright" />
           <p className="mt-4 text-lg text-ink">From assessment to maintenance — one team handles it all.</p>
         </div>
 
@@ -155,8 +154,8 @@ export function LifecycleWheel() {
                 <feGaussianBlur stdDeviation="14" />
               </filter>
             </defs>
-            <circle cx={C} cy={C + 12} r={R_OUT + 6} fill="none" stroke="#3A6BF0" strokeWidth="18" opacity=".45" filter="url(#lc-glow)" />
-            <circle cx={C} cy={C + 10} r={R_IN - 4} fill="none" stroke="#2563EB" strokeWidth="10" opacity=".55" filter="url(#lc-glow)" />
+            <circle cx={C} cy={C + 12} r={R_OUT + 6} fill="none" style={{ stroke: "rgb(var(--c-royal-light))" }} strokeWidth="18" opacity=".45" filter="url(#lc-glow)" />
+            <circle cx={C} cy={C + 10} r={R_IN - 4} fill="none" style={{ stroke: "rgb(var(--c-royal-bright))" }} strokeWidth="10" opacity=".55" filter="url(#lc-glow)" />
             <circle cx={C} cy={C + 16} r={(R_OUT + R_IN) / 2} fill="none" stroke="#BCD0FB" strokeWidth={R_OUT - R_IN} />
           </svg>
 
@@ -189,8 +188,8 @@ export function LifecycleWheel() {
                 className="group absolute w-[19%] -translate-x-1/2 -translate-y-1/2"
               >
                 <span data-counter className="flex flex-col items-center text-center">
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-royal-light to-royal-dark text-white shadow-[0_8px_18px_rgba(31,69,196,0.35)] transition-transform group-hover:-translate-y-1">
-                    <Icon name={s.icon} size={24} />
+                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-royal-light to-royal-dark text-white shadow-[0_8px_18px_rgb(var(--c-royal)/0.35)] transition-transform group-hover:-translate-y-1">
+                    <Icon name={s.icon} size={18} />
                     <span className="absolute -right-2 -top-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white font-heading text-xs font-bold text-royal-bright shadow">
                       {i + 1}
                     </span>
@@ -249,7 +248,7 @@ export function LifecycleWheel() {
           <div className="flex flex-col items-center justify-between gap-4 rounded-full bg-white px-4 py-3 shadow-card ring-1 ring-royal/10 sm:flex-row sm:pl-3">
             <span className="flex items-center gap-3 text-center sm:text-left">
               <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light to-royal-dark text-white sm:inline-flex">
-                <Icon name="wrench" size={22} />
+                <Icon name="wrench" size={18} />
               </span>
               <span className="text-ink">
                 Start your project at <span className="font-semibold text-royal-bright">any stage</span>
@@ -257,7 +256,7 @@ export function LifecycleWheel() {
             </span>
             <Link
               href="/quote"
-              className="inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-gradient-to-r from-royal-light to-royal-dark pl-6 pr-2 font-heading font-bold uppercase tracking-wide text-white shadow-[0_10px_24px_rgba(37,99,235,0.35)] hover:from-royal hover:to-royal-deep"
+              className="inline-flex h-12 shrink-0 items-center gap-3 rounded-full bg-gradient-to-r from-royal-light to-royal-dark pl-6 pr-2 font-heading font-bold uppercase tracking-wide text-white shadow-[0_10px_24px_rgb(var(--c-royal-bright)/0.35)] hover:from-royal hover:to-royal-deep"
             >
               Request a Quote
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-royal-deep">

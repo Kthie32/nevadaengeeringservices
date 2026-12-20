@@ -131,7 +131,7 @@ export function ContactFloat({ data }: { data: ContactFloatData }) {
       >
         {!open ? <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping rounded-full bg-royal-light/40 [animation-duration:2.4s]" /> : null}
         <span className={`inline-flex transition-transform duration-200 ${open ? "rotate-90" : ""}`}>
-          <Icon name={open ? "close" : "chat"} size={26} />
+          <Icon name={open ? "close" : "chat"} size={20} />
         </span>
         <span className="hidden font-heading text-[15px] font-bold sm:inline">Contact Us</span>
       </button>

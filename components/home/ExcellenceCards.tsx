@@ -1,62 +1,61 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { GlassCard } from "@/components/home/GlassCard";
+import { Reveal } from "@/components/Reveal";
+import { DisplayHeading, EyebrowLine, SECTION_Y } from "@/components/home/HomeParts";
 import { site } from "@/content/site";
 
 /**
- * "ENGINEERING EXCELLENCE IN ACTION" — the six cards from the original home page, styled after the
- * "Protect Your Digital Assets" inspiration: sky-blue canvas with soft clouds, one-line headline with
- * a pill highlight and side rules, frosted-glass cards, and a gradient pill CTA.
+ * "ENGINEERING EXCELLENCE IN ACTION" — three photo cards with an overlapping round icon badge
+ * ("Refined landing" field showcase). Each card opens its service page; the button below opens
+ * the full services list.
  */
-
 export function ExcellenceCards() {
   const { intro, cards } = site.excellence;
 
   return (
-    <section aria-labelledby="excellence-heading" className="relative isolate overflow-hidden bg-gradient-to-b from-[#E9F2FE] via-[#F3F8FF] to-[#E3EEFD] py-10 lg:py-14">
-      {/* soft clouds / glows */}
-      <div aria-hidden="true" className="absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-white blur-3xl" />
-      <div aria-hidden="true" className="absolute -right-24 top-1/3 -z-10 h-80 w-80 rounded-full bg-white blur-3xl" />
-      <div aria-hidden="true" className="absolute -left-10 top-0 -z-10 h-40 w-[45%] -skew-y-6 rounded-br-[120px] bg-gradient-to-r from-royal-bright/20 to-transparent" />
-      <div aria-hidden="true" className="absolute -bottom-10 -right-10 -z-10 h-40 w-[40%] skew-y-6 rounded-tl-[120px] bg-gradient-to-l from-royal-bright/20 to-transparent" />
-
-      <div className="container">
-        {/* Headline — one line: Engineering [Excellence] in Action, with side rules */}
-        <div className="text-center">
-          <h2
-            id="excellence-heading"
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-none tracking-tight"
-          >
-            <span aria-hidden="true" className="hidden h-0.5 w-16 bg-gradient-to-r from-transparent to-royal-bright lg:block xl:w-24" />
-            <span className="text-royal-ink">Engineering</span>
-            <span className="rounded-2xl bg-gradient-to-r from-royal-bright via-royal to-royal-bright px-6 py-2 text-white shadow-[0_14px_32px_rgba(31,69,196,0.35)] sm:px-8 sm:py-3">
-              Excellence
-            </span>
-            <span className="text-royal">in Action</span>
-            <span aria-hidden="true" className="hidden h-0.5 w-16 bg-gradient-to-l from-transparent to-royal-bright lg:block xl:w-24" />
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-lg font-medium text-royal-ink">{intro}</p>
+    <section aria-labelledby="excellence-heading" className={`bg-white ${SECTION_Y}`}>
+      <Reveal className="container flex flex-col gap-10">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <EyebrowLine>Field Showcase</EyebrowLine>
+            <DisplayHeading id="excellence-heading">Engineering Excellence in Action</DisplayHeading>
+          </div>
+          <p className="max-w-md text-body-md text-ink-muted">{intro}</p>
         </div>
 
-        {/* Cards */}
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((c) => (
-            <li key={c.title} className="flex">
-              <GlassCard href={c.href} linkLabel={`${c.title} — view service`} image={c.image} icon={c.icon} title={c.title} text={c.text} />
+        <ul className="grid gap-8 md:grid-cols-3">
+          {cards.slice(0, 3).map((c, i) => (
+            <li key={c.title} data-anim className="animate-fade-up" style={{ animationDelay: `${0.1 + i * 0.15}s` }}>
+              <Link href={c.href} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
+                <span className="relative block">
+                  <span className="relative block h-56 overflow-hidden">
+                    <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -bottom-6 left-6 inline-flex h-12 w-12 items-center justify-center rounded-full border-4 border-surface shadow-sm transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 ${
+                      i % 2 ? "bg-accent text-on-accent" : "bg-royal text-white"
+                    }`}
+                  >
+                    <Icon name={c.icon} size={20} />
+                  </span>
+                </span>
+                <span className="flex flex-1 flex-col gap-2 p-6 pt-9">
+                  <span className="font-heading text-title-lg font-bold text-royal-ink group-hover:underline">{c.title}</span>
+                  <span className="text-body-md text-ink-muted">{c.text}</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
 
-        {/* CTA pill */}
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/projects"
-            className="inline-flex h-14 items-center gap-3 rounded-full bg-gradient-to-r from-royal-dark via-royal-bright to-royal-dark px-10 font-heading text-lg font-bold text-white shadow-[0_14px_30px_rgba(31,69,196,0.4)] hover:brightness-110"
-          >
-            See Our Work in Action <Icon name="arrowRight" size={22} />
+        <div className="flex justify-center">
+          <Link href="/services" className="inline-flex h-12 items-center gap-2 rounded-btn bg-royal px-7 text-label-lg font-semibold text-white transition-colors hover:bg-royal-dark">
+            Read More About Our Services <Icon name="arrowRight" size={18} />
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

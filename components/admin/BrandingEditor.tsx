@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useTransition, type CSSProperties } from 
 import { saveBranding, type BrandingPayload } from "@/app/admin/branding-actions";
 import { ImageField } from "@/components/admin/ContentEditor";
 import { Icon } from "@/components/Icon";
-import { FONTS, HEX_RE, TOKENS, type TokenKey } from "@/lib/theme";
+import { DEFAULT_BODY_FONT, DEFAULT_HEADING_FONT, FONTS, HEX_RE, TOKENS, type TokenKey } from "@/lib/theme";
 
 /**
  * Settings → Branding & identity. Edits the logo/favicon/name (site.json) and the design tokens
@@ -73,7 +73,7 @@ function Preview({ b, device }: { b: BrandingPayload; device: "desktop" | "table
           <img src={b.identity.logo.src} alt="" className="h-7 w-7 shrink-0 rounded bg-white object-contain p-0.5" />
           <span className="truncate text-xs font-bold uppercase text-white" style={h}>{b.identity.shortName || b.identity.name}</span>
         </span>
-        <span className="shrink-0 rounded-full px-3 py-1 text-[10px] font-semibold text-white" style={{ background: t.accent }}>Get a Quote</span>
+        <span className="shrink-0 rounded-full px-3 py-1 text-[10px] font-semibold" style={{ background: t.accent, color: t.onAccent }}>Get a Quote</span>
       </div>
       <div className="px-4 py-6" style={{ background: `linear-gradient(135deg, ${t.royalDeep}, ${t.royal})` }}>
         <p className="text-[9px] font-semibold uppercase tracking-widest" style={{ color: t.royalSky }}>{b.identity.tagline || "Your tagline"}</p>
@@ -81,7 +81,7 @@ function Preview({ b, device }: { b: BrandingPayload; device: "desktop" | "table
           Smart Engineering. <span style={{ color: t.royalSky }}>Reliable Solutions.</span>
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="rounded-full px-3 py-1.5 text-[10px] font-semibold text-white" style={{ background: t.accent }}>Primary button</span>
+          <span className="rounded-full px-3 py-1.5 text-[10px] font-semibold" style={{ background: t.accent, color: t.onAccent }}>Primary button</span>
           <span className="rounded-full border border-white px-3 py-1.5 text-[10px] font-semibold text-white">Secondary</span>
         </div>
       </div>
@@ -145,8 +145,8 @@ export function BrandingEditor({ initial }: { initial: BrandingPayload }) {
     });
 
   const resetColours = () => {
-    if (confirm("Reset all colours and fonts to the original Nevada design? (You can still undo, and nothing is published until you save.)"))
-      setTheme({ tokens: {}, headingFont: "system", bodyFont: "system" });
+    if (confirm("Reset all colours and fonts to the Nevada brand defaults (navy & gold)? (You can still undo, and nothing is published until you save.)"))
+      setTheme({ tokens: {}, headingFont: DEFAULT_HEADING_FONT, bodyFont: DEFAULT_BODY_FONT });
   };
 
   return (

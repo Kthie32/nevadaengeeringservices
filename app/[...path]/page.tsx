@@ -13,7 +13,8 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
  * (e.g. /about/our-history). Only PUBLISHED pages are public; drafts, unpublished and archived pages
  * 404 for visitors. Admins in preview mode see the draft.
  */
-export const dynamicParams = true;
+// Rendered per request: reads preview (draft) mode, and pages published in the admin appear at once.
+export const dynamic = "force-dynamic";
 
 type Params = { params: { path: string[] } };
 
@@ -27,12 +28,6 @@ function find(path: string[]): { page: Page; all: Page[] } | null {
 function view(page: Page) {
   if (draftMode().isEnabled) return { title: page.title, seo: page.seo, featuredImage: page.featuredImage, noindex: page.noindex, sections: page.sections };
   return livePage(page);
-}
-
-export async function generateStaticParams() {
-  await ensureContent();
-  const all = withSystemPages(pages);
-  return all.filter((p) => p.kind !== "system" && livePage(p)).map((p) => ({ path: pagePath(p, all).split("/").filter(Boolean) }));
 }
 
 export async function generateMetadata({ params }: Params) {

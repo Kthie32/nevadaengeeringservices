@@ -16,7 +16,8 @@ const config: Config = {
         // Defaults (lib/theme.ts) = the original Nevada royal-blue palette. Opacity modifiers still work.
         navy: { DEFAULT: tw("royalDark"), dark: tw("royalDeep") },
         // accent = bright royal blue for CTAs/highlights; accent.text = darker blue for small text on white (AA).
-        accent: { DEFAULT: tw("accent"), hover: tw("accentHover"), text: tw("accentHover") },
+        accent: { DEFAULT: tw("accent"), hover: tw("accentHover"), text: tw("royalInk") },
+        "on-accent": tw("onAccent"),
         surface: tw("surface"),
         mist: tw("mist"), // light blue-grey band ("How it works")
         royal: {
@@ -31,6 +32,8 @@ const config: Config = {
         },
         ink: { DEFAULT: tw("ink"), muted: tw("inkMuted") },
         line: tw("line"),
+        // Soft gold highlight chips (brand "gold tint").
+        gold: { tint: "#FFEEDF", ink: "#482A00" },
         whatsapp: { DEFAULT: "#25D366", hover: "#1EBE5A" },
         // Dark admin dashboard theme (royal-blue flavoured). Used only under /admin.
         ad: {
@@ -49,7 +52,9 @@ const config: Config = {
       fontFamily: {
         heading: ["var(--font-heading)", "Arial Narrow", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        // "display" headings use the brand heading font (Red Hat Display).
+        display: ["var(--font-heading)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
         // [size, line-height] — type scale matched to mindcrescentlabs.com
@@ -58,10 +63,22 @@ const config: Config = {
         "h2-mobile": ["2.25rem", { lineHeight: "1.15" }],
         h2: ["3rem", { lineHeight: "1.1" }],
         h3: ["1.5rem", { lineHeight: "2rem" }],
-        eyebrow: ["13px", { lineHeight: "16px", letterSpacing: "0.12em" }],
+        eyebrow: ["12px", { lineHeight: "16px", letterSpacing: "0.12em" }],
+        // Brand type scale (from the "Refined landing" design): Red Hat Display / Radio Canada Big.
+        "display-lg": ["52px", { lineHeight: "58px", letterSpacing: "-1px" }],
+        "display-sm": ["32px", { lineHeight: "38px", letterSpacing: "-0.5px" }],
+        "headline-lg": ["36px", { lineHeight: "42px", letterSpacing: "-0.5px" }],
+        "headline-sm": ["28px", { lineHeight: "34px", letterSpacing: "-0.25px" }],
+        "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "-0.25px" }],
+        "title-lg": ["20px", { lineHeight: "26px" }],
+        "title-md": ["16px", { lineHeight: "24px" }],
+        "body-lg": ["18px", { lineHeight: "28px" }],
+        "body-md": ["15px", { lineHeight: "23px" }],
+        "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.25px" }],
+        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.5px" }],
       },
       borderRadius: {
-        card: "12px",
+        card: "16px",
         btn: "8px",
       },
       boxShadow: {
@@ -82,6 +99,7 @@ const config: Config = {
         "fade-up": { from: { opacity: "0", transform: "translateY(24px)" }, to: { opacity: "1", transform: "translateY(0)" } },
         "pop-in": { from: { opacity: "0", transform: "scale(.6)" }, to: { opacity: "1", transform: "scale(1)" } },
         kenburns: { from: { transform: "scale(1)" }, to: { transform: "scale(1.12)" } },
+        "grow-y": { from: { transform: "scaleY(0)" }, to: { transform: "scaleY(1)" } },
         "slide-in-left": { from: { opacity: "0", transform: "translateX(-32px)" }, to: { opacity: "1", transform: "translateX(0)" } },
         // Headings "splash" in: blurred and spread out, then snap together with a little bounce.
         "splash-text": {

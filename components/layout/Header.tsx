@@ -198,7 +198,7 @@ export function Header({ data }: { data: HeaderData }) {
 
         <div className="flex items-center gap-2">
           {cta.show && cta.label ? (
-            <Link href={cta.href || "/quote"} className="hidden h-11 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-white hover:bg-accent-hover sm:inline-flex">
+            <Link href={cta.href || "/quote"} className="hidden h-11 items-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-on-accent hover:bg-accent-hover sm:inline-flex">
               {cta.label}
               <Icon name="arrowRight" size={16} />
             </Link>
@@ -212,7 +212,7 @@ export function Header({ data }: { data: HeaderData }) {
             aria-label="Open menu"
             onClick={() => setDrawerOpen(true)}
           >
-            <Icon name="menu" size={28} />
+            <Icon name="menu" size={20} />
           </button>
         </div>
       </div>
@@ -230,7 +230,7 @@ export function Header({ data }: { data: HeaderData }) {
               menuButtonRef.current?.focus();
             }}
           >
-            <Icon name="close" size={28} />
+            <Icon name="close" size={20} />
           </button>
         </div>
         <nav aria-label="Mobile" className="container pb-10">
@@ -289,7 +289,7 @@ export function Header({ data }: { data: HeaderData }) {
           </ul>
           <div className="mt-8 grid gap-3">
             {cta.show && cta.label ? (
-              <Link href={cta.href || "/quote"} className="inline-flex h-12 items-center justify-center rounded-full bg-accent font-heading font-semibold text-white">
+              <Link href={cta.href || "/quote"} className="inline-flex h-12 items-center justify-center rounded-full bg-accent font-heading font-semibold text-on-accent">
                 {cta.label}
               </Link>
             ) : null}

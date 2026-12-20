@@ -82,7 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         ) : null}
       </head>
       <body>
-        <a href="#main" className="skip-link rounded-btn bg-accent px-4 py-3 font-semibold text-white">
+        <a href="#main" className="skip-link rounded-btn bg-accent px-4 py-3 font-semibold text-on-accent">
           Skip to main content
         </a>
         {draftMode().isEnabled ? <PreviewBar /> : null}

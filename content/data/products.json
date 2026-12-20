@@ -3,7 +3,7 @@
     {
       "slug": "bearings-spares",
       "tagline": "Bearings. Seals. Couplings.",
-      "icon": "gear",
+      "icon": "bearing",
       "name": "Industrial Bearings & Spares",
       "description": "Bearings, seals, couplings and mechanical spare parts for industrial machinery.",
       "image": {
@@ -14,7 +14,7 @@
     {
       "slug": "belts-filters-fasteners",
       "tagline": "Belts. Filters. Fasteners.",
-      "icon": "wrench",
+      "icon": "nut",
       "name": "Belts, Filters & Fasteners",
       "description": "Drive belts, chains, filters and fasteners to keep equipment running.",
       "image": {
@@ -25,7 +25,7 @@
     {
       "slug": "lubricants-consumables",
       "tagline": "Oils. Greases. Shop supplies.",
-      "icon": "box",
+      "icon": "droplet",
       "name": "Lubricants & Consumables",
       "description": "Industrial oils, greases and everyday maintenance consumables.",
       "image": {
@@ -36,7 +36,7 @@
     {
       "slug": "electrical-components",
       "tagline": "Cables. Switchgear. Motors.",
-      "icon": "machine",
+      "icon": "plug",
       "name": "Electrical Components",
       "description": "Cables, switchgear, motors and electrical materials for installation and repair.",
       "image": {
@@ -58,7 +58,7 @@
     {
       "slug": "welding-materials",
       "tagline": "Electrodes. Discs. Abrasives.",
-      "icon": "weld",
+      "icon": "flame",
       "name": "Welding Materials",
       "description": "Welding consumables, cutting discs and abrasives for fabrication work.",
       "image": {
@@ -69,7 +69,7 @@
     {
       "slug": "construction-materials",
       "tagline": "Supplied and delivered to site.",
-      "icon": "civil",
+      "icon": "bricks",
       "name": "Construction Materials",
       "description": "Building and construction materials supplied and delivered to site.",
       "image": {
@@ -80,7 +80,7 @@
     {
       "slug": "ppe",
       "tagline": "Helmets. Harnesses. Boots.",
-      "icon": "shield",
+      "icon": "hardHat",
       "name": "Personal Protective Equipment",
       "description": "Helmets, harnesses, goggles, gloves, boots and more for safe workplaces.",
       "image": {

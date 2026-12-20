@@ -54,7 +54,7 @@ function Body() {
               <li aria-current="page" className="text-white">Contact</li>
             </ol>
           </nav>
-          <h1 id="contact-h1" className="font-heading text-[2.4rem] md:text-5xl xl:text-6xl font-bold leading-[1.1]">
+          <h1 id="contact-h1" className="heading-page">
             Contact Us
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-lg text-white/90">
@@ -69,7 +69,7 @@ function Body() {
           <div className="grid overflow-hidden rounded-[24px] bg-white shadow-[0_30px_70px_rgba(10,31,107,0.18)] ring-1 ring-royal/10 lg:grid-cols-[0.9fr_1.1fr]">
             {/* Get in touch */}
             <div className="bg-surface p-6 sm:p-8 lg:px-9 lg:py-8">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">Get in touch</h2>
+              <h2 className="heading-section text-royal-ink">Get in touch</h2>
               <p className="mt-2 text-[15px] text-ink-muted">
                 Have a question, need a project quote, or require urgent technical support? Call, WhatsApp or email our team — or visit our Bweyogerere office.
               </p>
@@ -105,7 +105,7 @@ function Body() {
 
             {/* Send us a message */}
             <div className="p-6 sm:p-8 lg:px-9 lg:py-8">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">Send us a message</h2>
+              <h2 className="heading-section text-royal-ink">Send us a message</h2>
               <p className="mb-5 mt-2 text-[15px] text-ink-muted">We reply during working hours. Fields marked * are required — give an email or a phone number.</p>
               <ContactForm />
             </div>

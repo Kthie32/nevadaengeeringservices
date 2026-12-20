@@ -27,7 +27,7 @@ function Body() {
       {albums.map((a) => (
         <section key={a.slug} id={a.slug} aria-labelledby={`album-${a.slug}`} className="bg-white py-12 odd:bg-surface lg:py-16">
           <div className="container">
-            <h2 id={`album-${a.slug}`} className="font-heading text-3xl font-bold text-royal-ink">
+            <h2 id={`album-${a.slug}`} className="heading-section text-royal-ink">
               {a.title}
             </h2>
             {a.description ? <p className="mt-2 max-w-2xl text-ink-muted">{a.description}</p> : null}

@@ -56,11 +56,11 @@ function Body() {
       </section>
 
       {/* ───────── Wider team ───────── */}
-      <section aria-labelledby="crew-heading" className="bg-white py-10 lg:py-12">
+      <section aria-labelledby="crew-heading" className="bg-white py-16 lg:py-20">
         <div className="container">
           <div className="text-center">
-            <h2 id="crew-heading" className="font-heading text-4xl md:text-5xl xl:text-6xl font-bold uppercase tracking-wide text-royal-ink leading-[1.1]">
-              Our <span className="text-royal-bright">Technicians</span>
+            <h2 id="crew-heading" className="heading-section text-royal-ink">
+              Our Technicians
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-ink-muted">Behind every project is a hands-on crew of skilled technicians.</p>
           </div>
@@ -70,7 +70,7 @@ function Body() {
                 <span className="relative mx-auto inline-flex h-20 w-20 items-center justify-center">
                   <span aria-hidden="true" className="absolute inset-0 translate-x-1 translate-y-0.5 rounded-full border-[5px] border-royal-sky" />
                   <span className="relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white">
-                    <Icon name={r.icon} size={28} />
+                    <Icon name={r.icon} size={20} />
                   </span>
                 </span>
                 <h3 className="mt-4 font-heading text-xl font-bold uppercase tracking-wide text-royal-ink">{r.title}</h3>
@@ -82,12 +82,12 @@ function Body() {
       </section>
 
       {/* ───────── Careers ───────── */}
-      <section aria-labelledby="careers-heading" className="bg-surface py-10 lg:py-12">
+      <section aria-labelledby="careers-heading" className="bg-surface py-16 lg:py-20">
         <div className="container">
           <div className="grid items-center gap-8 rounded-[28px] bg-gradient-to-r from-royal-deep via-royal-dark to-royal p-8 text-white shadow-[0_20px_44px_rgba(10,31,107,0.3)] lg:grid-cols-[1fr_auto] lg:p-12">
             <div>
-              <p className="font-heading text-eyebrow font-semibold uppercase text-royal-sky">Careers</p>
-              <h2 id="careers-heading" className="mt-2 font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1]">{site.careers.title}</h2>
+              <p className="heading-eyebrow heading-on-dark">Careers</p>
+              <h2 id="careers-heading" className="heading-section mt-2">{site.careers.title}</h2>
               <p className="mt-3 max-w-2xl text-white/85">{site.careers.text}</p>
               <p className="mt-2 text-sm text-white/70">No vacancies are advertised right now — we keep CVs on file for future openings.</p>
             </div>

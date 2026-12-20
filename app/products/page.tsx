@@ -60,12 +60,12 @@ function Body() {
             <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-royal-ink/70">
               Products &amp; Industrial Supplies <span aria-hidden="true" className="h-px w-16 bg-royal-bright/50" />
             </p>
-            <h1 id="products-h1" className="mt-5 font-body text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight text-royal-ink">
-              Quality supplies <span className="text-royal-bright">for every job.</span>
+            <h1 id="products-h1" className="heading-page mt-5 text-royal-ink">
+              Quality supplies for every job.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink-muted">{site.productsIntro}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href="/quote" className="inline-flex h-12 items-center gap-2 rounded-full bg-royal-bright px-7 font-heading font-semibold text-white shadow-[0_10px_24px_rgba(37,99,235,0.4)] hover:bg-royal">
+              <Link href="/quote" className="inline-flex h-12 items-center gap-2 rounded-full bg-royal-bright px-7 font-heading font-semibold text-white shadow-[0_10px_24px_rgb(var(--c-royal-bright)/0.4)] hover:bg-royal">
                 Request a Quote <Icon name="arrowRight" size={18} />
               </Link>
               {isPlaceholder(site.catalogueUrl) ? (
@@ -109,15 +109,15 @@ function Body() {
       </section>
 
       {/* ───────── CATALOGUE (Axis: "One factory. Complete control.") ───────── */}
-      <section aria-labelledby="catalogue-heading" className="relative bg-white py-10 lg:py-12">
+      <section aria-labelledby="catalogue-heading" className="relative bg-white py-16 lg:py-20">
         <div className="container">
           <div className="mb-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-royal-ink/70">
                 Our Catalogue <span aria-hidden="true" className="h-px w-16 bg-royal-bright/50" />
               </p>
-              <h2 id="catalogue-heading" className="mt-4 font-body text-4xl md:text-5xl xl:text-6xl font-bold leading-tight tracking-tight text-royal-ink">
-                One supplier. <span className="text-royal-bright">Every part you need.</span>
+              <h2 id="catalogue-heading" className="heading-section mt-4 text-royal-ink">
+                One supplier. Every part you need.
               </h2>
               <p className="mt-3 max-w-2xl text-ink-muted">Choose a category or browse everything. Every item can be quoted in single or bulk quantities.</p>
             </div>
@@ -139,11 +139,11 @@ function Body() {
       {/* ───────── CTA BAND (Axis: "Build the part others cannot.") ───────── */}
       <section aria-labelledby="products-cta" className="relative isolate overflow-hidden bg-gradient-to-r from-royal-deep via-royal to-royal-bright text-white">
         <Icon name="gear" size={420} aria-hidden="true" className="motion-safe-loop absolute -right-16 top-1/2 -z-10 hidden -translate-y-1/2 animate-spin-slow text-white/10 md:block" />
-        <div className="container py-10 lg:py-12">
+        <div className="container py-12 lg:py-16">
           <p className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-white/80">
             Can&apos;t find it? <span aria-hidden="true" className="h-px w-16 bg-white/50" />
           </p>
-          <h2 id="products-cta" className="mt-4 max-w-2xl font-body text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight">
+          <h2 id="products-cta" className="heading-section mt-4 max-w-2xl">
             We&apos;ll source the part you need.
           </h2>
           <p className="mt-4 max-w-xl text-lg text-white/85">Send us the part number, a photo or a drawing and we&apos;ll come back with a quotation.</p>

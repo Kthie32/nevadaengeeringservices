@@ -66,7 +66,7 @@ export function SubmitButton({ children }: { children: ReactNode }) {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-white shadow-[0_10px_22px_rgba(37,99,235,0.35)] transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
+      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 font-heading font-semibold text-on-accent shadow-[0_10px_22px_rgb(var(--c-royal-bright)/0.35)] transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70"
     >
       {pending ? "Sending…" : children}
     </button>
@@ -77,9 +77,9 @@ export function SuccessPanel({ title, message, children }: { title: string; mess
   return (
     <div role="status" className="rounded-card border border-green-700/30 bg-green-50 p-6 lg:p-10" tabIndex={-1}>
       <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-700 text-white">
-        <Icon name="check" size={24} />
+        <Icon name="check" size={18} />
       </span>
-      <h2 className="mt-4 font-heading text-2xl font-bold text-navy">{title}</h2>
+      <h2 className="heading-sub mt-4 text-royal-ink">{title}</h2>
       {message ? <p className="mt-2 text-ink">{message}</p> : null}
       {children}
     </div>

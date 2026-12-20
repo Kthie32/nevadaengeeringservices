@@ -31,11 +31,11 @@ function Body() {
     <>
       <JsonLd data={ld} />
       <PageHero crumbs={[{ name: "FAQs", path: "/faq" }]} eyebrow="Help centre" title="Frequently asked questions" intro={faqIntro} />
-      <section className="bg-surface py-12 lg:py-16">
+      <section className="bg-surface py-16 lg:py-20">
         <div className="container max-w-4xl space-y-10">
           {cats.map((c) => (
             <div key={c}>
-              {cats.length > 1 ? <h2 className="mb-4 font-heading text-2xl font-bold text-royal-ink">{c}</h2> : null}
+              {cats.length > 1 ? <h2 className="heading-sub mb-4 text-royal-ink">{c}</h2> : null}
               <Faq items={faqs.filter((f) => (f.category || "General") === c)} />
             </div>
           ))}

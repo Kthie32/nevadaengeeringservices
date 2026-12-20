@@ -1,19 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
 import { Icon } from "@/components/Icon";
+import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { TestimonialsShowcase } from "@/components/home/TestimonialsShowcase";
 import { TeamCircles } from "@/components/TeamCircles";
-import { HeroSlider } from "@/components/home/HeroSlider";
-import { AboutStrategy } from "@/components/home/AboutStrategy";
+import { HeroBlueprint } from "@/components/home/HeroBlueprint";
+import { AboutSolutions } from "@/components/home/AboutSolutions";
 import { ProductsShowcase } from "@/components/home/ProductsShowcase";
 import { ExcellenceCards } from "@/components/home/ExcellenceCards";
 import { GlassCard } from "@/components/home/GlassCard";
-import { getService } from "@/content/services";
-import { ServicesOrbit } from "@/components/home/ServicesOrbit";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
-import { DisplayHeading, EyebrowLine, PillOutline, PillPrimary, PillWhatsApp } from "@/components/home/HomeParts";
+import { getService, services } from "@/content/services";
+import { DisplayHeading, EyebrowLine, PillOutline, PillPrimary, PillWhatsApp, SECTION_Y } from "@/components/home/HomeParts";
+import { productCategories, products } from "@/content/products";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { localBusinessJsonLd, pageMetadata } from "@/lib/seo";
@@ -21,9 +20,9 @@ import { SystemPage } from "@/components/cms/SystemPage";
 import { ensureContent } from "@/lib/liveContent";
 
 /**
- * HOME PAGE — layout modelled on the "NovaMotion Smart Automation" inspiration template:
- * dark diagonal hero → feature band → photo/dark split → image-card grid → 4-step process band →
- * split "resources" band → image CTA banner. Brand orange replaces the template's sky blue.
+ * HOME PAGE — colours, type and spacing follow the "Refined landing" design (shield navy + industrial
+ * gold, Red Hat Display / Radio Canada Big, 64–80px section rhythm). Each block below is a
+ * reorderable/hideable section in Admin → Pages → Home.
  */
 
 export const metadata = pageMetadata({
@@ -34,12 +33,12 @@ export const metadata = pageMetadata({
   imageAlt: site.hero.image.alt,
 });
 
-
-const processIcons = ["consult", "design", "wrench", "headset"];
+const ICON_TINTS = ["bg-royal-tint text-royal", "bg-gold-tint text-gold-ink"];
 
 export default async function HomePage() {
   await ensureContent();
   const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const svc = (slug: string, label: string, icon: string) => ({ href: getService(slug) ? `/services/${slug}` : "/services", label, icon });
 
   return (
     <>
@@ -48,204 +47,169 @@ export default async function HomePage() {
       <SystemPage
         pageKey="home"
         blocks={{
-          /* 1. HERO — Tool-showroom style: accent bar + 3-line headline, animated photo slider in a curved panel ───────────── */
+          /* 1. HERO — navy blueprint, gold rule, proof strip, photo stage + discipline switch */
           hero: (
-            <>
-          <section aria-labelledby="hero-heading" className="relative isolate overflow-hidden bg-gradient-to-br from-royal-deep via-royal-deep to-royal-dark text-white">
-            {/* subtle grid + glow */}
-            <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:56px_56px]" />
-            <div aria-hidden="true" className="absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-royal-bright/30 blur-3xl" />
-
-            <div className="grid lg:min-h-[620px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-              {/* Text column (aligned to the container on the left) */}
-              <div className="flex items-center px-4 py-10 sm:px-6 lg:py-12 lg:pl-[max(24px,calc((100vw-1200px)/2))] lg:pr-10">
-                <div className="max-w-xl">
-                  <p data-anim className="mb-5 animate-fade-up font-heading text-eyebrow font-semibold uppercase text-royal-sky">{site.hero.eyebrow}</p>
-                  <h1 id="hero-heading" className="border-l-[6px] border-royal-bright pl-5 font-heading text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.05]">
-                    <span data-anim className="block animate-slide-in-left" style={{ animationDelay: "0.05s" }}>Smart Engineering.</span>
-                    <span data-anim className="block animate-slide-in-left" style={{ animationDelay: "0.2s" }}>Reliable Solutions.</span>
-                    <span data-anim className="block animate-slide-in-left text-royal-sky" style={{ animationDelay: "0.35s" }}>Across Uganda.</span>
-                  </h1>
-                  <p data-anim className="mt-6 animate-fade-up text-lg text-white/85" style={{ animationDelay: "0.45s" }}>{site.hero.copy}</p>
-                  <div data-anim className="mt-8 flex animate-fade-up flex-wrap gap-4" style={{ animationDelay: "0.6s" }}>
-                    <Link href="/quote" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-heading font-semibold uppercase tracking-wide text-white shadow-[0_10px_24px_rgba(37,99,235,0.45)] hover:bg-accent-hover">
-                      Get Free Quote <Icon name="arrowRight" size={18} />
-                    </Link>
-                    <Link href="/services" className="inline-flex h-12 items-center rounded-full border-[1.5px] border-white/80 px-7 font-heading font-semibold uppercase tracking-wide text-white hover:bg-white hover:text-royal-deep">
-                      Our Services
-                    </Link>
-                  </div>
-                </div>
-              </div>
-
-              {/* Image column: curved mask + animated slider */}
-              <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-0">
-                <div aria-hidden="true" className="absolute inset-0 hidden bg-royal/40 lg:block lg:[clip-path:ellipse(100%_125%_at_100%_50%)]" />
-                <div className="absolute inset-0 lg:left-[5%] lg:[clip-path:ellipse(100%_125%_at_100%_50%)]">
-                  <HeroSlider slides={site.hero.slides} />
-                </div>
-              </div>
-            </div>
-          </section>
-            </>
+            <HeroBlueprint
+              eyebrow={site.hero.eyebrow}
+              copy={site.hero.copy}
+              slides={site.hero.slides}
+              stats={[
+                { value: services.length, label: "Specialist Services" },
+                { value: productCategories.length, label: "Supply Categories" },
+                { value: "One", label: "Team, Visit to Handover" },
+              ]}
+              anchors={[
+                svc("electrical-and-solar-supplies-and-installations", "Electrical & Solar PV", "solar"),
+                svc("machine-installations-and-commissioning", "Plant & Machine Install", "cog"),
+                svc("welding-and-fabrication-works", "Steel & Fabrication", "flame"),
+                { href: "/products", label: "PPE & Genuine Spares", icon: "hardHat" },
+              ]}
+            />
           ),
-          /* 2. FEATURE BAND — "Built for performance" ───────────── */
+          /* 2. PRACTICAL. RELIABLE. SAFE. — four reliability cards */
           features: (
-            <>
-          <section aria-labelledby="features-heading" className="border-b border-line bg-surface">
-            <div className="container grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.9fr] lg:py-10">
-              <div>
-                <EyebrowLine>Built for Reliability</EyebrowLine>
-                <DisplayHeading id="features-heading">Practical. Reliable. Safe.</DisplayHeading>
-                <p className="mt-4 text-ink-muted">Engineering services, industrial maintenance, technical consultancy and quality supplies — from one team, across Uganda.</p>
-              </div>
-              <ul className="grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-line">
-                {site.hero.features.map((f) => (
-                  <li key={f.label} className="px-4 text-center">
-                    <Link href={f.href} className="group block">
-                      <Icon name={f.icon} size={32} className="mx-auto text-accent" />
-                      <h3 className="mt-3 font-heading text-xl font-bold leading-tight text-navy group-hover:underline">{f.label}</h3>
-                      <p className="mt-1 text-sm text-ink-muted">{f.line}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-            </>
-          ),
-          /* 3. ABOUT — "Engineering Solutions That Keep Your Business Moving" (Sysinn-style) ───────────── */
-          about: (
-            <>
-          <AboutStrategy />
-            </>
-          ),
-          /* 4. SERVICES — "Tailored Solutions" orbit infographic (royal blue) ───────────── */
-          servicesOrbit: (
-            <>
-          <ServicesOrbit />
-            </>
-          ),
-          /* 5. HOW IT WORKS — 4 steps with arrows (restored design) ───────────── */
-          process: (
-            <>
-          <section aria-labelledby="process-heading" className="bg-mist py-10 lg:py-10">
-            <div className="container grid items-center gap-8 lg:grid-cols-[1fr_2.6fr]">
-              <div>
-                <EyebrowLine>How It Works</EyebrowLine>
-                <DisplayHeading id="process-heading">A Simple Path to a Job Well Done</DisplayHeading>
-              </div>
-              <ol className="grid grid-cols-2 gap-8 lg:flex lg:items-start lg:justify-between lg:gap-2">
-                {site.process.map((step, i) => (
-                  <Fragment key={step.title}>
-                    <li className="text-center lg:w-40">
-                      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-navy shadow-card ring-1 ring-navy/10">
-                        <Icon name={processIcons[i]} size={28} />
-                      </span>
-                      <h3 className="mt-4 font-heading text-xl font-bold text-navy">
-                        {i + 1}. {step.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-ink-muted">{step.text}</p>
-                    </li>
-                    {i < site.process.length - 1 ? (
-                      <li aria-hidden="true" className="hidden pt-5 text-navy/40 lg:block">
-                        <Icon name="arrowRight" size={28} />
-                      </li>
-                    ) : null}
-                  </Fragment>
-                ))}
-              </ol>
-            </div>
-          </section>
-            </>
-          ),
-          /* 5b. ENGINEERING EXCELLENCE IN ACTION — original site's six cards (glass-card design) ───────────── */
-          excellence: (
-            <>
-          <ExcellenceCards />
-            </>
-          ),
-          /* 6. RECENT PROJECTS — same frosted-glass cards as "Engineering Excellence in Action" ───────────── */
-          projects: (
-            <>
-          <section aria-labelledby="projects-heading" className="bg-gradient-to-b from-white to-[#F1F6FE] py-10 lg:py-14">
-            <div className="container">
-              <div className="mb-7 flex flex-col justify-between gap-6 lg:mb-8 lg:flex-row lg:items-end">
-                <div className="max-w-xl">
-                  <EyebrowLine>Our Work</EyebrowLine>
-                  <DisplayHeading id="projects-heading">Recent Projects</DisplayHeading>
-                  <p className="mt-4 text-ink-muted">A selection of fabrication, construction and design work completed by our team.</p>
+            <section aria-labelledby="features-heading" className={`relative isolate overflow-hidden border-b border-line bg-white ${SECTION_Y}`}>
+              <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full border-[36px] border-royal-tint" />
+              <Reveal className="container flex flex-col gap-10">
+                <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                  <div>
+                    <EyebrowLine>Built for Reliability</EyebrowLine>
+                    <DisplayHeading id="features-heading">Practical. Reliable. Safe.</DisplayHeading>
+                  </div>
+                  <p className="max-w-md text-body-md text-ink-muted">
+                    Engineering services, industrial maintenance, technical consultancy and quality supplies — from one accountable team across Uganda.
+                  </p>
                 </div>
-                <PillOutline href="/projects" className="self-start lg:self-auto">
-                  View All Projects
-                </PillOutline>
-              </div>
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featured.map((p) => (
-                  <li key={p.slug} className="flex">
-                    <GlassCard
-                      href={`/projects?service=${p.service}`}
-                      linkLabel={`${p.title} — view related projects`}
-                      image={p.images[0]}
-                      icon={getService(p.service)?.icon ?? "gear"}
-                      title={p.title}
-                      text={p.scope}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-            </>
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {site.hero.features.map((f, i) => (
+                    <li key={f.label} data-anim className="animate-fade-up" style={{ animationDelay: `${0.1 + i * 0.1}s` }}>
+                      <Link
+                        href={f.href}
+                        className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-lg border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-royal/30 hover:bg-white hover:shadow-card"
+                      >
+                        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
+                        <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${ICON_TINTS[i % 2]}`}>
+                          <Icon name={f.icon} size={18} />
+                        </span>
+                        <h3 className="font-heading text-title-md font-bold text-royal-ink group-hover:underline">{f.label}</h3>
+                        <p className="text-body-md text-ink-muted">{f.line}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </section>
           ),
-          /* 7. WHY CHOOSE US? — infographic (from the original site's "Why Choose Nevada?") ───────────── */
-          whyChoose: (
-            <>
-          <WhyChooseUs />
-            </>
+          /* 3. ABOUT + TAILORED SOLUTIONS — one section */
+          about: (
+            <AboutSolutions
+              eyebrow={site.aboutIntro.eyebrow}
+              copy={site.aboutIntro.copy}
+              points={site.aboutIntro.points.map((p) => ({ title: p.title, short: p.short, icon: p.icon }))}
+            />
           ),
-          /* 8. PRODUCTS — "Quality Supplies for Every Job" showcase (Leontra-style) ───────────── */
+          /* 4. HOW IT WORKS + RECENT PROJECTS — one section */
+          process: (
+            <section aria-labelledby="process-heading" className={`relative isolate overflow-hidden border-b border-line bg-surface ${SECTION_Y}`}>
+              <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(to_right,rgb(var(--c-line))_1px,transparent_1px),linear-gradient(to_bottom,rgb(var(--c-line))_1px,transparent_1px)] [background-size:36px_36px] [mask-image:linear-gradient(to_bottom,black,transparent_55%)]" />
+              <Reveal className="container flex flex-col gap-10">
+                <div>
+                  <EyebrowLine>How It Works</EyebrowLine>
+                  <DisplayHeading id="process-heading">A Simple Path to a Job Well Done</DisplayHeading>
+                </div>
+                <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {/* animated connector behind the step numbers (desktop) */}
+                  <svg aria-hidden="true" className="pointer-events-none absolute left-[12%] right-[12%] top-[42px] hidden h-1 lg:block" preserveAspectRatio="none" viewBox="0 0 100 2">
+                    <line x1="0" y1="1" x2="100" y2="1" style={{ stroke: "rgb(var(--c-accent))" }} strokeWidth="2" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" className="motion-safe-loop animate-dash" />
+                  </svg>
+                  {site.process.map((step, i) => (
+                    <li
+                      key={step.title}
+                      data-anim
+                      className="group relative flex animate-fade-up flex-col gap-3 rounded-lg border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+                      style={{ animationDelay: `${0.1 + i * 0.15}s` }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-label-sm ring-4 ring-white transition-transform duration-300 group-hover:scale-110 ${
+                          i === site.process.length - 1 ? "bg-accent text-on-accent" : "bg-royal text-white"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-heading text-title-md font-bold text-royal-ink">{step.title}</h3>
+                      <p className="text-body-md text-ink-muted">{step.text}</p>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="flex flex-col gap-8 border-t border-line pt-10">
+                  <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                    <div>
+                      <EyebrowLine>Our Work</EyebrowLine>
+                      <h3 className="heading-section text-royal-ink">Recent Projects</h3>
+                      <p className="mt-2 max-w-xl text-body-md text-ink-muted">A selection of fabrication, construction and design work completed by our team.</p>
+                    </div>
+                    <PillOutline href="/projects" className="self-start md:self-auto">
+                      View All Projects
+                    </PillOutline>
+                  </div>
+                  <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {featured.map((p) => (
+                      <li key={p.slug} className="flex">
+                        <GlassCard
+                          href={`/projects/${p.slug}`}
+                          linkLabel={`${p.title} — view project`}
+                          image={p.images[0]}
+                          icon={getService(p.service)?.icon ?? "gear"}
+                          title={p.title}
+                          text={p.scope}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </section>
+          ),
+          /* 5. ENGINEERING EXCELLENCE IN ACTION — three cards + "read more" */
+          excellence: <ExcellenceCards />,
+          /* 6. QUALITY SUPPLIES — linked category list + item orbit */
           products: (
-            <>
-          <ProductsShowcase />
-            </>
+            <ProductsShowcase
+              categories={productCategories.map((c) => ({ slug: c.slug, name: c.name, tagline: c.tagline, icon: c.icon, image: c.image }))}
+              products={products.map((p) => ({ slug: p.slug, name: p.name, category: p.category, image: p.image }))}
+            />
           ),
-          /* 9. TEAM — circle portraits (same design as /team) ───────────── */
+          /* 7. TEAM */
           team: (
-            <>
-          <section aria-labelledby="team-heading" className="bg-[#F7F9FD] py-10 lg:py-14">
-            <div className="container">
-              <TeamCircles showBio={false} showIntroBox={false} cta />
-            </div>
-          </section>
-            </>
+            <section aria-labelledby="team-heading" className={`bg-surface ${SECTION_Y}`}>
+              <div className="container">
+                <TeamCircles showBio={false} showIntroBox={false} cta />
+              </div>
+            </section>
           ),
-          /* 10. TESTIMONIALS + TRUST (sample testimonials — replace before launch) ───────────── */
-          testimonials: (
-            <>
-          <TestimonialsShowcase />
-            </>
-          ),
-          /* 11. CTA BANNER — photo background ───────────── */
+          /* 8. TESTIMONIALS + TRUST */
+          testimonials: <TestimonialsShowcase />,
+          /* 9. CTA BANNER */
           cta: (
-            <>
-          <section aria-labelledby="cta-heading" className="relative isolate overflow-hidden bg-navy-dark text-white">
-            <Image src="/images/services/industrial-spares-consumables.webp" alt="" aria-hidden="true" fill sizes="100vw" className="-z-20 object-cover object-right" />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark via-navy-dark/90 to-navy-dark/40" />
-            <div className="container flex flex-col items-start justify-between gap-8 py-10 lg:flex-row lg:items-center lg:py-12">
-              <div className="max-w-2xl">
-                <h2 id="cta-heading" className="font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1]">
-                  Need Reliable Engineering Solutions?
-                </h2>
-                <p className="mt-4 text-lg text-white/85">{site.ctaBand.text}</p>
+            <section aria-labelledby="cta-heading" className="relative isolate overflow-hidden bg-royal-deep text-white">
+              <Image src="/images/services/industrial-spares-consumables.webp" alt="" aria-hidden="true" fill sizes="100vw" className="-z-20 object-cover object-right" />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-royal-deep via-royal-deep/90 to-royal-deep/40" />
+              <div className={`container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center ${SECTION_Y}`}>
+                <div className="max-w-2xl">
+                  <EyebrowLine onDark>Start Your Project</EyebrowLine>
+                  <h2 id="cta-heading" className="heading-section">
+                    Need Reliable Engineering Solutions?
+                  </h2>
+                  <p className="mt-3 text-body-lg text-white/80">{site.ctaBand.text}</p>
+                </div>
+                <div className="flex flex-wrap gap-4">
+                  <PillPrimary href="/quote">Request a Quote</PillPrimary>
+                  <PillWhatsApp label="Talk to Our Team" />
+                </div>
               </div>
-              <div className="flex flex-wrap gap-4">
-                <PillPrimary href="/quote">Request a Quote</PillPrimary>
-                <PillWhatsApp label="Talk to Our Team" />
-              </div>
-            </div>
-          </section>
-            </>
+            </section>
           ),
         }}
       />

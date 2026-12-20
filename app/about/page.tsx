@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LifecycleWheel } from "@/components/about/LifecycleWheel";
 import { CtaBand } from "@/components/sections";
 import { TeamCircles } from "@/components/TeamCircles";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { products } from "@/content/products";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
@@ -71,13 +72,13 @@ function Body() {
               <li aria-current="page" className="text-white">About</li>
             </ol>
           </nav>
-          <p className="font-heading text-eyebrow font-semibold uppercase text-royal-sky">About Us</p>
-          <h1 id="about-h1" className="mt-3 max-w-3xl font-display text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-[1.08]">
+          <p className="heading-eyebrow heading-on-dark">About Us</p>
+          <h1 id="about-h1" className="heading-page mt-3 max-w-3xl">
             Building a Stronger, Smarter Uganda
           </h1>
           <p className="mt-5 text-xl text-white/85">{site.taglineSentence}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="#overview" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-heading font-semibold text-white shadow-[0_10px_24px_rgba(37,99,235,0.45)] hover:bg-accent-hover">
+            <Link href="#overview" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-heading font-semibold text-on-accent shadow-[0_10px_24px_rgb(var(--c-royal-bright)/0.45)] hover:bg-accent-hover">
               Learn More <Icon name="arrowRight" size={18} />
             </Link>
             <Link href="#team" className="inline-flex h-12 items-center rounded-full border-[1.5px] border-white/70 px-7 font-heading font-semibold text-white hover:bg-white hover:text-royal-deep">
@@ -95,7 +96,7 @@ function Body() {
             <Image src="/images/about/engineers-reviewing-technical-drawings.webp" alt="" aria-hidden="true" fill sizes="(min-width: 1024px) 380px, 100vw" className="-z-20 object-cover" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-royal-deep/95 via-royal-deep/80 to-royal-dark/60" />
             <div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold leading-[1.1]">About Us</h2>
+              <h2 className="heading-section">About Us</h2>
               <p className="mt-4 text-white/85">{site.about.whoWeAre[0]}</p>
             </div>
             <ul className="mt-6 space-y-2 text-sm">
@@ -108,12 +109,12 @@ function Body() {
           </article>
 
           {/* Our Expertise */}
-          <article className="rounded-[22px] bg-gradient-to-br from-royal-dark via-royal to-royal-bright p-7 text-white shadow-[0_24px_50px_rgba(31,69,196,0.4)]">
-            <h2 className="font-display text-3xl md:text-4xl font-bold leading-[1.1]">Our Expertise</h2>
+          <article className="rounded-[22px] bg-gradient-to-br from-royal-dark via-royal to-royal-bright p-7 text-white shadow-[0_24px_50px_rgb(var(--c-royal)/0.4)]">
+            <h2 className="heading-section">Our Expertise</h2>
             <ul className="mt-6 grid grid-cols-2 divide-white/15 overflow-hidden rounded-2xl border border-white/15">
               {expertise.map((e, i) => (
                 <li key={e.title} className={`p-5 ${i % 2 === 0 ? "border-r border-white/15" : ""} ${i < 2 ? "border-b border-white/15" : ""}`}>
-                  <Icon name={e.icon} size={30} className="text-royal-sky" />
+                  <Icon name={e.icon} size={20} className="text-royal-sky" />
                   <h3 className="mt-3 font-heading text-xl font-bold leading-tight">{e.title}</h3>
                   <p className="mt-1 text-sm text-white/80">{e.text}</p>
                 </li>
@@ -124,7 +125,7 @@ function Body() {
           {/* Recent Projects */}
           <article className="rounded-[22px] bg-royal-deep p-7 text-white shadow-[0_24px_50px_rgba(10,31,107,0.35)]">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-3xl md:text-4xl font-bold leading-[1.1]">Recent Projects</h2>
+              <h2 className="heading-section">Recent Projects</h2>
               <Link href="/projects" className="text-sm font-semibold text-royal-sky hover:underline">
                 View all
               </Link>
@@ -149,8 +150,8 @@ function Body() {
       <section id="overview" aria-labelledby="overview-heading" className="scroll-mt-24 bg-white pb-4 pt-10 lg:pb-6 lg:pt-10">
         <div className="container grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <h2 id="overview-heading" className="font-display text-4xl md:text-5xl xl:text-6xl font-bold text-royal-ink leading-[1.1]">
-              Company <span className="text-royal-bright">Overview</span>
+            <h2 id="overview-heading" className="heading-section text-royal-ink">
+              Company Overview
             </h2>
             <div className="mt-5 space-y-4 text-lg text-ink-muted">
               {site.about.whoWeAre.slice(1).map((p) => (
@@ -182,15 +183,22 @@ function Body() {
       <LifecycleWheel />
 
       {/* ───────── MISSION + VALUES ───────── */}
-      <section aria-labelledby="mission-heading" className="bg-surface py-10 lg:py-10">
-        <div className="container grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-[24px] bg-gradient-to-br from-royal-deep via-royal-dark to-royal p-8 text-white shadow-[0_20px_44px_rgba(10,31,107,0.3)] lg:p-10">
-            <Icon name="award" size={40} className="text-royal-sky" />
-            <h2 id="mission-heading" className="mt-4 font-display text-3xl md:text-4xl font-bold leading-[1.1]">Our Mission</h2>
-            <p className="mt-4 text-lg text-white/90">{site.about.mission}</p>
-            <h3 className="mt-8 font-display text-2xl font-bold">Our Vision</h3>
-            <p className="mt-2 text-white/90">{site.about.vision}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
+      <section aria-labelledby="mission-heading" className="bg-surface py-16 lg:py-20">
+        <div className="container">
+          <div className="rounded-xl bg-royal-deep p-8 text-white shadow-[0_20px_44px_rgba(10,31,107,0.3)] lg:p-10">
+            <div className="grid gap-8 lg:grid-cols-2">
+              <div>
+                <Icon name="award" size={22} className="text-royal-sky" />
+                <h2 id="mission-heading" className="heading-sub mt-4">Our Mission</h2>
+                <p className="mt-3 text-body-lg text-white/90">{site.about.mission}</p>
+              </div>
+              <div className="lg:border-l lg:border-white/15 lg:pl-8">
+                <Icon name="eye" size={22} className="text-royal-sky" />
+                <h3 className="heading-sub mt-4">Our Vision</h3>
+                <p className="mt-3 text-body-lg text-white/90">{site.about.vision}</p>
+              </div>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-2 border-t border-white/15 pt-6">
               {site.about.values.map((v) => (
                 <li key={v} className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20">
                   {v}
@@ -198,33 +206,23 @@ function Body() {
               ))}
             </ul>
           </div>
-          <div className="rounded-[24px] border border-royal/10 bg-white p-8 shadow-[0_14px_34px_rgba(10,31,107,0.08)] lg:p-10">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">Why Clients Work With Us</h2>
-            <ul className="mt-6 space-y-4">
-              {site.about.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-royal-bright text-white">
-                    <Icon name="check" size={14} />
-                  </span>
-                  <span className="font-medium text-royal-ink">{h}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 
+      {/* ───────── WHY CHOOSE US? (moved here from the home page) ───────── */}
+      <WhyChooseUs />
+
       {/* ───────── CREDENTIALS (⚠ SAMPLE data in content/site.ts → about.credentials) ───────── */}
-      <section aria-labelledby="credentials-heading" className="bg-white py-10 lg:py-10">
+      <section aria-labelledby="credentials-heading" className="bg-white py-16 lg:py-20">
         <div className="container">
-          <h2 id="credentials-heading" className="font-display text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">
-            Registration, Certifications <span className="text-royal-bright">& Memberships</span>
+          <h2 id="credentials-heading" className="heading-section text-royal-ink">
+            Registration, Certifications & Memberships
           </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {site.about.credentials.map((c) => (
               <li key={c.title} className="rounded-[22px] border border-royal/10 bg-gradient-to-b from-white to-royal-tint p-6 shadow-[0_12px_30px_rgba(10,31,107,0.08)]">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white">
-                  <Icon name={c.icon} size={22} />
+                  <Icon name={c.icon} size={18} />
                 </span>
                 <h3 className="mt-4 font-heading text-xl font-bold text-royal-ink">{c.title}</h3>
                 <p className="mt-1 text-sm text-ink-muted">{c.text}</p>
@@ -235,7 +233,7 @@ function Body() {
       </section>
 
       {/* ───────── TEAM — circle portraits (same design as /team) ───────── */}
-      <section id="team" aria-labelledby="team-heading" className="scroll-mt-24 bg-[#F7F9FD] py-10 lg:py-10">
+      <section id="team" aria-labelledby="team-heading" className="scroll-mt-24 bg-[#F7F9FD] py-16 lg:py-20">
         <div className="container">
           <TeamCircles cta />
         </div>

@@ -115,7 +115,7 @@ function Body() {
                   </li>
                 </ol>
               </nav>
-              <h1 id="news-h1" className="font-heading text-[2.6rem] md:text-6xl xl:text-7xl font-bold leading-tight text-royal-ink">
+              <h1 id="news-h1" className="heading-page text-royal-ink">
                 News &amp; Updates
               </h1>
             </div>
@@ -138,7 +138,7 @@ function Body() {
                     <Chip>{TAG}</Chip>
                     <Chip tone="glass">Latest</Chip>
                   </div>
-                  <h2 className="mt-4 max-w-2xl font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1]">{lead.title}</h2>
+                  <h2 className="heading-section mt-4 max-w-2xl">{lead.title}</h2>
                   <p className="mt-3 max-w-xl text-white/85">{lead.excerpt}</p>
                   <div className="mt-5">
                     <Meta post={lead} onDark />
@@ -173,9 +173,9 @@ function Body() {
 
       {/* ───────── 2. LATEST ARTICLES + SIDEBAR ───────── */}
       {lead ? (
-        <section aria-labelledby="articles-heading" className="bg-white py-10 lg:py-12">
+        <section aria-labelledby="articles-heading" className="bg-white py-16 lg:py-20">
           <div className="container">
-            <h2 id="articles-heading" className="font-heading text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">
+            <h2 id="articles-heading" className="heading-section text-royal-ink">
               Latest Articles
             </h2>
             <p className="mt-1 text-sm text-ink-muted">Tips, guides and updates from our team</p>
@@ -253,11 +253,11 @@ function Body() {
       ) : null}
 
       {/* ───────── 3. EXPLORE SERVICES STRIP ───────── */}
-      <section aria-labelledby="explore-heading" className="bg-surface py-10 lg:py-10">
+      <section aria-labelledby="explore-heading" className="bg-surface py-16 lg:py-20">
         <div className="container">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 id="explore-heading" className="font-heading text-3xl md:text-4xl font-bold text-royal-ink leading-[1.1]">
+              <h2 id="explore-heading" className="heading-section text-royal-ink">
                 Explore Our Services
               </h2>
               <p className="mt-1 text-sm text-ink-muted">Swipe to see what our team can do for you</p>
@@ -273,7 +273,7 @@ function Body() {
                   <Image src={s.image.src} alt="" fill sizes="300px" className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105" />
                   <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-royal-deep/90 via-royal-deep/30 to-transparent" />
                   <span aria-hidden="true" className="absolute left-1/2 top-[38%] inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-royal-bright shadow-card transition-transform group-hover:scale-110">
-                    <Icon name={s.icon} size={22} />
+                    <Icon name={s.icon} size={18} />
                   </span>
                   <span className="mt-auto p-4">
                     <span className="block font-heading font-bold leading-tight">{s.shortTitle}</span>
@@ -287,7 +287,7 @@ function Body() {
       </section>
 
       {/* ───────── 4. PROMO BAND ───────── */}
-      <section aria-labelledby="news-cta" className="bg-surface pb-10 lg:pb-12">
+      <section aria-labelledby="news-cta" className="bg-surface pb-16 lg:pb-20">
         <div className="container">
           <div className="relative isolate grid gap-8 overflow-hidden rounded-[26px] bg-gradient-to-br from-royal-ink via-royal-deep to-navy p-8 text-white shadow-header sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:p-14">
             <span
@@ -296,7 +296,7 @@ function Body() {
             />
             <div>
               <span className="inline-flex rounded-full bg-royal-bright px-3 py-1 text-xs font-semibold uppercase tracking-wider">Supplies</span>
-              <h2 id="news-cta" className="mt-4 font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-tight">
+              <h2 id="news-cta" className="heading-section mt-4">
                 Equip your team with
                 <br />
                 reliable safety products.

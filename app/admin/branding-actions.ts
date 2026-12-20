@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { logActivity, requirePermission } from "@/lib/admin/people";
 import { readContent, writeContent } from "@/lib/admin/store";
-import { FONTS, HEX_RE, TOKENS, type Theme, type TokenKey } from "@/lib/theme";
+import { DEFAULT_BODY_FONT, DEFAULT_HEADING_FONT, FONTS, HEX_RE, TOKENS, type Theme, type TokenKey } from "@/lib/theme";
 
 export type BrandingPayload = {
   identity: {
@@ -41,8 +41,8 @@ export async function saveBranding(json: string): Promise<{ ok: boolean; message
       if (v.toLowerCase() !== t.default.toLowerCase()) tokens[t.key] = v.toUpperCase();
     }
     const fontOk = (id: string) => FONTS.some((f) => f.id === id);
-    const headingFont = fontOk(p.theme?.headingFont) ? p.theme.headingFont : "system";
-    const bodyFont = fontOk(p.theme?.bodyFont) ? p.theme.bodyFont : "system";
+    const headingFont = fontOk(p.theme?.headingFont) ? p.theme.headingFont : DEFAULT_HEADING_FONT;
+    const bodyFont = fontOk(p.theme?.bodyFont) ? p.theme.bodyFont : DEFAULT_BODY_FONT;
 
     // ── Save: identity → site.json, design tokens → settings.json (theme) ──
     const siteDoc = (await readContent("site")) as { site: Record<string, unknown> };

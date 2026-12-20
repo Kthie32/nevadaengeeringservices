@@ -46,7 +46,7 @@ function ProductCard({ product, index, category }: { product: Product; index: nu
       <div className="mt-5 flex items-center gap-2">
         <Link
           href={`/quote?product=${product.slug}`}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-royal-bright px-4 font-heading text-[15px] font-semibold text-white shadow-[0_8px_18px_rgba(37,99,235,0.35)] transition-colors hover:bg-royal"
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-royal-bright px-4 font-heading text-[15px] font-semibold text-white shadow-[0_8px_18px_rgb(var(--c-royal-bright)/0.35)] transition-colors hover:bg-royal"
         >
           Request Quote <Icon name="arrowRight" size={16} />
           <span className="sr-only"> for {product.name}</span>
@@ -73,11 +73,11 @@ function Group({ category, number, items }: { category: ProductCategory; number:
           <span className="font-heading text-[44px] font-bold leading-none text-royal/15" aria-hidden="true">
             {pad(number)}
           </span>
-          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal to-royal-deep text-white shadow-[0_8px_18px_rgba(31,69,196,0.35)]">
-            <Icon name={category.icon} size={22} />
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal to-royal-deep text-white shadow-[0_8px_18px_rgb(var(--c-royal)/0.35)]">
+            <Icon name={category.icon} size={18} />
           </span>
           <div>
-            <h2 id={`cat-${category.slug}`} className="font-heading text-3xl md:text-4xl font-bold leading-tight text-royal-ink">
+            <h2 id={`cat-${category.slug}`} className="heading-section text-royal-ink">
               {category.name}
             </h2>
             <p className="text-sm text-ink-muted">{category.tagline}</p>
@@ -134,7 +134,7 @@ export function CatalogView({ categories, products, initial }: { categories: Pro
                 onClick={() => setActive(c.slug)}
                 className={`inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-all ${
                   selected
-                    ? "border-royal-bright bg-royal-bright text-white shadow-[0_8px_18px_rgba(37,99,235,0.35)]"
+                    ? "border-royal-bright bg-royal-bright text-white shadow-[0_8px_18px_rgb(var(--c-royal-bright)/0.35)]"
                     : "border-royal/15 bg-white text-royal-ink hover:border-royal-bright hover:text-royal-bright"
                 }`}
               >

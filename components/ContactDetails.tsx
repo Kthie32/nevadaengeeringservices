@@ -10,7 +10,7 @@ import { PUBLIC_EMAIL, isPlaceholder, whatsappLink } from "@/lib/config";
 function Item({ icon, title, compact, children }: { icon: string; title: string; compact?: boolean; children: React.ReactNode }) {
   return (
     <li className={`flex ${compact ? "gap-3.5" : "gap-4"}`}>
-      <span className={`inline-flex ${compact ? "h-11 w-11" : "h-14 w-14"} shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_10px_22px_rgba(37,99,235,0.35)]`}>
+      <span className={`inline-flex ${compact ? "h-11 w-11" : "h-14 w-14"} shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-royal-light via-royal-bright to-royal-dark text-white shadow-[0_10px_22px_rgb(var(--c-royal-bright)/0.35)]`}>
         <Icon name={icon} size={compact ? 20 : 24} />
       </span>
       <div className={`min-w-0 ${compact ? "pt-0" : "pt-1"}`}>

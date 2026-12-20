@@ -1,10 +1,8 @@
 {
   "theme": {
-    "brandColor": "#2563EB",
-    "brandColorDark": "#0A1F6B",
-    "accentColor": "#7DB4FF",
-    "headingFont": "System default (Segoe UI / San Francisco / Roboto)",
-    "bodyFont": "System default (Segoe UI / San Francisco / Roboto)"
+    "headingFont": "system",
+    "bodyFont": "system",
+    "tokens": {}
   },
   "catalogue": {
     "servicesIntro": "Engineering, maintenance and quality supplies for businesses, industries and individuals across Uganda.",

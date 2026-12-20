@@ -40,7 +40,7 @@ export function PageHero({
           <div className="hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
         </>
       ) : null}
-      <div className="container py-10 lg:py-14">
+      <div className="container py-12 lg:py-16">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/75">
           <ol className="flex flex-wrap items-center gap-2">
             {all.map((c, i) => (
@@ -61,7 +61,7 @@ export function PageHero({
         </nav>
         <div className="max-w-3xl">
           {eyebrow ? <Eyebrow onDark>{eyebrow}</Eyebrow> : null}
-          <h1 className="font-heading text-[2.6rem] md:text-6xl xl:text-7xl font-bold uppercase leading-[1.1]">{title}</h1>
+          <h1 className="heading-page">{title}</h1>
           {intro ? <p className="mt-6 text-lg text-white/85">{intro}</p> : null}
           {actions ? <div className="mt-8 flex flex-wrap gap-4">{actions}</div> : null}
         </div>
@@ -95,7 +95,7 @@ export function CtaBand({ title = site.ctaBand.title, text = site.ctaBand.text, 
     <section aria-labelledby="cta-band-heading" className="bg-navy py-10 text-white lg:py-14">
       <div className="container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
-          <h2 id="cta-band-heading" className="font-heading text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.1]">
+          <h2 id="cta-band-heading" className="heading-section">
             {title}
           </h2>
           <p className="mt-4 text-lg text-white/85">{text}</p>

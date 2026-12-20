@@ -58,6 +58,26 @@
       background: linear-gradient(180deg, rgba(11, 31, 61, 0.8) 0%, rgba(11, 31, 61, 0.88) 100%);
     }
   }
+  /* ── ONE heading style for the whole site ("clean label + heading") ──
+     Small grey uppercase label above a bold navy heading; no highlights or ornaments.
+     On dark backgrounds add .heading-on-dark to the label (the heading inherits white text). */
+  .heading-eyebrow {
+    @apply mb-3 font-mono text-label-sm font-medium uppercase tracking-[0.14em] text-royal-light;
+  }
+  .heading-eyebrow.heading-on-dark {
+    @apply text-white/70;
+  }
+  .heading-section {
+    @apply font-heading text-headline-sm font-bold tracking-tight lg:text-headline-lg;
+    line-height: 1.18;
+  }
+  .heading-sub {
+    @apply font-heading text-headline-md font-bold tracking-tight;
+  }
+  .heading-page {
+    @apply font-heading text-display-sm font-bold tracking-tight lg:text-display-lg;
+    line-height: 1.1;
+  }
   .field-label {
     @apply mb-2 block text-sm font-semibold text-royal-ink;
   }
@@ -122,8 +142,10 @@
    Each rule applies only when its data-attribute is present, so a section with no custom design keeps
    its template look exactly. Values come from validated presets / HEX colours (never free CSS). */
 .cms-section { position: relative; isolation: isolate; }
-.cms-section[data-pad] { padding-top: var(--s-pad) !important; padding-bottom: var(--s-pad) !important; }
-.cms-section[data-pad] > .cms-inner > section { padding-top: 0 !important; padding-bottom: 0 !important; }
+/* Spacing goes on the section itself so its own background covers the padding. */
+.cms-section[data-pad] > .cms-inner > section { padding-top: var(--s-pad) !important; padding-bottom: var(--s-pad) !important; }
+.cms-section[data-pad][data-bg="custom"] { padding-top: var(--s-pad); padding-bottom: var(--s-pad); }
+.cms-section[data-pad][data-bg="custom"] > .cms-inner > section { padding-top: 0 !important; padding-bottom: 0 !important; }
 .cms-section[data-mar] { margin-top: var(--s-mar); margin-bottom: var(--s-mar); }
 .cms-section[data-mh] { min-height: var(--s-mh, var(--s-min-h)); min-height: var(--s-min-h); display: flex; flex-direction: column; }
 .cms-section[data-mh] > .cms-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -207,3 +229,4 @@
   .cms-anim-ready [data-anim-type].cms-in .cms-anim-target { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
   .cms-anim-ready [data-anim-type][data-anim-stagger].cms-in .cms-card { opacity: 1; transform: none; }
 }
+
