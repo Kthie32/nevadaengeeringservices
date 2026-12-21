@@ -29,7 +29,8 @@ export function storageMode(): StorageMode {
 /** Where FILES (uploaded images) are saved — independent of Firebase until Firebase Storage is set up. */
 export function fileMode(): Exclude<StorageMode, "firebase"> {
   if (process.env.GITHUB_TOKEN && process.env.GITHUB_REPO) return "github";
-  if (process.env.VERCEL) return "readonly";
+  // Serverless hosts (Vercel, Netlify) have a read-only, throw-away disk.
+  if (process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME) return "readonly";
   return "local";
 }
 
