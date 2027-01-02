@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { ConnectionsPanel, ConnectionsPanelLoading } from "@/components/admin/ConnectionsPanel";
 import { Icon } from "@/components/shared/Icon";
 import { listMedia } from "@/server/media/library";
 import { readContent } from "@/server/content/store";
+import { can } from "@/server/auth/people";
 
 const n = (v: unknown): number => (Array.isArray(v) ? v.length : 0);
 
@@ -25,6 +28,7 @@ export default async function AdminHome({ searchParams }: { searchParams?: { noa
   const images = await listMedia()
     .then((m) => m.length)
     .catch(() => null);
+  const showConnections = await can("settings.view");
   const menuLinks = n((nav as { mainNav?: unknown[] }).mainNav) + n((nav as { footerCompanyLinks?: unknown[] }).footerCompanyLinks);
 
   const stats = [
@@ -129,6 +133,12 @@ export default async function AdminHome({ searchParams }: { searchParams?: { noa
           </Link>
         </section>
       </div>
+
+      {showConnections ? (
+        <Suspense fallback={<ConnectionsPanelLoading />}>
+          <ConnectionsPanel />
+        </Suspense>
+      ) : null}
     </div>
   );
 }

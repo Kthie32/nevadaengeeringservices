@@ -43,7 +43,7 @@ You can also paste `firebase/firestore.rules` into **Firestore Database → Rule
 
 Without Storage, Media Library uploads are stored on the website, and Vercel limits them to **4 MB each**. With Storage, uploads go straight from the browser to Storage, up to 5 MB for images, 15 MB for documents and 40 MB for videos.
 
-1. Go to **Build → Storage → Get started**. This needs the pay-as-you-go **Blaze** plan, which has a free allowance.
+1. Go to **Build → Storage → Get started**. This needs the pay-as-you-go **Blaze** plan, which has a free allowance. Since February 2026, projects on the free Spark plan can't use Storage at all. Without Blaze, keep Storage off and use the GitHub fallback (step 5).
 2. Deploy the Storage rules:
    ```bash
    npx firebase-tools deploy --only storage --project <your-project-id>
@@ -81,6 +81,7 @@ Without Storage, Media Library uploads are stored on the website, and Vercel lim
 
 - [ ] `/admin` shows the login page and you can sign in.
 - [ ] The green banner says **"Live editing is on (Firebase)"**.
+- [ ] **Overview → Connections** shows the Firebase project you expect, and Firestore says **Connected**.
 - [ ] Edit something small and save. It appears on the website within seconds.
 - [ ] Media Library: upload an image. With Storage, the note under the button says "uploaded straight to Firebase Storage".
 - [ ] Submit the quote form. It appears in **Quote requests**, with an email if Resend is set.
@@ -100,4 +101,5 @@ Add the domain under **Vercel → Settings → Domains**. For the plan to move f
 | Upload fails with "couldn't reach Firebase Storage" | Bucket CORS doesn't allow this site's address. Re-run `npm run firebase:storage-setup` (add `--origin` for extra domains). |
 | "Files can be up to 4 MB on this server" | Storage isn't enabled (step 4). Smaller files still upload. |
 | Quote form: "Attachments must be 4 MB or less" | Expected. Vercel limits requests to 4.5 MB. Customers can send larger files by WhatsApp or email. |
+| Not sure which Firebase project the site uses | Sign in and open **Overview → Connections**: it shows the project ID, the service account and whether Firestore answers. Or, in Vercel → Settings → Environment Variables, look for `project_id` in `FIREBASE_SERVICE_ACCOUNT`. |
 | Login works locally but not on Vercel | `ADMIN_PASSWORD` is not set for that environment (Production or Preview), or the deployment predates it. |

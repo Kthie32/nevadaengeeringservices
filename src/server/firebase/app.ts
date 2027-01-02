@@ -33,6 +33,12 @@ function creds(): Creds | null {
 
 export const firebaseEnabled = () => creds() !== null;
 
+/** Which Firebase project and service account the key belongs to (neither is secret), or null. */
+export function firebaseIdentity(): { projectId: string; clientEmail: string } | null {
+  const c = creds();
+  return c ? { projectId: c.projectId, clientEmail: c.clientEmail } : null;
+}
+
 // One app + Firestore instance per server process. Kept on globalThis because Next.js may load this
 // module more than once (public site, admin, hot reload); settings() may only be called once per instance.
 const g = globalThis as unknown as { __nevadaFirestore?: Firestore };
