@@ -1,6 +1,6 @@
 // One-time import into Firestore:
 //  - private lists (messages, quotes, users, activity) → one collection each, one doc per record
-//  - every other content/data/*.json (site, services, menus, pages…) → site_content/{name} (+ version 1)
+//  - every other src/content/data/*.json (site, services, menus, pages…) → site_content/{name} (+ version 1)
 // Usage:  npm run firebase:import            (skips a collection that already has data)
 //         npm run firebase:import -- --force (overwrites docs with the same id)
 // Reads the Firebase key from .env.local (FIREBASE_SERVICE_ACCOUNT, or FIREBASE_PROJECT_ID/CLIENT_EMAIL/PRIVATE_KEY).
@@ -14,7 +14,7 @@ if (process.env.FIREBASE_SERVICE_ACCOUNT) {
   const j = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
   c = { projectId: j.project_id, clientEmail: j.client_email, privateKey: j.private_key };
 } else if (process.env.FIREBASE_PROJECT_ID) {
-  c = { projectId: process.env.FIREBASE_PROJECT_ID, clientEmail: process.env.FIREBASE_CLIENT_EMAIL, privateKey: (process.env.FIREBASE_PRIVATE_KEY ?? "").replace(/\n/g, "\n") };
+  c = { projectId: process.env.FIREBASE_PROJECT_ID, clientEmail: process.env.FIREBASE_CLIENT_EMAIL, privateKey: (process.env.FIREBASE_PRIVATE_KEY ?? "").replace(/\\n/g, "\n") };
 } else {
   console.error("No Firebase key found. Add FIREBASE_SERVICE_ACCOUNT to .env.local first.");
   process.exit(1);
@@ -24,7 +24,7 @@ const db = getFirestore(initializeApp({ credential: cert(c), projectId: c.projec
 for (const name of ["messages", "quotes", "users", "activity"]) {
   let list = [];
   try {
-    list = JSON.parse(await readFile(new URL(`../content/data/${name}.json`, import.meta.url), "utf8"))[name] ?? [];
+    list = JSON.parse(await readFile(new URL(`../src/content/data/${name}.json`, import.meta.url), "utf8"))[name] ?? [];
   } catch {
     console.log(`- ${name}: no local file, skipped`);
     continue;
@@ -47,7 +47,7 @@ for (const name of ["messages", "quotes", "users", "activity"]) {
 
 // ── Public website content → site_content/{name} ───────────────────────────────────────────────
 const PRIVATE = new Set(["messages", "quotes", "users", "activity"]);
-const dir = new URL("../content/data/", import.meta.url);
+const dir = new URL("../src/content/data/", import.meta.url);
 for (const file of (await readdir(dir)).filter((f) => f.endsWith(".json")).sort()) {
   const name = file.replace(/\.json$/, "");
   if (PRIVATE.has(name)) continue;
@@ -61,6 +61,6 @@ for (const file of (await readdir(dir)).filter((f) => f.endsWith(".json")).sort(
   const cur = (await ref.get()).get("version") ?? 0;
   const v = cur + 1;
   await ref.set({ json, version: v, updatedAt: now, updatedBy: "Import" });
-  await ref.collection("versions").doc(String(v).padStart(6, "0")).set({ json, version: v, savedAt: now, savedBy: "Import", note: "Imported from content/data/" + file });
+  await ref.collection("versions").doc(String(v).padStart(6, "0")).set({ json, version: v, savedAt: now, savedBy: "Import", note: "Imported from src/content/data/" + file });
   console.log(`✓ site_content/${name}: imported (${json.length} bytes)`);
 }

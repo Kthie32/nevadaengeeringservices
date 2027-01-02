@@ -1,0 +1,21 @@
+rules_version = '2';
+// Nevada website — every upload goes through the Next.js server's checks (firebase-admin), so browsers
+// may never write through the Firebase SDK.
+//
+//   public/uploads/**  Media Library files. Served with download-token URLs; readable by anyone.
+//   tmp/**             Direct uploads waiting to be checked. Written only through short-lived signed
+//                      URLs the server issues (signed URLs bypass these rules by design); private, and
+//                      auto-deleted after a day (npm run firebase:storage-setup adds that lifecycle rule).
+//
+// Deploy: npx firebase-tools deploy --only storage --project <your-project-id>
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

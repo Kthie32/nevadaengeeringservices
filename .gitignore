@@ -1,21 +1,32 @@
+# Dependencies & build output
 node_modules/
 .next/
 out/
 build/
 *.tsbuildinfo
 next-env.d.ts.bak
+
+# Environment (secrets) — only .env.example is committed
 .env
 .env.local
 .env*.local
-npm-debug.log*
-.DS_Store
-.vercel
 
-# Private admin data (customer submissions & accounts) — never commit PII
-content/data/messages.json
-content/data/quotes.json
-content/data/users.json
-content/data/activity.json
+# Logs & OS files
+npm-debug.log*
+firebase-debug*.log
+firestore-debug*.log
+.DS_Store
+
+# Hosting / Firebase CLI state
+.vercel
+.firebase/
+
+# Private admin data (customer submissions & accounts) — never commit PII.
+# Only used when Firebase is NOT configured (running on your own computer/server).
+src/content/data/messages.json
+src/content/data/quotes.json
+src/content/data/users.json
+src/content/data/activity.json
 
 # Firebase service-account keys — never commit
 *firebase-adminsdk*.json

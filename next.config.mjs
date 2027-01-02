@@ -14,6 +14,16 @@ const legacyServiceSlugs = [
   "contractual-industrial-and-domestic-maintenance",
 ];
 
+// Baseline security headers for every response. (Outgoing iframes — Google Maps, YouTube — are not
+// affected; X-Frame-Options only stops OTHER sites from framing this one.)
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000" },
+];
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -29,6 +39,7 @@ const nextConfig = {
   },
   async headers() {
     return [
+      { source: "/:path*", headers: securityHeaders },
       {
         // Static files in /public/images: cache for 30 days, then revalidate in the background.
         source: "/images/:path*",
@@ -38,8 +49,15 @@ const nextConfig = {
   },
   experimental: {
     serverActions: {
-      // Quote form allows uploads up to 10 MB; the Media Library accepts videos up to 40 MB.
-      bodySizeLimit: "41mb",
+      // Vercel rejects request bodies over 4.5 MB, so the same limit applies everywhere (local = live).
+      // Forms accept 4 MB of attachments; larger Media Library files go straight to Firebase Storage.
+      bodySizeLimit: "5mb",
+    },
+    // Files the admin reads from disk at runtime, which Vercel's bundler can't detect on its own:
+    // the Media Library lists the site's own images. Keys match routes ("/admin" = every admin page,
+    // whose functions also run its server actions). Content JSON is bundled via imports instead.
+    outputFileTracingIncludes: {
+      "/admin": ["./public/images/**/*", "./public/files/uploads/**/*"],
     },
   },
   async redirects() {

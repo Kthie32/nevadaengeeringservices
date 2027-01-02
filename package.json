@@ -2,6 +2,9 @@
   "name": "nevada-engineering-website",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,7 +12,9 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
-    "firebase:import": "node --env-file=.env.local scripts/firebase-import.mjs"
+    "verify": "npm run typecheck && npm run lint && npm run build && npm run check:content",
+    "firebase:import": "node --env-file=.env.local scripts/firebase-import.mjs",
+    "firebase:storage-setup": "node --env-file=.env.local scripts/firebase-storage-setup.mjs"
   },
   "dependencies": {
     "firebase-admin": "13.4.0",
@@ -17,6 +22,7 @@
     "next": "14.2.35",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "server-only": "^0.0.1",
     "sharp": "0.33.5"
   },
   "devDependencies": {

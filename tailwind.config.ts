@@ -1,8 +1,8 @@
 import type { Config } from "tailwindcss";
-import { tw } from "./lib/theme";
+import { tw } from "./src/lib/theme";
 
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./content/**/*.ts"],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     container: {
       center: true,

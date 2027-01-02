@@ -77,18 +77,18 @@ for (const file of pages) {
 }
 
 // Content-level checks
-// (Content is stored in content/data/*.json — edited from /admin.)
+// (Content is stored in src/content/data/*.json — edited from /admin.)
 const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
-const { productCategories, products } = readJson("content/data/products.json");
+const { productCategories, products } = readJson("src/content/data/products.json");
 const descs = [...productCategories, ...products].map((p) => p.description);
 const dupes = descs.filter((d, i) => descs.indexOf(d) !== i);
-if (dupes.length) fail("content/data/products.json", `duplicate descriptions: ${dupes.join(" | ")}`);
+if (dupes.length) fail("src/content/data/products.json", `duplicate descriptions: ${dupes.join(" | ")}`);
 
-const { services } = readJson("content/data/services.json");
+const { services } = readJson("src/content/data/services.json");
 const slugs = services.map((s) => s.slug);
-if (!slugs.length || new Set(slugs).size !== slugs.length) fail("content/data/services.json", `service slugs must be unique (found ${slugs.length}, ${new Set(slugs).size} unique)`);
+if (!slugs.length || new Set(slugs).size !== slugs.length) fail("src/content/data/services.json", `service slugs must be unique (found ${slugs.length}, ${new Set(slugs).size} unique)`);
 const bulletBlocks = services.map((s) => JSON.stringify(s.bullets));
-if (new Set(bulletBlocks).size !== bulletBlocks.length) fail("content/data/services.json", "two services share identical bullets");
+if (new Set(bulletBlocks).size !== bulletBlocks.length) fail("src/content/data/services.json", "two services share identical bullets");
 
 console.log(`\nChecked ${pages.length} pages.`);
 if (pages.length < 10) {
